@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import OcrBookMatcher from './OcrBookMatcher'
 
 type OcrPhase = 'idle' | 'reading' | 'failed' | 'empty' | 'succeeded'
 
@@ -111,10 +112,11 @@ export default function OcrReview({ imageId, imageFile }: { imageId: string; ima
             <button className="button button-secondary" type="button" onClick={readText}>Re-run OCR</button>
           </div>
           {copyMessage && <p className="ocr-copy-message" role="status">{copyMessage}</p>}
+          <OcrBookMatcher key={text} rawText={text} />
         </div>
       )}
 
-      <p className="ocr-caution">OCR may misread narrow or rotated book spines. Review the text before using it. Book identification and My Library updates come later.</p>
+      <p className="ocr-caution">OCR may misread narrow or rotated book spines. Check catalog matches before adding a book to My Library.</p>
     </section>
   )
 }

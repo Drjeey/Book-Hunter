@@ -122,7 +122,7 @@ export default function ShelfScan() {
       <div className="page-intro scan-intro">
         <p className="eyebrow">Shelf photographs · {publicSite ? 'Private browser OCR' : 'Private local storage'}</p>
         <h1>Shelf Scan</h1>
-        <p className="page-description">Photograph book spines clearly, then read and review their raw text. Book identification comes later.</p>
+        <p className="page-description">Photograph book spines clearly, review the extracted text, then search for matching books.</p>
         <p className="scan-storage-note">{publicSite
           ? 'Your photo stays in this browser session. The text reader may download language files on first use. Images and extracted text are not saved online.'
           : 'Images are stored on the computer running the local Book Hunter backend. Online uploads are not set up yet.'}</p>
@@ -193,7 +193,7 @@ export default function ShelfScan() {
           <section className="scan-tip-card">
             <p className="scan-card-label">What happens next</p>
             <h2>Read, then review</h2>
-            <p>{publicSite ? 'After choosing an image, read its raw text here.' : 'After an image is stored, read its raw text here.'} Matching that text to books will come later.</p>
+            <p>{publicSite ? 'After choosing an image, read its raw text here.' : 'After an image is stored, read its raw text here.'} Correct a line, then search the catalog for a book to save.</p>
           </section>
         </aside>
       </div>

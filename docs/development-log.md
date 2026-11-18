@@ -150,5 +150,11 @@
 ## Increment 16 — browser Shelf Scan text reading
 
 - **Built:** The Netlify Shelf Scan flow uses the established pink upload and OCR review screen with a selected image that stays in the current browser session. Tesseract.js runs in a browser worker and returns raw English text; the image and text are not uploaded or saved. The local build still stores images and runs OCR through Node.
-- **Verification:** Public Vite/TypeScript build and existing search tests passed. Browser OCR on a deployed preview still needs an end-to-end image check.
+- **Verification:** Public Vite/TypeScript build and existing search tests passed. A generated image containing “THE HOBBIT” was read on the Netlify deploy preview, which returned “THE HOBBIT” and “J RR TOLKIEN”. The deploy was published and Shelf Scan was visible on the main domain.
 - **Limit:** Recognition depends on image clarity and a first-use language download. It does not identify books or update My Library. [Tesseract.js documentation](https://github.com/naptha/tesseract.js/blob/master/README.md) describes its browser worker API.
+
+## Increment 17 — reviewed OCR catalog matching (local development)
+
+- **Built:** After successful OCR, Shelf Scan offers up to eight distinct text lines as search starting points. The owner can correct the chosen text, search the existing Open Library route, inspect up to six catalog results, and explicitly save a selected result to My Library. Search and save errors preserve the reviewed text. Re-running OCR clears old matches.
+- **Verification:** The local TypeScript/Vite build, frontend tests, backend syntax check, backend tests, and `git diff --check` passed. The local API returned “The Hobbit” by J.R.R. Tolkien for a reviewed title query, and the PostgreSQL-backed library route responded. The browser OCR-to-save check remains pending because browser automation stopped during local file selection.
+- **Deployment:** This increment is being developed locally. GitHub and Netlify publication are paused to conserve the user's Netlify deployment tokens.

@@ -1,6 +1,6 @@
 # OCR: reading raw text from a shelf image
 
-**OCR** means optical character recognition. It turns visible letters in an image into editable text. In Book Hunter, OCR runs in the local Node backend after the image has been uploaded. It is not yet a book identifier.
+**OCR** means optical character recognition. It turns visible letters in an image into text. In local development, OCR runs in the Node backend after image upload. On Netlify, it runs in the browser without uploading the image.
 
 ```text
 Stored image ID
@@ -21,4 +21,6 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/v1/shelf-images/$id/ocr" -Meth
 
 Tesseract.js is a Node package that runs a WebAssembly OCR engine. Its English language file may be downloaded on first use, then cached in `backend/.local/ocr-cache/`; the photograph itself stays on the local backend. Reusing one worker avoids repeating setup for every photograph. See the official [Tesseract.js usage](https://github.com/naptha/tesseract.js/#readme) and [worker API](https://github.com/naptha/tesseract.js/blob/master/docs/api.md).
 
-OCR output can contain mistakes, especially for narrow, curved, reflective, or rotated book spines. An empty result means no text was recognized, not that the shelf is empty. The Shelf Scan page now lets the owner start OCR after upload, review and copy raw text, retry errors or empty results, and re-run recognition. This does not identify titles or authors, and nothing is added to My Library.
+OCR output can contain mistakes, especially for narrow, curved, reflective, or rotated book spines. An empty result means no text was recognized, not that the shelf is empty. The Shelf Scan page lets the owner start OCR, review and copy raw text, retry errors or empty results, and re-run recognition.
+
+After reading text, the owner can choose one OCR line or correct it in a search field. The app sends that reviewed query to the existing `GET /api/v1/books` catalog route and shows up to six Open Library matches. The owner checks the title and author, then explicitly adds a chosen result through the existing My Library client. OCR text is only a search starting point: a line may be an author, a partial title, or a recognition error, so the app does not automatically identify or save a book.
