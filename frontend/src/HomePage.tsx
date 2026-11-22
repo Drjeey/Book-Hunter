@@ -40,7 +40,7 @@ export default function HomePage({ profileName }: { profileName: string }) {
   return <main id="home" className="main-content home-page">
     <div className="page-intro home-intro">
       <p className="eyebrow">{new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())}</p>
-      <div className="home-heading-row"><div><h1>{greeting}{firstName ? `, ${firstName}` : ''}</h1><p className="home-margin-note">{reading.length ? `${reading.length} ${reading.length === 1 ? 'book' : 'books'} on the go` : 'a quiet place for your books'}</p></div><a className="button button-primary home-find-button" href="#discover">Find a book <span aria-hidden="true">→</span></a></div>
+      <div className="home-heading-row"><div><h1>{greeting}{firstName ? `, ${firstName}` : ''}</h1><p className="home-margin-note">{reading.length ? `${reading.length} ${reading.length === 1 ? 'book' : 'books'} on the go` : 'a quiet place for your books'}</p></div>{books.length > 0 && <a className="button button-primary home-find-button" href="#discover">Find a book <span aria-hidden="true">→</span></a>}</div>
     </div>
 
     {loading ? <div className="home-loading" role="status" aria-label="Loading your library"><div /><div /><div /></div>

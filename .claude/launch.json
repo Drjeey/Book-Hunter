@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8770", "--bind", "127.0.0.1"],
       "port": 8770
+    },
+    {
+      "name": "frontend-public",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd frontend && set VITE_PUBLIC_SITE=true&& npm.cmd run dev -- --host 127.0.0.1 --port 5190 --strictPort"],
+      "port": 5190
     }
   ]
 }

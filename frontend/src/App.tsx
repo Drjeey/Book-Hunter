@@ -8,6 +8,7 @@ import HomePage from './HomePage'
 import ProfilePage from './ProfilePage'
 import ShelfScan from './ShelfScan'
 import { publicSite } from './deployment'
+import { BookHuntMark, LockIcon } from './icons'
 import { listLibraryBooks } from './libraryClient'
 import { loadReaderProfile, type ReaderProfile } from './profileStorage'
 
@@ -27,14 +28,6 @@ function Icon({ name }: { name: Page }) {
     profile: <><circle cx="12" cy="8" r="3.5" /><path d="M4.8 20c.7-3.5 3.2-5.5 7.2-5.5s6.5 2 7.2 5.5" /></>,
   }
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
-}
-
-function BookHuntMark() {
-  return <svg aria-hidden="true" className="brand-mark" viewBox="0 0 48 48" fill="none">
-    <path d="M7 11.5c6.4-2.1 12.1-.9 17 3.2v25c-4.9-4.1-10.6-5.3-17-3.2v-25Z" />
-    <path d="M41 11.5c-6.4-2.1-12.1-.9-17 3.2v25c4.9-4.1 10.6-5.3 17-3.2v-25Z" />
-    <circle cx="34" cy="16" r="7.2" /><path d="m39.2 21.2 5.3 5.3" />
-  </svg>
 }
 
 const pages: { page: Page; desktopLabel: string; mobileLabel: string }[] = [
@@ -124,7 +117,7 @@ export default function App() {
             <strong>Where your books are saved</strong>
             <p>{publicSite ? 'Your library and reading taste are stored in this browser on this device. They are not uploaded or synced.' : 'Your library and reading taste are stored in PostgreSQL on this computer. Your display name and avatar stay in this browser.'}</p>
           </div>}
-          <button className="storage-pill" type="button" aria-expanded={storageOpen} aria-controls={storageOpen ? 'storage-popover' : undefined} onClick={() => setStorageOpen(!storageOpen)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>{publicSite ? 'Saved on this device' : 'Saved on this computer'}</button>
+          <button className="storage-pill" type="button" aria-expanded={storageOpen} aria-controls={storageOpen ? 'storage-popover' : undefined} onClick={() => setStorageOpen(!storageOpen)}><LockIcon />{publicSite ? 'Saved on this device' : 'Saved on this computer'}</button>
         </div>
         <a className="shell-profile-chip" href="#profile" aria-label="Open reader profile"><Avatar profile={profile} url={avatarUrl} /><span className="shell-profile-copy"><strong>{profile.displayName.trim() || 'Reader'}</strong><small>Reader profile</small></span></a>
       </div>
