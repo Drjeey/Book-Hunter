@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book Hunter — First-Run Step 1: What do you love to read?</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --ink: #1C1A17;
+    --ink-soft: #5A5048;
+    --ink-faint: #8C827A;
+    --paper: #FAF5EC;
+    --paper-card: #FFFDF8;
+    --paper-fill: #F1E8D8;
+    --border-warm: #E4D9C6;
+    --rose-brand: #B8325A;
+    --rose-selected-bg: #F6DDE2;
+    --rose-selected-text: #8E1840;
+    --marigold: #E3A33B;
+  }
+
+  body {
+    background-color: #0E0D0B;
+    font-family: 'Instrument Sans', sans-serif;
+    color: var(--ink);
+    margin: 0;
+    padding: 32px 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Paper grain texture */
+  .paper-canvas {
+    background-color: #FAF5EC;
+    background-image: 
+      radial-gradient(#1C1A17 0.65px, transparent 0.65px),
+      radial-gradient(#B8325A 0.4px, transparent 0.4px);
+    background-size: 20px 20px, 40px 40px;
+    background-position: 0 0, 10px 10px;
+  }
+
+  .font-display {
+    font-family: 'Fraunces', serif;
+  }
+
+  .font-hand {
+    font-family: 'Caveat', cursive;
+  }
+
+  /* Custom scrollbar for mobile container */
+  .custom-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: #E4D9C6;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<!-- Presentation Header on Dark Canvas -->
+<header class="w-full max-w-[980px] mb-8 text-left">
+<div class="flex items-center gap-3 text-xs tracking-wider uppercase text-[#8C827A] mb-2 font-medium">
+<span>FIRST-RUN ONBOARDING · STEP 01</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#B8325A]"></span>
+<span>390 × 844 Mobile Viewports · Interaction States</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-baseline justify-between gap-4 border-b border-[#2A2622] pb-4">
+<div>
+<h1 class="font-display text-2xl md:text-3xl text-[#FAF5EC] font-normal tracking-tight">
+          What do you love to read?
+        </h1>
+<p class="text-sm text-[#A89E94] mt-1">
+          Marginalia design system specification comparing initial selection vs. max capacity enforcement (5 of 5 chip cap).
+        </p>
+</div>
+<div class="flex items-center gap-2 self-start md:self-auto">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#1F1C18] text-[#D8CFBF] border border-[#38332B]">
+          Step 1: Love
+        </span>
+<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#1F1C18] text-[#8C827A] border border-[#2A2622]">
+          Step 2: Read
+        </span>
+<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#1F1C18] text-[#8C827A] border border-[#2A2622]">
+          Step 3: Avoid
+        </span>
+</div>
+</div>
+</header>
+<!-- Side-by-Side Presentation Container -->
+<div class="flex flex-col xl:flex-row items-center justify-center gap-10 xl:gap-14 w-full max-w-[980px]">
+<!-- ==================== FRAME 1: STATE 1 (INITIAL SELECTION / 2 OF 5) ==================== -->
+<div class="flex flex-col items-center">
+<!-- Frame Label & Badge -->
+<div class="w-[390px] flex items-center justify-between mb-3.5 px-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#B8325A]"></span>
+<span class="text-sm font-semibold tracking-tight text-[#FAF5EC]">State 1 — Initial Selection</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#1F1C18] text-[#FAF5EC] border border-[#38332B]">
+          2 of 5 Selected
+        </span>
+</div>
+<!-- Mobile Device Container 1 -->
+<div class="relative w-[390px] h-[844px] rounded-[48px] overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.8),0_0_0_12px_#1C1A17,0_0_0_14px_#332E27] paper-canvas flex flex-col select-none">
+<!-- iOS Dynamic Island & Status Bar -->
+<div class="w-full h-11 pt-3 px-7 flex items-center justify-between z-30 shrink-0">
+<span class="text-xs font-semibold tracking-tight text-[#1C1A17]">9:41</span>
+<!-- Dynamic Island pill -->
+<div class="w-24 h-5 bg-[#1C1A17] rounded-full mx-auto -mt-1 flex items-center justify-end px-2">
+<div class="w-2.5 h-2.5 rounded-full bg-[#0E0D0B] border border-[#2A2622]"></div>
+</div>
+<div class="flex items-center gap-1.5 text-[#1C1A17]">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z" opacity="0.3"></path>
+<path d="M18.5 12c0-3.59-2.91-6.5-6.5-6.5S5.5 8.41 5.5 12c0 1.61.59 3.09 1.56 4.23L12 19.34l4.94-3.11c.97-1.14 1.56-2.62 1.56-4.23z"></path>
+</svg>
+<div class="w-5 h-2.5 rounded-sm border border-[#1C1A17] p-0.5 flex items-center">
+<div class="w-2.5 h-full bg-[#1C1A17] rounded-2xs"></div>
+</div>
+</div>
+</div>
+<!-- 56 px Top Bar -->
+<nav class="h-14 px-4 flex items-center justify-between shrink-0 z-20">
+<button aria-label="Go back" class="w-11 h-11 rounded-full flex items-center justify-center text-[#1C1A17] hover:bg-[#F1E8D8]/70 active:scale-95 transition-all">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</button>
+<!-- Centre: 3-Step Stepper -->
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1.5 relative">
+<div class="flex flex-col items-center">
+<span class="w-2.5 h-2.5 rounded-full bg-[#1C1A17] ring-4 ring-[#1C1A17]/10"></span>
+</div>
+<div class="w-8 h-[1.5px] bg-[#E4D9C6]"></div>
+<div class="flex flex-col items-center">
+<span class="w-2 h-2 rounded-full bg-[#E4D9C6]"></span>
+</div>
+<div class="w-8 h-[1.5px] bg-[#E4D9C6]"></div>
+<div class="flex flex-col items-center">
+<span class="w-2 h-2 rounded-full bg-[#E4D9C6]"></span>
+</div>
+</div>
+<!-- Stepper labels -->
+<div class="flex items-center justify-between w-[92px] mt-1">
+<span class="text-[10px] font-semibold tracking-tight text-[#1C1A17]">Love</span>
+<span class="text-[10px] font-medium tracking-tight text-[#8C827A]">Read</span>
+<span class="text-[10px] font-medium tracking-tight text-[#8C827A]">Avoid</span>
+</div>
+</div>
+<!-- Right: Tertiary text button "Skip for now" -->
+<button class="h-11 px-2 flex items-center justify-center text-xs font-medium text-[#5A5048] hover:text-[#1C1A17] active:opacity-70 transition-colors">
+            Skip for now
+          </button>
+</nav>
+<!-- Scrollable Body Content -->
+<main class="flex-1 overflow-y-auto custom-scroll px-6 pt-1 pb-4">
+<!-- 120 px Illustration Placeholder -->
+<div class="w-full h-[120px] rounded-2xl bg-[#F1E8D8]/70 border border-dashed border-[#D6C8B2] flex flex-col items-center justify-center p-3 relative overflow-hidden mb-5">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-[#FAF5EC]/60 blur-xs"></div>
+<div class="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-[#FAF5EC]/40 blur-xs"></div>
+<div class="w-9 h-9 rounded-full bg-[#FAF5EC] border border-[#E4D9C6] flex items-center justify-center text-[#B8325A] shadow-xs mb-1.5 z-10">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+<path d="M12 6v6"></path>
+<path d="M9 9h6"></path>
+</svg>
+</div>
+<div class="px-2.5 py-0.5 rounded-full bg-[#FAF5EC] border border-[#E4D9C6] text-[10px] font-semibold tracking-wider text-[#5A5048] uppercase z-10">
+              genres illustration
+            </div>
+<span class="text-[11px] text-[#8C827A] mt-1 font-hand text-sm z-10">
+              favourite book stacks &amp; paper notes
+            </span>
+</div>
+<!-- H1 Title & Description -->
+<div class="mb-6">
+<h1 class="font-display font-semibold text-[30px] leading-[36px] text-[#1C1A17] tracking-tight">
+              What do you love to read?
+            </h1>
+<p class="text-[15px] leading-[22px] text-[#5A5048] mt-2 font-normal">
+              Pick up to five of each. You can change these any time in Profile.
+            </p>
+</div>
+<!-- Section: Genres -->
+<section class="mb-6">
+<div class="flex items-baseline justify-between mb-3">
+<h2 class="font-display font-semibold text-[17px] text-[#1C1A17] tracking-tight">
+                Genres
+              </h2>
+<span class="text-[13px] font-semibold text-[#5A5048]">
+                2 of 5
+              </span>
+</div>
+<!-- Wrapping Chips -->
+<div class="flex flex-wrap gap-2">
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Mystery
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Thriller
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Fantasy
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Science fiction
+              </button>
+<!-- Literary fiction (SELECTED) -->
+<button class="h-10 pl-3.5 pr-4 rounded-full border border-[#F6DDE2] bg-[#F6DDE2] text-[15px] font-medium text-[#8E1840] flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all ring-1 ring-[#8E1840]/20">
+<svg class="w-4 h-4 text-[#8E1840]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Literary fiction</span>
+</button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Romance
+              </button>
+<!-- Historical fiction (SELECTED) -->
+<button class="h-10 pl-3.5 pr-4 rounded-full border border-[#F6DDE2] bg-[#F6DDE2] text-[15px] font-medium text-[#8E1840] flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all ring-1 ring-[#8E1840]/20">
+<svg class="w-4 h-4 text-[#8E1840]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Historical fiction</span>
+</button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Horror
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Biography
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Nonfiction
+              </button>
+</div>
+</section>
+<!-- Section: Themes -->
+<section class="mb-4">
+<div class="flex items-baseline justify-between mb-3">
+<h2 class="font-display font-semibold text-[17px] text-[#1C1A17] tracking-tight">
+                Themes
+              </h2>
+<span class="text-[13px] font-semibold text-[#5A5048]">
+                1 of 5
+              </span>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Identity
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Family
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Power
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Survival
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Justice
+              </button>
+<!-- Love (SELECTED) -->
+<button class="h-10 pl-3.5 pr-4 rounded-full border border-[#F6DDE2] bg-[#F6DDE2] text-[15px] font-medium text-[#8E1840] flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all ring-1 ring-[#8E1840]/20">
+<svg class="w-4 h-4 text-[#8E1840]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Love</span>
+</button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Grief
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Discovery
+              </button>
+</div>
+</section>
+<!-- Soft Marginalia Hint in Caveat -->
+<div class="mt-4 mb-2 flex items-center gap-2">
+<span class="font-hand text-[#B8325A] text-base leading-none">
+              tap any chip to add or remove
+            </span>
+<svg class="w-6 h-3 text-[#B8325A]/70" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 40 16">
+<path d="M2 14C12 4 28 4 38 12" stroke-linecap="round"></path>
+</svg>
+</div>
+</main>
+<!-- Sticky Footer -->
+<footer class="w-full bg-[#FAF5EC]/95 backdrop-blur-md border-t border-[#E4D9C6] px-6 pt-3.5 pb-6 shrink-0 z-30 flex items-center justify-between">
+<button class="h-12 px-3 flex items-center justify-center text-[15px] font-medium text-[#5A5048] hover:text-[#1C1A17] active:opacity-70 transition-colors">
+            Back
+          </button>
+<button class="h-[50px] px-7 rounded-xl bg-[#1C1A17] text-[#FAF5EC] text-[15px] font-medium tracking-tight flex items-center justify-center gap-1.5 shadow-sm hover:bg-[#2C2924] active:scale-[0.98] transition-all">
+<span>Continue</span>
+<span class="text-base">→</span>
+</button>
+</footer>
+<!-- iOS Home Indicator -->
+<div class="w-full flex justify-center pb-2 bg-[#FAF5EC] shrink-0">
+<div class="w-32 h-1 bg-[#1C1A17]/25 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- ==================== FRAME 2: STATE 2 (MAXIMUM SELECTION / 5 OF 5) ==================== -->
+<div class="flex flex-col items-center">
+<!-- Frame Label & Badge -->
+<div class="w-[390px] flex items-center justify-between mb-3.5 px-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#E3A33B]"></span>
+<span class="text-sm font-semibold tracking-tight text-[#FAF5EC]">State 2 — Maximum Selection Limit</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#8E1840]/20 text-[#F6DDE2] border border-[#8E1840]/40">
+          5 of 5 (Selection Cap)
+        </span>
+</div>
+<!-- Mobile Device Container 2 -->
+<div class="relative w-[390px] h-[844px] rounded-[48px] overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.8),0_0_0_12px_#1C1A17,0_0_0_14px_#332E27] paper-canvas flex flex-col select-none">
+<!-- iOS Dynamic Island & Status Bar -->
+<div class="w-full h-11 pt-3 px-7 flex items-center justify-between z-30 shrink-0">
+<span class="text-xs font-semibold tracking-tight text-[#1C1A17]">9:41</span>
+<!-- Dynamic Island pill -->
+<div class="w-24 h-5 bg-[#1C1A17] rounded-full mx-auto -mt-1 flex items-center justify-end px-2">
+<div class="w-2.5 h-2.5 rounded-full bg-[#0E0D0B] border border-[#2A2622]"></div>
+</div>
+<div class="flex items-center gap-1.5 text-[#1C1A17]">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z" opacity="0.3"></path>
+<path d="M18.5 12c0-3.59-2.91-6.5-6.5-6.5S5.5 8.41 5.5 12c0 1.61.59 3.09 1.56 4.23L12 19.34l4.94-3.11c.97-1.14 1.56-2.62 1.56-4.23z"></path>
+</svg>
+<div class="w-5 h-2.5 rounded-sm border border-[#1C1A17] p-0.5 flex items-center">
+<div class="w-2.5 h-full bg-[#1C1A17] rounded-2xs"></div>
+</div>
+</div>
+</div>
+<!-- 56 px Top Bar -->
+<nav class="h-14 px-4 flex items-center justify-between shrink-0 z-20">
+<button aria-label="Go back" class="w-11 h-11 rounded-full flex items-center justify-center text-[#1C1A17] hover:bg-[#F1E8D8]/70 active:scale-95 transition-all">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</button>
+<!-- Centre: 3-Step Stepper -->
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-1.5 relative">
+<div class="flex flex-col items-center">
+<span class="w-2.5 h-2.5 rounded-full bg-[#1C1A17] ring-4 ring-[#1C1A17]/10"></span>
+</div>
+<div class="w-8 h-[1.5px] bg-[#E4D9C6]"></div>
+<div class="flex flex-col items-center">
+<span class="w-2 h-2 rounded-full bg-[#E4D9C6]"></span>
+</div>
+<div class="w-8 h-[1.5px] bg-[#E4D9C6]"></div>
+<div class="flex flex-col items-center">
+<span class="w-2 h-2 rounded-full bg-[#E4D9C6]"></span>
+</div>
+</div>
+<!-- Stepper labels -->
+<div class="flex items-center justify-between w-[92px] mt-1">
+<span class="text-[10px] font-semibold tracking-tight text-[#1C1A17]">Love</span>
+<span class="text-[10px] font-medium tracking-tight text-[#8C827A]">Read</span>
+<span class="text-[10px] font-medium tracking-tight text-[#8C827A]">Avoid</span>
+</div>
+</div>
+<!-- Right: Tertiary text button "Skip for now" -->
+<button class="h-11 px-2 flex items-center justify-center text-xs font-medium text-[#5A5048] hover:text-[#1C1A17] active:opacity-70 transition-colors">
+            Skip for now
+          </button>
+</nav>
+<!-- Scrollable Body Content -->
+<main class="flex-1 overflow-y-auto custom-scroll px-6 pt-1 pb-4">
+<!-- 120 px Illustration Placeholder -->
+<div class="w-full h-[120px] rounded-2xl bg-[#F1E8D8]/70 border border-dashed border-[#D6C8B2] flex flex-col items-center justify-center p-3 relative overflow-hidden mb-5">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-[#FAF5EC]/60 blur-xs"></div>
+<div class="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-[#FAF5EC]/40 blur-xs"></div>
+<div class="w-9 h-9 rounded-full bg-[#FAF5EC] border border-[#E4D9C6] flex items-center justify-center text-[#B8325A] shadow-xs mb-1.5 z-10">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+<path d="M12 6v6"></path>
+<path d="M9 9h6"></path>
+</svg>
+</div>
+<div class="px-2.5 py-0.5 rounded-full bg-[#FAF5EC] border border-[#E4D9C6] text-[10px] font-semibold tracking-wider text-[#5A5048] uppercase z-10">
+              genres illustration
+            </div>
+<span class="text-[11px] text-[#8C827A] mt-1 font-hand text-sm z-10">
+              favourite book stacks &amp; paper notes
+            </span>
+</div>
+<!-- H1 Title & Description -->
+<div class="mb-6">
+<h1 class="font-display font-semibold text-[30px] leading-[36px] text-[#1C1A17] tracking-tight">
+              What do you love to read?
+            </h1>
+<p class="text-[15px] leading-[22px] text-[#5A5048] mt-2 font-normal">
+              Pick up to five of each. You can change these any time in Profile.
+            </p>
+</div>
+<!-- Section: Genres (5 of 5 reached) -->
+<section class="mb-6">
+<div class="flex items-baseline justify-between mb-3">
+<h2 class="font-display font-semibold text-[17px] text-[#1C1A17] tracking-tight">
+                Genres
+              </h2>
+<span class="text-[13px] font-semibold text-[#5A5048]">
+                5 of 5
+              </span>
+</div>
+<!-- Wrapping Chips: 5 Selected, 5 Disabled (opacity: 0.4, cursor: not-allowed) -->
+<div class="flex flex-wrap gap-2">
+<!-- 1. Mystery (SELECTED) -->
+<button class="h-10 pl-3.5 pr-4 rounded-full border border-[#F6DDE2] bg-[#F6DDE2] text-[15px] font-medium text-[#8E1840] flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all ring-1 ring-[#8E1840]/20">
+<svg class="w-4 h-4 text-[#8E1840]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Mystery</span>
+</button>
+<!-- 2. Thriller (SELECTED) -->
+<button class="h-10 pl-3.5 pr-4 rounded-full border border-[#F6DDE2] bg-[#F6DDE2] text-[15px] font-medium text-[#8E1840] flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all ring-1 ring-[#8E1840]/20">
+<svg class="w-4 h-4 text-[#8E1840]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Thriller</span>
+</button>
+<!-- Fantasy (DISABLED) -->
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] opacity-40 cursor-not-allowed" disabled="">
+                Fantasy
+              </button>
+<!-- Science fiction (DISABLED) -->
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] opacity-40 cursor-not-allowed" disabled="">
+                Science fiction
+              </button>
+<!-- 3. Literary fiction (SELECTED) -->
+<button class="h-10 pl-3.5 pr-4 rounded-full border border-[#F6DDE2] bg-[#F6DDE2] text-[15px] font-medium text-[#8E1840] flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all ring-1 ring-[#8E1840]/20">
+<svg class="w-4 h-4 text-[#8E1840]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Literary fiction</span>
+</button>
+<!-- Romance (DISABLED) -->
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] opacity-40 cursor-not-allowed" disabled="">
+                Romance
+              </button>
+<!-- 4. Historical fiction (SELECTED) -->
+<button class="h-10 pl-3.5 pr-4 rounded-full border border-[#F6DDE2] bg-[#F6DDE2] text-[15px] font-medium text-[#8E1840] flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all ring-1 ring-[#8E1840]/20">
+<svg class="w-4 h-4 text-[#8E1840]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Historical fiction</span>
+</button>
+<!-- Horror (DISABLED) -->
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] opacity-40 cursor-not-allowed" disabled="">
+                Horror
+              </button>
+<!-- 5. Biography (SELECTED) -->
+<button class="h-10 pl-3.5 pr-4 rounded-full border border-[#F6DDE2] bg-[#F6DDE2] text-[15px] font-medium text-[#8E1840] flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all ring-1 ring-[#8E1840]/20">
+<svg class="w-4 h-4 text-[#8E1840]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Biography</span>
+</button>
+<!-- Nonfiction (DISABLED) -->
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] opacity-40 cursor-not-allowed" disabled="">
+                Nonfiction
+              </button>
+</div>
+<!-- Small Info Line directly under the genre chips -->
+<div class="mt-3 flex items-center gap-1.5 text-[13px] text-[#5A5048]">
+<svg class="w-4 h-4 text-[#5A5048] shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+<span>That's five. Remove one to choose another.</span>
+</div>
+</section>
+<!-- Section: Themes -->
+<section class="mb-4">
+<div class="flex items-baseline justify-between mb-3">
+<h2 class="font-display font-semibold text-[17px] text-[#1C1A17] tracking-tight">
+                Themes
+              </h2>
+<span class="text-[13px] font-semibold text-[#5A5048]">
+                1 of 5
+              </span>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Identity
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Family
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Power
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Survival
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Justice
+              </button>
+<!-- Love (SELECTED) -->
+<button class="h-10 pl-3.5 pr-4 rounded-full border border-[#F6DDE2] bg-[#F6DDE2] text-[15px] font-medium text-[#8E1840] flex items-center gap-1.5 shadow-2xs active:scale-95 transition-all ring-1 ring-[#8E1840]/20">
+<svg class="w-4 h-4 text-[#8E1840]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Love</span>
+</button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Grief
+              </button>
+<button class="h-10 px-4 rounded-full border border-[#E4D9C6] bg-[#FFFDF8] text-[15px] font-medium text-[#1C1A17] hover:border-[#5A5048] active:scale-95 transition-all">
+                Discovery
+              </button>
+</div>
+</section>
+<!-- Soft Marginalia Hint in Caveat -->
+<div class="mt-4 mb-2 flex items-center gap-2">
+<span class="font-hand text-[#B8325A] text-base leading-none">
+              tap any chip to add or remove
+            </span>
+<svg class="w-6 h-3 text-[#B8325A]/70" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 40 16">
+<path d="M2 14C12 4 28 4 38 12" stroke-linecap="round"></path>
+</svg>
+</div>
+</main>
+<!-- Sticky Footer -->
+<footer class="w-full bg-[#FAF5EC]/95 backdrop-blur-md border-t border-[#E4D9C6] px-6 pt-3.5 pb-6 shrink-0 z-30 flex items-center justify-between">
+<button class="h-12 px-3 flex items-center justify-center text-[15px] font-medium text-[#5A5048] hover:text-[#1C1A17] active:opacity-70 transition-colors">
+            Back
+          </button>
+<button class="h-[50px] px-7 rounded-xl bg-[#1C1A17] text-[#FAF5EC] text-[15px] font-medium tracking-tight flex items-center justify-center gap-1.5 shadow-sm hover:bg-[#2C2924] active:scale-[0.98] transition-all">
+<span>Continue</span>
+<span class="text-base">→</span>
+</button>
+</footer>
+<!-- iOS Home Indicator -->
+<div class="w-full flex justify-center pb-2 bg-[#FAF5EC] shrink-0">
+<div class="w-32 h-1 bg-[#1C1A17]/25 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Design Spec Legend / Metadata Footer -->
+<footer class="mt-12 text-center text-xs text-[#8C827A] max-w-[700px]">
+<span class="font-semibold text-[#D8CFBF]">Marginalia System Spec:</span> 
+    Step 1 of 3 (Love) · Two 390 × 844 px side-by-side frames · Initial state (2/5) vs. Capped limit state (5/5 with 40% disabled unselected chips &amp; helper note) · Fraunces 600 headlines · Instrument Sans 500/600 chips · Selected rose accent (#F6DDE2 / #8E1840) · Ink CTA (#1C1A17)
+  </footer>
+</body></html>

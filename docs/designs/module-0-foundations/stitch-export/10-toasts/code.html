@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Hunter — Toast Notification Specifications (Desktop &amp; Mobile)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1C1A17',
+            'ink-soft': '#5A5048',
+            'ink-muted': '#8A7E72',
+            paper: '#FAF5EC',
+            'paper-card': '#FFFDF8',
+            'paper-deep': '#F1E8D8',
+            'paper-cream': '#FAF5EC',
+            hairline: '#E4D9C6',
+            'hairline-strong': '#D5C7B0',
+            marigold: '#E3A33B',
+            danger: '#B3261E',
+            'danger-bg': '#FDF2F2',
+            success: '#2F6B47',
+            rose: '#B8325A',
+            'rose-light': '#F48BA7',
+            'rose-soft': '#F7D6DF',
+            'rose-tint': '#FCEDF2',
+            sage: '#9BB09A',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Instrument Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive'],
+          },
+          boxShadow: {
+            toast: '0 8px 24px -4px rgba(28, 26, 23, 0.28), 0 2px 6px -1px rgba(28, 26, 23, 0.12)',
+            'toast-mobile': '0 10px 28px -4px rgba(28, 26, 23, 0.32), 0 3px 8px -2px rgba(28, 26, 23, 0.16)',
+            soft: '0 1px 3px rgba(28, 26, 23, 0.04), 0 4px 12px rgba(28, 26, 23, 0.03)',
+            elevated: '0 12px 32px rgba(28, 26, 23, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #121110;
+      color: #FAF5EC;
+      font-family: 'Instrument Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D5C7B0;
+      border-radius: 9999px;
+    }
+    .paper-texture {
+      background-image: radial-gradient(rgba(28, 26, 23, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    @keyframes progressCountdown {
+      0% { width: 100%; }
+      100% { width: 0%; }
+    }
+    .progress-bar-anim {
+      animation: progressCountdown 5s linear forwards;
+    }
+  </style>
+</head>
+<body class="p-8 lg:p-12 min-h-screen">
+
+  <!-- Document Header & Artboard Specs -->
+  <header class="max-w-7xl mx-auto mb-10 pb-6 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-rose-light">Book Hunter Component Specs</span>
+        <span class="text-xs text-white/40">Marginalia Design System · Section 10 Feedback</span>
+      </div>
+      <h1 class="text-3xl lg:text-4xl font-serif text-white tracking-tight">Toast Notifications Spec</h1>
+      <p class="text-white/60 text-sm mt-1 max-w-2xl font-normal">
+        Side-by-side comparison of feedback toasts positioned stacked at bottom center on Desktop (1440 × 900) and hovering 16 px above the bottom navigation bar on Mobile (390 × 844).
+      </p>
+    </div>
+    <div class="flex items-center gap-4 text-xs font-mono text-white/50 bg-white/5 px-4 py-2.5 rounded-xl border border-white/10 shrink-0">
+      <div><span class="text-white/30">Radius:</span> <span class="text-white/80 font-medium">12 px</span></div>
+      <span class="text-white/20">|</span>
+      <div><span class="text-white/30">Min-height:</span> <span class="text-white/80 font-medium">48 px</span></div>
+      <span class="text-white/20">|</span>
+      <div><span class="text-white/30">Timer:</span> <span class="text-white/80 font-medium">5.0s</span></div>
+    </div>
+  </header>
+
+  <!-- Side-by-side Showcase Workspace -->
+  <main class="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+
+    <!-- DESKTOP FRAME CONTAINER (Col 7) -->
+    <div class="xl:col-span-7 flex flex-col gap-3">
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <h2 class="text-base font-semibold text-white/90">Desktop Frame <span class="text-xs font-normal text-white/40 font-mono">(1440 × 900 scaled · bottom center stacked)</span></h2>
+        </div>
+        <span class="text-xs font-mono bg-white/5 border border-white/10 px-2 py-0.5 rounded text-white/60">Desktop Presentation</span>
+      </div>
+
+      <!-- DESKTOP SCREEN MOCKUP -->
+      <div class="relative w-full aspect-[16/10] bg-paper rounded-2xl border border-white/15 overflow-hidden shadow-2xl flex flex-col paper-texture select-none">
+        
+        <!-- Desktop App Shell Top Bar & Nav -->
+        <div class="h-14 border-b border-hairline bg-paper flex items-center justify-between px-6 z-10 shrink-0">
+          <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+                <path d="M6 2v20"></path>
+              </svg>
+              <span class="font-serif font-bold text-lg tracking-tight text-ink">Book Hunter</span>
+            </div>
+            <span class="font-handwriting text-rose text-base">your private reading companion</span>
+          </div>
+          <div class="flex items-center gap-3">
+            
+            <div class="w-8 h-8 rounded-full bg-sage/30 text-ink text-xs font-medium flex items-center justify-center border border-sage">AN</div>
+          </div>
+        </div>
+
+        <!-- Desktop Shell Body (Sidebar + Content Canvas) -->
+        <div class="flex-1 flex overflow-hidden relative">
+          <!-- Sidebar Skeletons -->
+          <div class="w-56 border-r border-hairline bg-paper/60 p-4 flex flex-col justify-between shrink-0"><div class="space-y-1.5"><div class="px-3 py-2 rounded-xl bg-ink text-paper text-xs font-medium flex items-center gap-2.5 shadow-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Home</span></div><div class="px-3 py-2 rounded-xl text-ink-soft text-xs font-medium flex items-center gap-2.5 hover:bg-paper-deep/50"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg><span>Discover</span></div><div class="px-3 py-2 rounded-xl text-ink-soft text-xs font-medium flex items-center gap-2.5 hover:bg-paper-deep/50"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 7h.01M17 7h.01M7 17h.01M17 17h.01"></path></svg><span>Shelf Scan</span></div><div class="px-3 py-2 rounded-xl text-ink-soft text-xs font-medium flex items-center justify-between hover:bg-paper-deep/50"><div class="flex items-center gap-2.5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 2v20"></path></svg><span>My Library</span></div><span class="text-[11px] font-mono text-ink-muted">24</span></div><div class="px-3 py-2 rounded-xl text-ink-soft text-xs font-medium flex items-center gap-2.5 hover:bg-paper-deep/50"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path></svg><span>Profile</span></div></div><div class="space-y-2 mt-auto"><div class="p-2.5 bg-paper-card rounded-xl border border-hairline text-left flex items-center gap-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ink-muted"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><div><div class="text-[11px] font-medium text-ink leading-tight">Saved on this device</div><div class="text-[9px] text-ink-muted leading-tight">Private &amp; client-only</div></div></div><div class="p-2 bg-paper-card rounded-xl border border-hairline flex items-center gap-2.5"><div class="w-7 h-7 rounded-full bg-sage/30 text-ink text-xs font-medium flex items-center justify-center border border-sage shrink-0">AN</div><div class="min-w-0 flex-1"><div class="text-xs font-medium text-ink truncate leading-tight">Amara</div><div class="text-[10px] text-ink-muted truncate leading-tight">Reader profile</div></div></div></div></div>
+
+          <!-- Desktop Content Area with Subtle Book Grid Underneath -->
+          <div class="flex-1 p-6 relative overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-widest text-ink-muted mb-1">Wednesday, 18 November</div>
+              <div class="flex items-baseline gap-3 mb-5">
+                <h3 class="text-xl font-serif text-ink font-semibold">Good evening, Amara</h3>
+                <span class="font-handwriting text-rose text-sm underline decoration-rose/40">one book on the go</span>
+              </div>
+
+              <!-- Shelf Skeleton Cards -->
+              <div class="grid grid-cols-5 gap-3 opacity-40">
+                <div class="bg-paper-card border border-hairline rounded-lg p-2.5 flex flex-col">
+                  <div class="aspect-[2/3] bg-paper-deep rounded-md mb-2 flex items-center justify-center text-ink-muted text-[10px]">Overstory</div>
+                  <div class="h-2.5 bg-paper-deep rounded w-3/4 mb-1"></div>
+                  <div class="h-2 bg-paper-deep rounded w-1/2"></div>
+                </div>
+                <div class="bg-paper-card border border-hairline rounded-lg p-2.5 flex flex-col">
+                  <div class="aspect-[2/3] bg-paper-deep rounded-md mb-2 flex items-center justify-center text-ink-muted text-[10px]">Piranesi</div>
+                  <div class="h-2.5 bg-paper-deep rounded w-3/4 mb-1"></div>
+                  <div class="h-2 bg-paper-deep rounded w-1/2"></div>
+                </div>
+                <div class="bg-paper-card border border-hairline rounded-lg p-2.5 flex flex-col">
+                  <div class="aspect-[2/3] bg-paper-deep rounded-md mb-2 flex items-center justify-center text-ink-muted text-[10px]">Remains</div>
+                  <div class="h-2.5 bg-paper-deep rounded w-3/4 mb-1"></div>
+                  <div class="h-2 bg-paper-deep rounded w-1/2"></div>
+                </div>
+                <div class="bg-paper-card border border-hairline rounded-lg p-2.5 flex flex-col">
+                  <div class="aspect-[2/3] bg-paper-deep rounded-md mb-2 flex items-center justify-center text-ink-muted text-[10px]">Klara</div>
+                  <div class="h-2.5 bg-paper-deep rounded w-3/4 mb-1"></div>
+                  <div class="h-2 bg-paper-deep rounded w-1/2"></div>
+                </div>
+                <div class="bg-paper-card border border-hairline rounded-lg p-2.5 flex flex-col border-dashed border-hairline-strong items-center justify-center text-center">
+                  <span class="text-xs text-ink-muted">+ Add book</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- DESKTOP TOAST CONTAINER: STACKED AT BOTTOM CENTRE -->
+            <div class="w-full flex flex-col items-center justify-end pb-4 pt-6 z-30 pointer-events-auto">
+              <div class="w-full max-w-lg flex flex-col gap-2.5 items-stretch">
+                
+                <!-- Toast (c): Error toast with danger icon + Try again -->
+                <div class="relative bg-ink text-paper rounded-xl shadow-toast border border-white/10 px-4 py-3 min-h-[48px] flex items-center justify-between gap-3 group transition-transform hover:scale-[1.01]">
+                  <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded-full bg-danger/20 flex items-center justify-center shrink-0 border border-danger/40">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                      </svg>
+                    </div>
+                    <span class="text-xs lg:text-[13px] text-paper font-normal tracking-normal leading-tight">
+                      Couldn’t change the status. Your book is unchanged.
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button class="px-2.5 py-1 text-xs font-semibold text-paper hover:text-white bg-white/10 hover:bg-white/20 active:bg-white/25 rounded-md transition-colors">
+                      Try again
+                    </button>
+                    <button class="text-white/40 hover:text-white/80 p-0.5 rounded transition-colors" title="Dismiss">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Toast (b): "Saved to your library" + "View" -->
+                <div class="relative bg-ink text-paper rounded-xl shadow-toast border border-white/10 px-4 py-3 min-h-[48px] flex items-center justify-between gap-3 transition-transform hover:scale-[1.01]">
+                  <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded-full bg-success/25 flex items-center justify-center shrink-0 border border-success/40">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                    <span class="text-xs lg:text-[13px] text-paper font-normal tracking-normal">
+                      Saved to your library
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button class="px-2.5 py-1 text-xs font-semibold text-paper-deep hover:text-white bg-white/10 hover:bg-white/20 active:bg-white/25 rounded-md transition-colors underline decoration-white/30 underline-offset-2">
+                      View
+                    </button>
+                    <button class="text-white/40 hover:text-white/80 p-0.5 rounded transition-colors" title="Dismiss">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Toast (a): Removed "Circe" + light rose "Undo" + thin 5s progress line -->
+                <div class="relative bg-ink text-paper rounded-xl shadow-toast border border-white/10 min-h-[48px] overflow-hidden flex flex-col justify-between transition-transform hover:scale-[1.01]">
+                  <div class="px-4 py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                      <!-- Soft trash / removed indicator -->
+                      <div class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FAF5EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 6h18"></path>
+                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                        </svg>
+                      </div>
+                      <span class="text-xs lg:text-[13px] text-paper font-normal tracking-normal">
+                        Removed <strong class="font-serif font-medium italic text-paper-card">“Circe”</strong>
+                      </span>
+                    </div>
+
+                    <!-- Light rose text button "Undo" -->
+                    <div class="flex items-center gap-2.5 shrink-0">
+                      <button class="text-xs font-semibold text-rose-light hover:text-white px-2 py-1 rounded transition-colors underline decoration-rose-light/40 underline-offset-2" style="color: rgb(246, 221, 226); text-decoration-color: rgba(246, 221, 226, 0.4);">
+                        Undo
+                      </button>
+                      <button class="text-white/40 hover:text-white/80 p-0.5 rounded transition-colors" title="Dismiss">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Thin 5-second progress countdown line pinned at bottom -->
+                  <div class="w-full h-[2.5px] bg-white/15 overflow-hidden">
+                    <div class="h-full bg-rose-light progress-bar-anim rounded-r-full" style="background-color: rgb(246, 221, 226);"></div>
+                  </div>
+                </div>
+
+              </div>
+              <div class="mt-2 text-[10px] text-ink-muted font-mono flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
+                <span>Stacked bottom-center · max-w: 512px · radius: 12px</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Desktop Specs Card -->
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4 text-xs space-y-2 text-white/70">
+        <div class="font-semibold text-white flex items-center justify-between">
+          <span>Desktop Toast Stack Specifications</span>
+          <span class="font-mono text-white/40 font-normal">Layer: z-50</span>
+        </div>
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 text-white/60">
+          <li class="bg-white/5 p-2.5 rounded-lg border border-white/5">
+            <strong class="text-white block mb-0.5">Stack Position:</strong>
+            Fixed bottom center with 24 px clearance, stacked vertically (newest toast at bottom or top of queue), 10 px gap.
+          </li>
+          <li class="bg-white/5 p-2.5 rounded-lg border border-white/5">
+            <strong class="text-white block mb-0.5">Material &amp; Contrast:</strong>
+            Fill <code class="text-rose-light font-mono">#1C1A17</code> (ink) with <code class="text-white font-mono">#FAF5EC</code> cream text. High elevation shadow.
+          </li>
+          <li class="bg-white/5 p-2.5 rounded-lg border border-white/5">
+            <strong class="text-white block mb-0.5">Interactive Controls:</strong>
+            All text actions ("Undo", "View", "Try again") have min 44 px hit clearance, 12 px padding, and distinct hover tints.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- MOBILE FRAME CONTAINER (Col 5) -->
+    <div class="xl:col-span-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-light"></span>
+          <h2 class="text-base font-semibold text-white/90">Mobile Frame <span class="text-xs font-normal text-white/40 font-mono">(390 × 844 · 16 px above tab bar)</span></h2>
+        </div>
+        <span class="text-xs font-mono bg-white/5 border border-white/10 px-2 py-0.5 rounded text-white/60">Mobile Presentation</span>
+      </div>
+
+      <!-- MOBILE PHONE VIEWPORT -->
+      <div class="w-full max-w-[390px] mx-auto h-[820px] bg-paper rounded-[44px] border-[5px] border-[#2A2724] shadow-2xl relative overflow-hidden flex flex-col justify-between paper-texture select-none">
+        
+        <!-- Status Bar & Dynamic Island -->
+        <div class="pt-3 px-7 flex items-center justify-between text-ink text-xs font-semibold z-20 shrink-0">
+          <span>9:41</span>
+          <div class="w-24 h-5 bg-[#1C1A17] rounded-full mx-auto -mt-1"></div>
+          <div class="flex items-center gap-1.5">
+            <svg width="14" height="10" viewBox="0 0 16 12" fill="currentColor"><path d="M1 8.5h2v3H1v-3zm4-2.5h2v5.5H5V6zm4-3h2v8.5H9V3zm4-3h2v11.5h-2V0z"></path></svg>
+            <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5C5.2 2.5 2.7 3.6 1 5.4l7 8.6 7-8.6C13.3 3.6 10.8 2.5 8 2.5z"></path></svg>
+            <div class="w-5 h-2.5 border border-ink rounded-sm p-0.5 flex items-center"><div class="w-full h-full bg-ink rounded-2xs"></div></div>
+          </div>
+        </div>
+
+        <!-- Mobile Top App Bar -->
+        <div class="px-5 pt-3 pb-2 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+              <path d="M6 2v20"></path>
+            </svg>
+            <span class="font-serif font-bold text-base text-ink tracking-tight">Book Hunter</span>
+          </div>
+          <div class="w-7 h-7 rounded-full bg-sage/30 text-ink text-[11px] font-medium flex items-center justify-center border border-sage">AN</div>
+        </div>
+
+        <!-- Mobile Content Mockup (Scrolled/Home Feed) -->
+        <div class="flex-1 px-5 pt-2 pb-4 overflow-y-auto custom-scrollbar flex flex-col justify-start">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-ink-muted">Wednesday, 18 November</div>
+          <div class="flex items-baseline gap-2 mb-4">
+            <h4 class="text-lg font-serif text-ink font-semibold">Good evening, Amara</h4>
+            <span class="font-handwriting text-rose text-xs">two on the go</span>
+          </div>
+
+          <!-- Hero Reading Goal Capsule -->
+          
+
+          <!-- Shelf Skeletons -->
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center justify-between text-xs text-ink-soft">
+              <span class="font-medium">Currently Reading</span>
+              <span class="text-[11px] text-ink-muted">Shelf (3)</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 opacity-60">
+              <div class="bg-paper-card border border-hairline rounded-xl p-2 flex flex-col items-center">
+                <div class="w-full aspect-[2/3] bg-paper-deep rounded-md mb-1.5 flex items-center justify-center text-[9px] text-ink-muted">Overstory</div>
+                <div class="w-3/4 h-2 bg-paper-deep rounded mb-1"></div>
+                <div class="w-1/2 h-1.5 bg-paper-deep rounded"></div>
+              </div>
+              <div class="bg-paper-card border border-hairline rounded-xl p-2 flex flex-col items-center">
+                <div class="w-full aspect-[2/3] bg-paper-deep rounded-md mb-1.5 flex items-center justify-center text-[9px] text-ink-muted">Piranesi</div>
+                <div class="w-3/4 h-2 bg-paper-deep rounded mb-1"></div>
+                <div class="w-1/2 h-1.5 bg-paper-deep rounded"></div>
+              </div>
+              <div class="bg-paper-card border border-hairline rounded-xl p-2 flex flex-col items-center">
+                <div class="w-full aspect-[2/3] bg-paper-deep rounded-md mb-1.5 flex items-center justify-center text-[9px] text-ink-muted">Remains</div>
+                <div class="w-3/4 h-2 bg-paper-deep rounded mb-1"></div>
+                <div class="w-1/2 h-1.5 bg-paper-deep rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Annotated Callout Note -->
+          <div class="p-3 bg-paper-deep/60 rounded-xl border border-hairline text-center mt-auto">
+            <span class="font-handwriting text-rose text-sm">Toasts stack neatly above the navigation bar</span>
+          </div>
+        </div>
+
+        <!-- BOTTOM AREA: TOAST CONTAINER + BOTTOM TAB BAR -->
+        <div class="relative z-30 shrink-0 flex flex-col items-center">
+          
+          <!-- MOBILE TOAST STACK: SITTING EXACTLY 16 PX ABOVE TAB BAR -->
+          <div class="w-full px-4 mb-4 flex flex-col gap-2.5 items-stretch pointer-events-auto">
+            
+            <!-- Mobile Toast (c): Error Toast -->
+            <div class="bg-ink text-paper rounded-xl shadow-toast-mobile border border-white/10 px-3.5 py-2.5 min-h-[48px] flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-full bg-danger/25 flex items-center justify-center shrink-0 border border-danger/40">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </div>
+                <span class="text-[11px] text-paper font-normal leading-tight">
+                  Couldn’t change status. Your book is unchanged.
+                </span>
+              </div>
+              <button class="px-2 py-1 text-[11px] font-semibold text-paper bg-white/10 hover:bg-white/20 active:bg-white/25 rounded shrink-0">
+                Try again
+              </button>
+            </div>
+
+            <!-- Mobile Toast (b): "Saved to your library" + "View" -->
+            <div class="bg-ink text-paper rounded-xl shadow-toast-mobile border border-white/10 px-3.5 py-2.5 min-h-[48px] flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-6 h-6 rounded-full bg-success/25 flex items-center justify-center shrink-0 border border-success/40">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F6B47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <span class="text-[12px] text-paper font-normal">
+                  Saved to your library
+                </span>
+              </div>
+              <button class="px-2 py-1 text-[11px] font-semibold text-paper-deep bg-white/10 hover:bg-white/20 rounded shrink-0 underline decoration-white/40">
+                View
+              </button>
+            </div>
+
+            <!-- Mobile Toast (a): Removed "Circe" + Light rose "Undo" + 5s Progress Line -->
+            <div class="bg-ink text-paper rounded-xl shadow-toast-mobile border border-white/10 min-h-[48px] overflow-hidden flex flex-col justify-between">
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FAF5EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 6h18"></path>
+                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                    </svg>
+                  </div>
+                  <span class="text-[12px] text-paper font-normal">
+                    Removed <strong class="font-serif italic font-medium">“Circe”</strong>
+                  </span>
+                </div>
+                
+                <button class="text-[11px] font-semibold text-rose-light hover:text-white px-2 py-1 rounded shrink-0 underline decoration-rose-light/40" style="color: rgb(246, 221, 226); text-decoration-color: rgba(246, 221, 226, 0.4);">
+                  Undo
+                </button>
+              </div>
+
+              <!-- Thin 5-second progress countdown line -->
+              <div class="w-full h-[2.5px] bg-white/15 overflow-hidden">
+                <div class="h-full bg-rose-light progress-bar-anim rounded-r-full" style="background-color: rgb(246, 221, 226);"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 16 PX CLEARANCE INDICATOR (Annotated) -->
+          <div class="w-full flex items-center justify-center gap-2 -mt-2 mb-1">
+            <span class="h-[1px] w-12 bg-rose-light/40"></span>
+            <span class="text-[10px] font-mono text-rose-light font-medium bg-[#1C1A17] px-2 py-0.5 rounded-full border border-rose-light/30">16 px clearance above tab bar</span>
+            <span class="h-[1px] w-12 bg-rose-light/40"></span>
+          </div>
+
+          <!-- FIXED BOTTOM TAB BAR (64 px + home indicator) -->
+          <div class="w-full bg-paper-card border-t border-hairline px-4 pt-2 pb-4 flex items-center justify-around relative">
+            
+            <!-- Tab 1: Home (Active) -->
+            <div class="flex flex-col items-center gap-0.5 cursor-pointer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1A17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              </svg>
+              <span class="text-[10px] font-semibold text-ink">Home</span>
+              <span class="w-1 h-1 rounded-full bg-rose mt-0.5"></span>
+            </div>
+
+            <!-- Tab 2: Discover -->
+            <div class="flex flex-col items-center gap-0.5 cursor-pointer opacity-70">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5048" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+              <span class="text-[10px] font-medium text-ink-soft">Discover</span>
+            </div>
+
+            <!-- Tab 3: Raised Scan Button -->
+            <div class="-mt-6 flex flex-col items-center">
+              <div class="w-12 h-12 rounded-full bg-ink text-paper flex items-center justify-center shadow-lg border-2 border-paper-card active:scale-95 transition-transform">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                  <circle cx="12" cy="12" r="3" fill="#B8325A"></circle>
+                </svg>
+              </div>
+              <span class="text-[9px] font-medium text-ink-soft mt-1">Scan</span>
+            </div>
+
+            <!-- Tab 4: Library -->
+            <div class="flex flex-col items-center gap-0.5 cursor-pointer opacity-70">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5048" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+                <path d="M6 2v20"></path>
+              </svg>
+              <span class="text-[10px] font-medium text-ink-soft">Library</span>
+            </div>
+
+            <!-- Tab 5: Me -->
+            <div class="flex flex-col items-center gap-0.5 cursor-pointer opacity-70">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5048" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="7" r="4"></circle>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              </svg>
+              <span class="text-[10px] font-medium text-ink-soft">Me</span>
+            </div>
+
+          </div>
+
+          <!-- iOS Home Indicator Pill -->
+          <div class="w-full bg-paper-card flex justify-center pb-2">
+            <div class="w-32 h-1 bg-ink/20 rounded-full"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Mobile Specs Card -->
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4 text-xs space-y-2 text-white/70">
+        <div class="font-semibold text-white flex items-center justify-between">
+          <span>Mobile Placement &amp; Tap Rules</span>
+          <span class="font-mono text-white/40 font-normal">Inset: 16 px</span>
+        </div>
+        <p class="text-white/60 leading-relaxed">
+          The toasts float as transient floating cards with <strong class="text-white">16 px clearance above the 64 px bottom tab bar</strong>. This ensures bottom navigation remains reachable without thumb overlap or accidental dismissals during tab switches.
+        </p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Detailed Token Reference Table -->
+  <section class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-serif text-white">Toast Anatomy &amp; Token Specifications</h3>
+      <span class="text-xs font-mono text-white/40">Tokens extracted from Marginalia Design System</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div class="bg-white/5 border border-white/10 rounded-xl p-4"><div class="flex items-center gap-2 mb-2"><span class="w-2 h-2 rounded-full" style="background-color: #F6DDE2;"></span><h4 class="font-semibold text-sm text-white">State (a): Destructive Undo</h4></div><div class="space-y-1.5 text-xs text-white/60"><p><span class="text-white/40">Trigger:</span> User deletes/removes a book.</p><p><span class="text-white/40">Copy:</span> <code class="text-white">Removed “Circe”</code> with book title in Fraunces italic.</p><p><span class="text-white/40">Undo Button:</span> Rose-wash text button (<code class="font-mono" style="color: #F6DDE2;">#F6DDE2</code>) with hover underline.</p><p><span class="text-white/40">Timer:</span> 2.5 px progress indicator bar running 5.0s countdown (<code class="font-mono" style="color: #F6DDE2;">#F6DDE2</code>).</p></div></div><div class="bg-white/5 border border-white/10 rounded-xl p-4"><div class="flex items-center gap-2 mb-2"><span class="w-2 h-2 rounded-full" style="background-color: #2F6B47;"></span><h4 class="font-semibold text-sm text-white">State (b): Success Confirmation</h4></div><div class="space-y-1.5 text-xs text-white/60"><p><span class="text-white/40">Trigger:</span> Book added to library or collection.</p><p><span class="text-white/40">Copy:</span> <code class="text-white">Saved to your library</code></p><p><span class="text-white/40">Icon:</span> 14 px checkmark in success circular chip (<code class="font-mono" style="color: #2F6B47;">#2F6B47</code>).</p><p><span class="text-white/40">View Link:</span> Quick navigation link in cream paper tint.</p></div></div><div class="bg-white/5 border border-white/10 rounded-xl p-4"><div class="flex items-center gap-2 mb-2"><span class="w-2 h-2 rounded-full" style="background-color: #B3261E;"></span><h4 class="font-semibold text-sm text-white">State (c): Error Alert</h4></div><div class="space-y-1.5 text-xs text-white/60"><p><span class="text-white/40">Trigger:</span> Network failure or local storage error.</p><p><span class="text-white/40">Copy:</span> <code class="text-white">Couldn’t change the status. Your book is unchanged.</code></p><p><span class="text-white/40">Danger Icon:</span> Exclamation circle in danger red (<code class="font-mono" style="color: #B3261E;">#B3261E</code>).</p><p><span class="text-white/40">Action:</span> High-affordance <code class="text-white">Try again</code> retry button.</p></div></div></div>
+  </section>
+
+
+
+
+</body></html>

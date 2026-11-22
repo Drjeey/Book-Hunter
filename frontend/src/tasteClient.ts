@@ -19,14 +19,14 @@ export type TasteOptions = {
 }
 export type TasteResponse = { profile: TasteProfileValue; options: TasteOptions }
 
-const options: TasteOptions = {
+export const tasteOptions: TasteOptions = {
   genres: ['Mystery', 'Thriller', 'Fantasy', 'Science fiction', 'Literary fiction', 'Romance', 'Historical fiction', 'Horror', 'Biography', 'Nonfiction'],
   themes: ['Identity', 'Family', 'Power', 'Survival', 'Justice', 'Love', 'Grief', 'Discovery'],
   avoidTraits: ['Graphic violence', 'Explicit content', 'Slow openings', 'Ambiguous endings', 'Heavy romance', 'Complex prose'],
   paces: ['any', 'slow', 'balanced', 'fast'],
   writingStyles: ['any', 'direct', 'lyrical'],
 }
-const emptyProfile: TasteProfileValue = {
+export const emptyTasteProfile: TasteProfileValue = {
   favoriteGenres: [], favoriteThemes: [], avoidTraits: [], preferredPace: 'any',
   twistInterest: null, psychologicalDepth: null, writingStyle: 'any', updatedAt: null,
 }
@@ -58,11 +58,11 @@ function validateSelection(values: string[], allowed: string[]) {
 
 function validate(profile: TasteProfileValue) {
   const interest = (value: number | null) => value === null || (Number.isInteger(value) && value >= 1 && value <= 5)
-  if (!validateSelection(profile.favoriteGenres, options.genres)
-    || !validateSelection(profile.favoriteThemes, options.themes)
-    || !validateSelection(profile.avoidTraits, options.avoidTraits)
-    || !options.paces.includes(profile.preferredPace)
-    || !options.writingStyles.includes(profile.writingStyle)
+  if (!validateSelection(profile.favoriteGenres, tasteOptions.genres)
+    || !validateSelection(profile.favoriteThemes, tasteOptions.themes)
+    || !validateSelection(profile.avoidTraits, tasteOptions.avoidTraits)
+    || !tasteOptions.paces.includes(profile.preferredPace)
+    || !tasteOptions.writingStyles.includes(profile.writingStyle)
     || !interest(profile.twistInterest) || !interest(profile.psychologicalDepth)) {
     throw new Error('Choose valid reading preferences and try again.')
   }
@@ -74,7 +74,7 @@ export async function loadTasteProfile(): Promise<TasteResponse> {
   return new Promise((resolve, reject) => {
     const transaction = database.transaction('taste', 'readonly')
     const request = transaction.objectStore('taste').get('reader')
-    request.onsuccess = () => resolve({ profile: request.result ?? { ...emptyProfile }, options })
+    request.onsuccess = () => resolve({ profile: request.result ?? { ...emptyTasteProfile }, options: tasteOptions })
     request.onerror = () => reject(request.error ?? new Error('Reading preferences could not be loaded.'))
     transaction.oncomplete = () => database.close()
     transaction.onabort = () => database.close()
@@ -89,7 +89,7 @@ export async function saveTasteProfile(profile: TasteProfileValue): Promise<Tast
   return new Promise((resolve, reject) => {
     const transaction = database.transaction('taste', 'readwrite')
     transaction.objectStore('taste').put(saved, 'reader')
-    transaction.oncomplete = () => { database.close(); resolve({ profile: saved, options }) }
+    transaction.oncomplete = () => { database.close(); resolve({ profile: saved, options: tasteOptions }) }
     const fail = () => { database.close(); reject(transaction.error ?? new Error('Reading preferences could not be saved.')) }
     transaction.onerror = fail
     transaction.onabort = fail

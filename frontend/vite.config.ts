@@ -1,29 +1,59 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const publicSite = loadEnv(mode, process.cwd(), 'VITE_').VITE_PUBLIC_SITE === 'true'
+  return {
   plugins: [
     react(),
     tailwindcss(),
+    ...(publicSite ? [{
+      name: 'local-public-book-search',
+      async configureServer(server) {
+        // Netlify supplies this route after deployment. Vite supplies it locally.
+        const moduleUrl = pathToFileURL(resolve(process.cwd(), '../backend/src/books/search.js')).href
+        const { searchBooks, SearchProviderError } = await import(moduleUrl)
+        server.middlewares.use('/api/v1/books', (request, response) => {
+          const send = (status: number, data: unknown) => {
+            response.statusCode = status
+            response.setHeader('Content-Type', 'application/json; charset=utf-8')
+            response.setHeader('Cache-Control', 'no-store')
+            response.end(JSON.stringify(data))
+          }
+          if (request.method !== 'GET') { send(405, { error: 'Use GET to search books.' }); return }
+          const url = new URL(request.url ?? '/', 'http://localhost')
+          void searchBooks({ query: url.searchParams.get('query'), page: url.searchParams.get('page') })
+            .then((result: unknown) => send(200, result))
+            .catch((error: unknown) => {
+              if (error instanceof SearchProviderError) {
+                const providerError = error as Error & { status: number }
+                send(providerError.status, { error: providerError.message })
+                return
+              }
+              console.error('Local book search failed:', error)
+              send(500, { error: 'Book search could not be completed.' })
+            })
+        })
+      },
+    } satisfies import('vite').Plugin] : []),
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
         name: 'Book Hunter',
         short_name: 'Book Hunter',
         description: 'Your private reading companion',
-        theme_color: '#971643',
-        background_color: '#fff8f6',
+        theme_color: '#faf5ec',
+        background_color: '#faf5ec',
         display: 'standalone',
         icons: [{ src: '/book-hunt-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
     }),
   ],
-  server: {
-    proxy: {
-      '/api': 'http://127.0.0.1:8000',
-    },
-  },
+  server: publicSite ? {} : { proxy: { '/api': 'http://127.0.0.1:8000' } },
+  }
 })

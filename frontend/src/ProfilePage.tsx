@@ -104,6 +104,7 @@ export default function ProfilePage() {
       await saveReaderProfile(profile)
       setSavedProfile(profile)
       setDraftProfile(profile)
+      window.dispatchEvent(new Event('bookhunt:profile-updated'))
       setNameTouched(false)
       setMessage('Your profile was saved on this device.')
     } catch {

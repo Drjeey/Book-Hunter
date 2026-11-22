@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Book Hunter — Reflection Drawer (Circe)</title>
+<!-- Google Fonts: Fraunces, Instrument Sans, Caveat -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF5EC',
+            'paper-card': '#F1E8D8',
+            'drawer-bg': '#FFFDF8',
+            ink: '#1C1A17',
+            'ink-soft': '#5A5048',
+            'ink-muted': '#8A7E73',
+            hairline: '#E4D9C6',
+            'hairline-subtle': '#EDE4D4',
+            rose: {
+              DEFAULT: '#B8325A',
+              soft: '#C44D71',
+            },
+            marigold: '#E3A33B',
+            sage: '#9BB09A',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#FAF5EC] text-ink font-sans antialiased m-0 p-0 overflow-hidden flex justify-center items-center min-h-screen select-none">
+<!-- BEGIN: DesktopCanvasViewport -->
+<!-- Exact 1440 x 900 desktop application frame -->
+<div class="relative w-[1440px] h-[900px] overflow-hidden bg-paper flex shadow-2xl" id="desktop-viewport">
+<!-- BEGIN: LeftSidebar -->
+<aside aria-label="Main Navigation" class="w-[260px] h-full bg-paper border-r border-hairline flex flex-col justify-between shrink-0 z-10">
+<!-- Top Section: Brand & Navigation Links -->
+<div class="p-6">
+<!-- Logo and App Title -->
+<div class="mb-7">
+<div class="flex items-center gap-2.5">
+<svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+<circle cx="12" cy="11" r="3"></circle>
+</svg>
+<span class="font-serif font-semibold text-[20px] tracking-tight text-ink">Book Hunter</span>
+</div>
+<p class="font-hand text-[15px] text-rose mt-1 ml-8 leading-none">your private reading companion</p>
+</div>
+<!-- Navigation items list -->
+<nav aria-label="Sidebar Menu" class="space-y-1.5">
+<!-- Active Home Item -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-full bg-ink text-[#FAF5EC] font-medium text-[14px]" href="#">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<polyline points="9 22 9 12 15 12 15 22"></polyline>
+</svg>
+<span>Home</span>
+</a>
+<!-- Discover Item -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-full text-ink-soft hover:bg-paper-card/70 font-medium text-[14px] transition-colors" href="#">
+<svg class="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+</svg>
+<span>Discover</span>
+</a>
+<!-- Shelf Scan Item -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-full text-ink-soft hover:bg-paper-card/70 font-medium text-[14px] transition-colors" href="#">
+<svg class="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+<path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+<path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+<path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+</svg>
+<span>Shelf Scan</span>
+</a>
+<!-- My Library Item with Badge -->
+<a class="flex items-center justify-between px-4 py-2.5 rounded-full text-ink-soft hover:bg-paper-card/70 font-medium text-[14px] transition-colors" href="#">
+<div class="flex items-center gap-3.5">
+<svg class="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<line x1="4" x2="20" y1="9" y2="9"></line>
+<line x1="4" x2="20" y1="15" y2="15"></line>
+<line x1="10" x2="8" y1="3" y2="21"></line>
+<line x1="16" x2="14" y1="3" y2="21"></line>
+</svg>
+<span>My Library</span>
+</div>
+<span class="text-xs font-semibold text-ink-muted">24</span>
+</a>
+<!-- Profile Item -->
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-full text-ink-soft hover:bg-paper-card/70 font-medium text-[14px] transition-colors" href="#">
+<svg class="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Section: Local Storage Popover & User Profile -->
+<div class="p-4 space-y-3">
+<!-- Floating Local Storage Notice Popover -->
+<div class="bg-white/80 rounded-2xl p-3.5 border border-hairline/80 shadow-sm text-[12px] space-y-1.5 backdrop-blur-sm">
+<p class="font-semibold text-ink">Where your books are saved</p>
+<p class="text-ink-soft leading-relaxed text-[11px]">
+            Your library and reading taste are stored in this browser on this device. They aren't uploaded or synced.
+          </p>
+<a class="inline-block text-ink font-medium underline text-[11px] hover:text-rose transition-colors" href="#">Learn more</a>
+</div>
+<!-- Pill: Saved on this device -->
+<div class="flex items-center justify-center gap-1.5 py-1.5 px-3 bg-paper-card/60 rounded-full border border-hairline/60 text-[11px] text-ink-soft">
+<svg class="w-3 h-3 text-ink-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+</svg>
+<span>Saved on this device</span>
+</div>
+<!-- User Profile Row -->
+<div class="flex items-center gap-3 pt-2 px-1">
+<div class="w-9 h-9 rounded-full bg-sage text-white font-medium text-xs flex items-center justify-center shadow-inner">
+            AN
+          </div>
+<div>
+<p class="text-[13px] font-semibold text-ink leading-tight">Amara</p>
+<p class="text-[11px] text-ink-muted leading-tight">Reader profile</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContentShell -->
+<!-- Desktop background contents reflecting SCREEN_8 specs -->
+<main class="flex-1 h-full overflow-hidden p-10 flex flex-col justify-start relative">
+<!-- Top Date and Greeting Header -->
+<div class="flex items-start justify-between mb-8">
+<div>
+<span class="text-[11px] font-semibold tracking-widest uppercase text-ink-muted">Wednesday, 18 November</span>
+<div class="flex items-baseline gap-3 mt-1.5">
+<h1 class="font-serif text-[38px] font-bold text-ink tracking-tight leading-tight">Good evening, Amara</h1>
+<!-- Handwritten handwritten note with squiggly underline -->
+<div class="relative inline-block">
+<span class="font-hand text-[22px] text-rose">two books on the go</span>
+<svg class="absolute -bottom-1.5 left-0 w-full h-2 text-rose/70" fill="none" viewBox="0 0 140 8">
+<path d="M1 5.5C25 2 45 7.5 70 4C95 1.5 115 6.5 139 3.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Quick Action Button in Shell -->
+<button class="bg-ink text-[#FAF5EC] text-xs font-semibold px-4 py-2 rounded-full hover:bg-ink-soft transition-colors">
+          Find Book
+        </button>
+</div>
+<!-- Main Skeleton Card -->
+<div class="w-full h-[280px] bg-paper-card/75 rounded-3xl border border-hairline/60 mb-8 p-6 flex flex-col justify-end">
+<div class="w-48 h-5 bg-hairline/60 rounded-md mb-2"></div>
+<div class="w-80 h-4 bg-hairline/40 rounded-md"></div>
+</div>
+<!-- Row of Book Cover Skeletons -->
+<div class="grid grid-cols-5 gap-5 flex-1">
+<!-- Skeleton Book Card 1 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex-1 bg-paper-card/85 rounded-2xl border border-hairline/60"></div>
+<div class="w-3/4 h-3 bg-hairline/70 rounded"></div>
+<div class="w-1/2 h-2.5 bg-hairline/40 rounded"></div>
+</div>
+<!-- Skeleton Book Card 2 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex-1 bg-paper-card/85 rounded-2xl border border-hairline/60"></div>
+<div class="w-3/4 h-3 bg-hairline/70 rounded"></div>
+<div class="w-1/2 h-2.5 bg-hairline/40 rounded"></div>
+</div>
+<!-- Skeleton Book Card 3 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex-1 bg-paper-card/85 rounded-2xl border border-hairline/60"></div>
+<div class="w-3/4 h-3 bg-hairline/70 rounded"></div>
+<div class="w-1/2 h-2.5 bg-hairline/40 rounded"></div>
+</div>
+<!-- Skeleton Book Card 4 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex-1 bg-paper-card/85 rounded-2xl border border-hairline/60"></div>
+<div class="w-3/4 h-3 bg-hairline/70 rounded"></div>
+<div class="w-1/2 h-2.5 bg-hairline/40 rounded"></div>
+</div>
+<!-- Skeleton Book Card 5 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex-1 bg-paper-card/85 rounded-2xl border border-hairline/60"></div>
+<div class="w-3/4 h-3 bg-hairline/70 rounded"></div>
+<div class="w-1/2 h-2.5 bg-hairline/40 rounded"></div>
+</div>
+</div>
+</main>
+<!-- END: MainContentShell -->
+<!-- BEGIN: DimBackdropOverlay -->
+<!-- Dim overlay behind the right-hand reflection drawer -->
+<div aria-hidden="true" class="absolute inset-0 bg-[#1C1A17]/45 backdrop-blur-[1px] transition-opacity z-20"></div>
+<!-- END: DimBackdropOverlay -->
+<!-- BEGIN: ReflectionDrawer -->
+<!-- Anchored right drawer: 440px width, 900px height with rounded-l-3xl -->
+<aside aria-label="Book Reflection Drawer" class="absolute right-0 top-0 bottom-0 w-[440px] h-full bg-drawer-bg rounded-l-3xl border-l border-y border-hairline shadow-[0_12px_32px_rgba(28,26,23,0.18)] z-30 flex flex-col justify-between overflow-hidden">
+<!-- Drawer Header -->
+<div class="px-7 pt-6 pb-5 border-b border-hairline/60 bg-drawer-bg">
+<!-- Top bar with uppercase label and dismiss button -->
+<div class="flex items-center justify-between mb-4">
+<span class="text-[11px] font-semibold tracking-wider uppercase text-ink-soft">Book Reflection</span>
+<button aria-label="Close" class="w-9 h-9 rounded-full bg-paper hover:bg-paper-card border border-hairline flex items-center justify-center text-ink-soft hover:text-ink transition-colors cursor-pointer" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<!-- Book metadata block (Cover + Title + Author + Genre Pill) -->
+<div class="flex items-center gap-4">
+<!-- 48 x 72 Book Cover Thumbnail (Circe) -->
+<div class="w-12 h-[72px] shrink-0 rounded-md bg-gradient-to-br from-[#E28938] via-[#C96E25] to-[#9E4D13] p-1 shadow-md border border-[#C56C20]/40 flex flex-col justify-between text-center relative overflow-hidden">
+<!-- Sun emblem decorative icon -->
+<div class="flex justify-end pr-0.5 pt-0.5">
+<svg class="w-3.5 h-3.5 text-[#FCE1B6]/80" fill="currentColor" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="4"></circle>
+<path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14l-1.41 1.41" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<!-- Minimal typography on cover -->
+<div class="pb-1">
+<span class="block font-serif font-bold text-[9px] uppercase tracking-wider text-[#FAF5EC] leading-tight drop-shadow-xs">Circe</span>
+<span class="block font-sans text-[6px] tracking-tight text-[#FAF5EC]/80 mt-0.5">M. Miller</span>
+</div>
+</div>
+<!-- Metadata texts -->
+<div class="flex-1 min-w-0">
+<h2 class="font-sans font-semibold text-[20px] text-ink tracking-tight truncate leading-snug">Circe</h2>
+<p class="text-[14px] text-ink-soft mb-1.5 leading-tight">Madeline Miller</p>
+
+</div>
+</div>
+</div>
+<!-- Scrollable Drawer Body Content -->
+<div class="flex-1 overflow-y-auto px-7 py-6 space-y-7">
+<!-- SECTION 1: Your Rating -->
+<section aria-labelledby="section-rating" class="space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="text-[15px] font-semibold text-ink" id="section-rating">Your rating</h3>
+<span class="text-[13px] font-medium text-ink-soft">4 of 5 stars</span>
+</div>
+<!-- 5 Large Interactive Star Icons (4 Filled Marigold, 1 Outline) -->
+<div aria-label="Book Rating" class="flex items-center gap-2.5 py-1" role="radiogroup">
+<!-- Star 1 (Filled) -->
+<button aria-label="1 star" class="w-10 h-10 flex items-center justify-center text-marigold hover:scale-105 transition-transform" type="button">
+<svg class="w-9 h-9 fill-marigold stroke-marigold" stroke-width="1.2" viewBox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+</button>
+<!-- Star 2 (Filled) -->
+<button aria-label="2 stars" class="w-10 h-10 flex items-center justify-center text-marigold hover:scale-105 transition-transform" type="button">
+<svg class="w-9 h-9 fill-marigold stroke-marigold" stroke-width="1.2" viewBox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+</button>
+<!-- Star 3 (Filled) -->
+<button aria-label="3 stars" class="w-10 h-10 flex items-center justify-center text-marigold hover:scale-105 transition-transform" type="button">
+<svg class="w-9 h-9 fill-marigold stroke-marigold" stroke-width="1.2" viewBox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+</button>
+<!-- Star 4 (Filled) -->
+<button aria-label="4 stars" class="w-10 h-10 flex items-center justify-center text-marigold hover:scale-105 transition-transform" type="button">
+<svg class="w-9 h-9 fill-marigold stroke-marigold" stroke-width="1.2" viewBox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+</button>
+<!-- Star 5 (Outlined) -->
+<button aria-label="5 stars" class="w-10 h-10 flex items-center justify-center text-[#D5C7B0] hover:scale-105 transition-transform" type="button">
+<svg class="w-9 h-9 fill-none stroke-[#D5C7B0]" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+</svg>
+</button>
+</div>
+<!-- Star Rating Helper Caption -->
+<div class="flex items-center gap-1.5 text-ink-soft text-[12px]">
+<svg class="w-3.5 h-3.5 text-ink-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+<span>Tap a star again to clear it</span>
+</div>
+</section>
+<!-- SECTION 2: Private Note -->
+<section aria-labelledby="section-note" class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5 text-ink-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+</svg>
+<h3 class="text-[15px] font-semibold text-ink" id="section-note">Private note</h3>
+</div>
+<!-- Rose Caveat Annotation -->
+<span class="font-hand text-[15px] text-rose">stored locally</span>
+</div>
+<!-- Textarea Card Container -->
+<div class="bg-paper-card border border-hairline rounded-xl p-4 transition-all focus-within:ring-2 focus-within:ring-ink/10 focus-within:border-ink/40">
+<textarea class="w-full bg-transparent border-0 p-0 text-[14px] leading-[22px] text-ink placeholder-ink-muted focus:ring-0 resize-none font-normal" placeholder="Add your thoughts, favorite quotes, or reflections..." rows="4">Loved the slow build on Aiaia. The middle drags, but the ending earns it.</textarea>
+<!-- Character Counter -->
+<div class="flex justify-end pt-2 border-t border-hairline/40 mt-2">
+<span class="text-[12px] tabular-nums font-mono text-ink-soft">86 / 2000</span>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Reading Milestones & Metadata -->
+
+</div>
+<!-- BEGIN: PinnedDrawerFooter -->
+<footer class="border-t border-hairline bg-drawer-bg px-7 py-4.5 flex items-center justify-between shrink-0">
+<!-- Tertiary Cancel Button -->
+<button class="text-[14px] font-medium text-ink-soft hover:text-ink hover:underline transition-colors px-1 py-2 cursor-pointer" type="button">
+          Cancel
+        </button>
+<!-- Primary Action Button -->
+<button class="bg-ink hover:bg-[#2F2B26] text-[#FAF5EC] text-[14px] font-semibold px-6 py-2.5 rounded-xl shadow-sm transition-all hover:shadow cursor-pointer flex items-center gap-2" type="button">
+<span>Save reflection</span>
+</button>
+</footer>
+<!-- END: PinnedDrawerFooter -->
+</aside>
+<!-- END: ReflectionDrawer -->
+</div>
+<!-- END: DesktopCanvasViewport -->
+
+
+</body></html>

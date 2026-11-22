@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=390, height=844, initial-scale=1.0, user-scalable=no">
+  <title>Book Hunter — First-Run Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Base Setup */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #121110;
+      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1C1A17;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Device Container: 390 × 844 px phone frame */
+    .device-viewport {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      background-color: #FAF5EC;
+      border-radius: 48px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Subtle Paper Grain Overlay */
+    .paper-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: radial-gradient(#000000 0.65px, transparent 0.65px), radial-gradient(#000000 0.65px, #FAF5EC 0.65px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      z-index: 1;
+      mix-blend-mode: multiply;
+    }
+
+    /* Status Bar Area (Mobile Chrome integration, subtle) */
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 28px 0 28px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1C1A17;
+      z-index: 10;
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 28px;
+      background: #1C1A17;
+      border-radius: 20px;
+    }
+
+    /* Screen Structure: No top bar, no bottom tab bar */
+    .welcome-container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* Top 55% Illustration Placeholder */
+    .illustration-slot {
+      height: 55%;
+      width: 100%;
+      padding: 56px 24px 16px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .placeholder-frame {
+      flex: 1;
+      background: #F1E8D8;
+      border: 1.5px dashed #D6C8B2;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* Subtle background graphic cues of books floating around reader */
+    .ambient-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .badge-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFDF8;
+      border: 1px solid #E4D9C6;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5A5048;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(28, 26, 23, 0.04);
+      position: relative;
+      z-index: 3;
+      margin-bottom: 8px;
+    }
+
+    .placeholder-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: #1C1A17;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .placeholder-subtext {
+      font-size: 12px;
+      line-height: 16px;
+      color: #7E7369;
+      max-width: 220px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Bottom 45% Content Area */
+    .content-slot {
+      height: 45%;
+      width: 100%;
+      padding: 0 24px 34px 24px; /* 34px bottom includes iOS home indicator clearance */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Display headline in Fraunces 600, 40/44 */
+    .display-headline {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      font-size: 40px;
+      line-height: 44px;
+      letter-spacing: -0.02em;
+      color: #1C1A17;
+    }
+
+    /* Caveat 600 note in #B8325A, 26 px, with hand-drawn underline */
+    .script-note-wrapper {
+      margin-top: 2px;
+      display: inline-block;
+      align-self: flex-start;
+      position: relative;
+    }
+
+    .script-note {
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      font-size: 27px;
+      line-height: 32px;
+      color: #B8325A;
+      display: inline-block;
+    }
+
+    .drawn-underline {
+      position: absolute;
+      left: -2px;
+      bottom: -4px;
+      width: 104%;
+      height: 8px;
+      pointer-events: none;
+    }
+
+    /* One sentence in Instrument Sans 16/24, ink-soft #5A5048 */
+    .body-sentence {
+      margin-top: 14px;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: #5A5048;
+      max-width: 320px;
+    }
+
+    /* Bottom Action & Privacy Footer */
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    /* Full-width ink #1C1A17 primary button, 52 px tall, radius 12, cream text */
+    .primary-btn {
+      width: 100%;
+      height: 52px;
+      background-color: #1C1A17;
+      border: 1px solid #1C1A17;
+      border-radius: 12px;
+      color: #FAF5EC;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(28, 26, 23, 0.16);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background-color: #2D2A26;
+    }
+
+    /* Small lock icon and 13 px ink-soft text: "Private to you. Nothing is shared." */
+    .privacy-statement {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 18px;
+      color: #5A5048;
+    }
+
+    .privacy-statement svg {
+      width: 13px;
+      height: 13px;
+      stroke: #5A5048;
+      stroke-width: 1.8;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    /* iOS Home Indicator */
+    .home-indicator {
+      width: 134px;
+      height: 5px;
+      background: #1C1A17;
+      border-radius: 100px;
+      margin: 6px auto 0 auto;
+      opacity: 0.22;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="device-viewport">
+    <!-- Subtle Paper Texture Overlay -->
+    <div class="paper-texture"></div>
+
+    <!-- Status Bar (Minimal phone chrome) -->
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-pill"></div>
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="#1C1A17">
+          <path d="M1 9.5H3V1.5H1V9.5ZM4.5 9.5H6.5V3.5H4.5V9.5ZM8 9.5H10V5.5H8V9.5ZM11.5 9.5H13.5V7.5H11.5V9.5Z" />
+        </svg>
+        <svg width="15" height="11" viewBox="0 0 16 11" fill="none" stroke="#1C1A17" stroke-width="1.2">
+          <rect x="0.6" y="0.6" width="13" height="9.8" rx="2.5" />
+          <path d="M14.5 4V7" stroke-linecap="round" />
+          <rect x="2.2" y="2.2" width="7.5" height="6.6" rx="1.2" fill="#1C1A17" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Main Welcome Layout -->
+    <div class="welcome-container">
+      
+      <!-- Top 55% Illustration Placeholder -->
+      <div class="illustration-slot">
+        <div class="placeholder-frame">
+          <!-- Background delicate ambient vector graphics of books and pages floating -->
+          <svg class="ambient-svg" viewBox="0 0 342 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Reader armchair silhouette line -->
+            <path d="M120 320 C120 270, 140 250, 171 250 C202 250, 222 270, 222 320" stroke="#E4D9C6" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <!-- Reader head & posture -->
+            <circle cx="171" cy="215" r="18" stroke="#D6C8B2" stroke-width="1.5" />
+            <path d="M158 240 C162 230, 180 230, 184 240" stroke="#D6C8B2" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M152 232 L166 244 L180 232" stroke="#B8325A" stroke-width="1.5" stroke-linejoin="round" opacity="0.6"/> <!-- reading book in lap -->
+
+            <!-- Floating book 1 (top left) -->
+            <g transform="translate(42, 70) rotate(-16)">
+              <rect x="0" y="0" width="46" height="66" rx="4" fill="#FAF5EC" stroke="#D6C8B2" stroke-width="1.2"/>
+              <line x1="8" y1="0" x2="8" y2="66" stroke="#E4D9C6" stroke-width="1"/>
+              <line x1="16" y1="18" x2="38" y2="18" stroke="#D6C8B2" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="16" y1="26" x2="32" y2="26" stroke="#E4D9C6" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Floating book 2 (top right) -->
+            <g transform="translate(254, 95) rotate(22)">
+              <rect x="0" y="0" width="44" height="64" rx="4" fill="#FAF5EC" stroke="#D6C8B2" stroke-width="1.2"/>
+              <line x1="7" y1="0" x2="7" y2="64" stroke="#E4D9C6" stroke-width="1"/>
+              <line x1="14" y1="16" x2="36" y2="16" stroke="#D6C8B2" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="14" y1="24" x2="30" y2="24" stroke="#E4D9C6" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Floating open book 3 (mid right) -->
+            <g transform="translate(262, 230) rotate(-12)">
+              <path d="M0 16 C12 12, 24 16, 24 16 C24 16, 36 12, 48 16 L48 44 C36 40, 24 44, 24 44 C24 44, 12 40, 0 44 Z" fill="#FAF5EC" stroke="#D6C8B2" stroke-width="1.2"/>
+              <line x1="24" y1="16" x2="24" y2="44" stroke="#D6C8B2" stroke-width="1"/>
+            </g>
+
+            <!-- Floating book 4 (mid left) -->
+            <g transform="translate(36, 215) rotate(14)">
+              <rect x="0" y="0" width="40" height="58" rx="4" fill="#FAF5EC" stroke="#D6C8B2" stroke-width="1.2"/>
+              <line x1="6" y1="0" x2="6" y2="58" stroke="#E4D9C6" stroke-width="1"/>
+            </g>
+
+            <!-- Gentle constellation / drift dust dots -->
+            <circle cx="100" cy="110" r="1.5" fill="#D6C8B2"/>
+            <circle cx="230" cy="80" r="2" fill="#D6C8B2"/>
+            <circle cx="295" cy="190" r="1.5" fill="#D6C8B2"/>
+            <circle cx="68" cy="170" r="2" fill="#D6C8B2"/>
+            <circle cx="120" cy="175" r="1.5" fill="#D6C8B2"/>
+            <circle cx="215" cy="170" r="1.5" fill="#D6C8B2"/>
+          </svg>
+
+          <!-- Label & placeholder descriptor -->
+          <div class="badge-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5A5048" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/>
+              <circle cx="8.5" cy="8.5" r="1.5" fill="#5A5048"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            reader-corner illustration
+          </div>
+          <div class="placeholder-title">Reader & Floating Books</div>
+          <div class="placeholder-subtext">55% viewport reserved for editorial spot artwork</div>
+        </div>
+      </div>
+
+      <!-- Bottom 45% Content Area -->
+      <div class="content-slot">
+        <div class="text-group">
+          <!-- Display headline: Fraunces 600, 40/44 -->
+          <h1 class="display-headline">Every shelf<br>has a story.</h1>
+
+          <!-- Caveat 600 note in #B8325A, 26 px, with a loose hand-drawn underline -->
+          <div class="script-note-wrapper">
+            <span class="script-note">yours starts here</span>
+            <svg class="drawn-underline" viewBox="0 0 160 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 4.5 C36 1.8, 92 6.2, 156 3.2" stroke="#B8325A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Sentence in Instrument Sans 16/24, ink-soft #5A5048 -->
+          <p class="body-sentence">
+            Find books, scan a shelf, and keep a private record of what you read and what you think of it.
+          </p>
+        </div>
+
+        <!-- Bottom Action & Security Note -->
+        <div class="action-group">
+          <!-- Primary button: full-width, ink #1C1A17, 52 px tall, radius 12, cream text -->
+          <button class="primary-btn" type="button">
+            <span>Let's begin</span>
+            <span style="font-size: 18px; line-height: 1;">→</span>
+          </button>
+
+          <!-- Privacy lock & statement -->
+          <div class="privacy-statement">
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="11" width="16" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Private to you. Nothing is shared.</span>
+          </div>
+
+          <!-- iOS Safe Area Indicator -->
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

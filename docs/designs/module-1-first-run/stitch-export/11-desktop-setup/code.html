@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><title>Book Hunter</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-tint":"#ae2a53","error-container":"#ffdad6","primary-fixed-dim":"#ffb1c0","secondary-fixed-dim":"#d2c4ba","on-primary":"#ffffff","on-tertiary-fixed":"#00210b","on-tertiary-container":"#98faad","on-background":"#1d1c16","on-secondary":"#ffffff","inverse-surface":"#32302b","on-secondary-container":"#6d625a","surface-variant":"#e7e2d9","surface-dim":"#ded9d1","outline-variant":"#debfc3","surface-container-low":"#f8f3ea","primary-fixed":"#ffd9de","on-secondary-fixed-variant":"#4f453d","secondary-fixed":"#efe0d5","tertiary-fixed-dim":"#7adb91","on-secondary-fixed":"#211a14","surface-container":"#f2ede4","on-primary-fixed":"#3f0016","primary":"#971643","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#005225","inverse-on-surface":"#f5f0e7","secondary":"#675c54","on-surface-variant":"#574145","inverse-primary":"#ffb1c0","surface":"#fef9f0","outline":"#8b7074","on-primary-fixed-variant":"#8d0b3c","on-primary-container":"#ffdce1","surface-container-highest":"#e7e2d9","tertiary-fixed":"#96f8ab","tertiary-container":"#007638","tertiary":"#005b2a","primary-container":"#b8325a","on-surface":"#1d1c16","surface-container-lowest":"#ffffff","secondary-container":"#efe0d5","surface-bright":"#fef9f0","error":"#ba1a1a","surface-container-high":"#ece8df","on-error":"#ffffff","background":"#fef9f0","on-error-container":"#93000a"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-md":"1rem","gutter":"1.5rem","space-xl":"2.5rem","margin":"1.5rem","space-lg":"1.5rem","space-sm":"0.5rem"},"fontFamily":{"note-md":["Caveat"],"headline-md":["Fraunces"],"headline-lg-mobile":["Fraunces"],"headline-sm":["Fraunces"],"label-sm":["Instrument Sans"],"body-lg":["Instrument Sans"],"label-lg":["Instrument Sans"],"body-sm":["Instrument Sans"],"display-lg-mobile":["Fraunces"],"headline-lg":["Fraunces"],"display-lg":["Fraunces"],"label-md":["Instrument Sans"],"body-md":["Instrument Sans"]},"fontSize":{"note-md":["20px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"500"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.02em","fontWeight":"600"}],"body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"600"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex items-center justify-center p-space-md lg:p-space-xl"><main class="w-full max-w-[1440px] min-h-[900px] bg-surface rounded-xl shadow-[0_8px_32px_rgba(29,28,22,0.06)] overflow-hidden flex flex-col"><div class="flex flex-col w-full">
+<div class="w-full min-h-[900px] flex flex-col lg:flex-row bg-surface text-on-surface select-none">
+<!-- LEFT PANEL: 40% (~576px on 1440px), Sandstone Recessed Paper Canvas -->
+<aside class="w-full lg:w-[40%] bg-surface-container flex flex-col justify-between p-8 lg:p-16 relative overflow-hidden">
+<!-- Subtle Paper Grain Overlay -->
+<div class="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#1d1c16_1px,transparent_1px)] [background-size:16px_16px]"></div>
+<!-- Top / Stepper Group -->
+<div class="relative z-10 flex flex-col">
+<!-- Visual Illustration Container: Book Stack & Margin Ephemera -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center relative group">
+<!-- Tag Header -->
+<div class="w-full flex items-center justify-between mb-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-secondary text-label-sm uppercase tracking-widest font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+              Genres Illustration
+            </span>
+<span class="font-note-md text-note-md text-primary-container">Plate No. 01</span>
+</div>
+<!-- Editorial Illustration Composition -->
+<div class="w-full h-44 rounded-lg bg-surface-container-low flex items-center justify-center relative overflow-hidden p-4">
+<img class="w-full h-full object-cover rounded-DEFAULT mix-blend-multiply opacity-85 transition-transform duration-500 group-hover:scale-105" data-alt="Editorial close-up still life photograph of vintage clothbound hardcover books stacked haphazardly on warm toned archival parchment paper with handwritten margin notes dried botanicals and soft afternoon library sunlight in warm sandstone and antique rose tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJXKSEIrExXXdFlZFblxnLyMBLzJu9znkIUEXmh6r6GzLfkCUTThHKc9f5AnRGw2lwrrANdiI7rDKasPScp2RXo5s2tp1feXs-E7zENUUn37tFX9ruCfg30BDTLIEIYpkX17wpD7En_Th6ZY9Ir4BV9apBX7gQkjkHUavOWtewjcAgQsQm1OB27iMRImIbi_5qAGa83EIovi1Y9-o4vBMTcNWMdlRzfaG-ZPL-Dq0D"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-2 left-3 right-3 flex items-center justify-between text-secondary">
+<span class="text-label-sm font-label-sm tracking-wide bg-surface/90 px-2 py-0.5 rounded shadow-sm backdrop-blur-sm">Archival folio</span>
+<span class="material-symbols-outlined text-[18px] text-primary-container">auto_stories</span>
+</div>
+</div>
+<p class="mt-3 text-secondary font-headline-sm italic text-[14px] leading-tight">
+            favourite book stacks &amp; paper notes
+          </p>
+</div>
+<!-- Vertical Stepper (48px separation) -->
+<nav aria-label="Onboarding Progress" class="mt-12 flex flex-col space-y-0">
+<!-- Step 1: Active -->
+<div class="flex items-start group">
+<div class="flex flex-col items-center mr-4">
+<div class="w-7 h-7 rounded-full bg-on-surface text-surface flex items-center justify-center font-headline-sm text-label-md shadow-sm">
+                1
+              </div>
+<div class="w-[2px] h-10 bg-outline-variant/60 my-1"></div>
+</div>
+<div class="pt-0.5 flex items-center gap-2.5">
+<span class="font-headline-sm text-headline-sm text-on-surface">What you love</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary text-label-sm font-label-sm tracking-wide uppercase">
+                Active
+              </span>
+</div>
+</div>
+<!-- Step 2: Upcoming -->
+<div class="flex items-start opacity-75">
+<div class="flex flex-col items-center mr-4">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-secondary flex items-center justify-center font-headline-sm text-label-md">
+                2
+              </div>
+<div class="w-[2px] h-10 bg-outline-variant/60 my-1"></div>
+</div>
+<div class="pt-0.5">
+<span class="font-headline-sm text-headline-sm text-secondary">How you like to read</span>
+</div>
+</div>
+<!-- Step 3: Upcoming -->
+<div class="flex items-start opacity-75">
+<div class="flex flex-col items-center mr-4">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-secondary flex items-center justify-center font-headline-sm text-label-md">
+                3
+              </div>
+</div>
+<div class="pt-0.5">
+<span class="font-headline-sm text-headline-sm text-secondary">Not for you</span>
+</div>
+</div>
+</nav>
+</div>
+<!-- Left Bottom: Privacy Guarantee -->
+<div class="relative z-10 mt-12 pt-4 flex items-center gap-2 text-secondary text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
+<span class="font-body-sm text-[13px]">Private to you. Nothing is shared.</span>
+</div>
+</aside>
+<!-- RIGHT PANEL: 60% (~864px on 1440px), Warm Cream Content Chamber -->
+<section class="w-full lg:w-[60%] bg-surface flex flex-col justify-between p-8 lg:p-16 relative">
+<!-- Subtle Paper Grid texture background -->
+<div class="absolute inset-0 opacity-[0.02] pointer-events-none bg-[radial-gradient(#1d1c16_1px,transparent_1px)] [background-size:24px_24px]"></div>
+<!-- Main Column Max Width 560px -->
+<div class="w-full max-w-[560px] mx-auto flex flex-col flex-1 relative z-10">
+<!-- Header Row -->
+<header class="w-full flex items-center justify-between pb-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-label-sm font-label-sm uppercase tracking-widest text-secondary">
+              First-run setup · Step 01
+            </span>
+</div>
+<button class="text-body-sm font-label-lg text-secondary hover:text-on-surface underline decoration-outline-variant underline-offset-4 transition-colors cursor-pointer" onclick="location.href='#skip'" type="button">
+            Skip for now
+          </button>
+</header>
+<!-- Display Headline & Editorial Subtitle -->
+<div class="space-y-2 mb-8">
+<h1 class="font-display-lg text-display-lg text-on-surface leading-[1.12]">
+            What do you love to read?
+          </h1>
+<p class="font-body-md text-body-md text-secondary">
+            Pick up to five of each. You can change these any time in Profile.
+          </p>
+</div>
+<!-- Section 1: Genres -->
+<section aria-labelledby="genres-title" class="mb-7">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="genres-title">
+              Genres
+            </h2>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-0.5 rounded-full">
+<span class="font-label-lg text-on-surface" id="genre-counter">2</span>
+<span>of 5</span>
+</div>
+</div>
+<!-- Flex Chips with 10px spacing -->
+<div class="flex flex-wrap gap-[10px]" id="genres-group">
+<!-- Unselected Chip -->
+<button class="genre-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="genre" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Mystery</span>
+</button>
+<button class="genre-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="genre" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Thriller</span>
+</button>
+<button class="genre-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="genre" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Fantasy</span>
+</button>
+<button class="genre-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="genre" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Science fiction</span>
+</button>
+<!-- SELECTED CHIP -->
+<button class="genre-chip is-selected transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-fixed text-primary font-label-lg cursor-pointer shadow-sm" data-group="genre" data-selected="true" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+<span>Literary fiction</span>
+</button>
+<button class="genre-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="genre" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Romance</span>
+</button>
+<!-- SELECTED CHIP -->
+<button class="genre-chip is-selected transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-fixed text-primary font-label-lg cursor-pointer shadow-sm" data-group="genre" data-selected="true" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+<span>Historical fiction</span>
+</button>
+<button class="genre-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="genre" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Horror</span>
+</button>
+<button class="genre-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="genre" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Biography</span>
+</button>
+<button class="genre-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="genre" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Nonfiction</span>
+</button>
+</div>
+</section>
+<!-- Section 2: Themes -->
+<section aria-labelledby="themes-title" class="mb-10">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="themes-title">
+              Themes
+            </h2>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-0.5 rounded-full">
+<span class="font-label-lg text-on-surface" id="theme-counter">1</span>
+<span>of 5</span>
+</div>
+</div>
+<!-- Flex Chips with 10px spacing -->
+<div class="flex flex-wrap gap-[10px]" id="themes-group">
+<button class="theme-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="theme" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Identity</span>
+</button>
+<button class="theme-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="theme" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Family</span>
+</button>
+<button class="theme-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="theme" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Power</span>
+</button>
+<button class="theme-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="theme" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Survival</span>
+</button>
+<button class="theme-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="theme" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Justice</span>
+</button>
+<!-- SELECTED CHIP -->
+<button class="theme-chip is-selected transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-fixed text-primary font-label-lg cursor-pointer shadow-sm" data-group="theme" data-selected="true" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+<span>Love</span>
+</button>
+<button class="theme-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="theme" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Loss &amp; Grief</span>
+</button>
+<button class="theme-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="theme" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Coming of age</span>
+</button>
+<button class="theme-chip transition-all duration-150 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-secondary hover:bg-surface-container hover:text-on-surface text-label-lg font-label-lg cursor-pointer" data-group="theme" type="button">
+<span class="chip-icon material-symbols-outlined text-[16px] hidden">check</span>
+<span>Nature &amp; Solitude</span>
+</button>
+</div>
+</section>
+<!-- Marginalia Reader Annotation Callout -->
+<div class="mb-10 p-4 rounded-xl bg-surface-container-low relative flex items-start gap-3">
+<div class="w-1 h-8 rounded-full bg-primary-container shrink-0"></div>
+<div class="flex-1">
+<p class="font-note-md text-note-md text-on-surface">
+              “A reader lives a thousand lives before he dies.”
+            </p>
+<span class="font-label-sm text-[11px] tracking-wider uppercase text-secondary">
+              Personalized curation will unlock in step 2
+            </span>
+</div>
+</div>
+<!-- Sticky Footer Row -->
+<footer class="mt-auto pt-6 bg-surface flex items-center justify-between">
+<button class="min-h-[44px] px-3 py-2 text-body-sm font-label-lg text-secondary hover:text-on-surface underline decoration-outline-variant underline-offset-4 transition-colors cursor-pointer" type="button">
+            Back
+          </button>
+<button class="h-12 px-7 rounded-xl bg-on-surface text-surface hover:bg-inverse-surface active:scale-[0.98] transition-all duration-150 font-label-lg text-label-lg flex items-center gap-2 shadow-md cursor-pointer" id="continue-button" type="button">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</footer>
+</div>
+</section>
+</div>
+</div>
+<script>
+  (function initOnboardingPicks() {
+    const MAX_SELECT = 5;
+
+    function setupChipGroup(selector, counterId) {
+      const container = document.querySelector(selector);
+      const counterEl = document.getElementById(counterId);
+      if (!container || !counterEl) return;
+
+      const chips = container.querySelectorAll('button');
+
+      function updateCounter() {
+        const selectedCount = container.querySelectorAll('button[data-selected="true"]').length;
+        counterEl.textContent = selectedCount;
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const isSelected = chip.getAttribute('data-selected') === 'true';
+          const currentSelected = container.querySelectorAll('button[data-selected="true"]').length;
+
+          if (!isSelected && currentSelected >= MAX_SELECT) {
+            chip.classList.add('scale-105');
+            setTimeout(() => chip.classList.remove('scale-105'), 150);
+            return;
+          }
+
+          if (isSelected) {
+            chip.removeAttribute('data-selected');
+            chip.classList.remove('bg-primary-fixed', 'text-primary', 'shadow-sm', 'is-selected');
+            chip.classList.add('bg-surface-container-low', 'text-secondary');
+            const icon = chip.querySelector('.chip-icon');
+            if (icon) icon.classList.add('hidden');
+          } else {
+            chip.setAttribute('data-selected', 'true');
+            chip.classList.remove('bg-surface-container-low', 'text-secondary');
+            chip.classList.add('bg-primary-fixed', 'text-primary', 'shadow-sm', 'is-selected');
+            const icon = chip.querySelector('.chip-icon');
+            if (icon) icon.classList.remove('hidden');
+          }
+
+          updateCounter();
+        });
+      });
+
+      updateCounter();
+    }
+
+    setupChipGroup('#genres-group', 'genre-counter');
+    setupChipGroup('#themes-group', 'theme-counter');
+
+    const continueBtn = document.getElementById('continue-button');
+    if (continueBtn) {
+      continueBtn.addEventListener('click', () => {
+        continueBtn.innerHTML = `
+          <span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
+          <span>Saving picks...</span>
+        `;
+        setTimeout(() => {
+          continueBtn.innerHTML = `
+            <span>Step 2: Formats</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          `;
+        }, 600);
+      });
+    }
+  })();
+</script></main></body></html>

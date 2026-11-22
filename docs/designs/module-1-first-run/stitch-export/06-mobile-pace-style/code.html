@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Hunter — First-Run Setup Step 2 (390 × 844)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF5EC',
+            'paper-card': '#FFFDF8',
+            'paper-subtle': '#F1E8D8',
+            border: '#E4D9C6',
+            ink: '#1C1A17',
+            'ink-soft': '#5A5048',
+            'ink-muted': '#8A7E72',
+            rose: '#B8325A',
+            'rose-tint': '#F6DDE2',
+            'rose-text': '#8E1840',
+            marigold: '#E3A33B',
+            danger: '#B3261E',
+            success: '#2F6B47',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Instrument Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            script: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0F0E0D;
+      font-family: 'Instrument Sans', sans-serif;
+      color: #1C1A17;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .paper-texture {
+      background-color: #FAF5EC;
+      background-image: radial-gradient(#1C1A17 0.65px, transparent 0.65px);
+      background-size: 18px 18px;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E4D9C6;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 text-ink selection:bg-rose-tint selection:text-rose-text">
+
+  <!-- Presentation Header / Metadata for Workspace Context -->
+  <header class="w-full max-w-[390px] mb-4 flex items-center justify-between text-xs tracking-wider uppercase text-[#8A7E72] font-medium">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-rose"></span>
+      <span>First-Run Onboarding · Step 02</span>
+    </div>
+    <span>390 × 844 Mobile Viewport</span>
+  </header>
+
+  <!-- Mobile Device Shell (390 × 844) -->
+  <main class="w-[390px] h-[844px] bg-paper paper-texture rounded-[46px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),0_0_0_10px_#1C1A17,0_0_0_12px_#34302B] relative flex flex-col overflow-hidden border border-[#E4D9C6]/60">
+
+    <!-- iOS Status Bar & Dynamic Island -->
+    <div class="h-11 w-full pt-3 px-7 flex items-center justify-between text-[14px] font-semibold tracking-tight text-ink z-30 shrink-0">
+      <time datetime="09:41" class="font-sans font-medium text-ink">9:41</time>
+      <div class="w-[120px] h-[28px] bg-ink rounded-full mx-auto -mt-1 flex items-center justify-end px-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#151412] border border-[#2a2824] inline-block"></span>
+      </div>
+      <div class="flex items-center gap-1.5 text-ink">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.22 19.63 10.56 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"/></svg>
+        <!-- Battery Icon -->
+        <div class="w-5 h-2.5 border border-ink rounded-sm p-0.5 flex items-center">
+          <div class="w-full h-full bg-ink rounded-2xs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top App Bar (56 px) with 3-Step Stepper & Skip Action -->
+    <nav class="h-[56px] px-4 flex items-center justify-between shrink-0 z-20 border-b border-border/40 bg-paper/85 backdrop-blur-sm" aria-label="Onboarding Progress">
+      <!-- Back button (44 × 44 touch target) -->
+      <button type="button" aria-label="Back to step 1" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-paper-subtle active:scale-95 transition-all text-ink">
+        <svg class="w-5 h-5 stroke-[2.2] stroke-current fill-none" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <!-- Stepper: Step 2 "Read" Current, Step 1 Done with Rose Checkmark -->
+      <div class="flex flex-col items-center">
+        <div class="flex items-center gap-1.5 relative">
+          <!-- Connecting line background -->
+          <div class="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-[1.5px] bg-border -z-10"></div>
+          
+          <!-- Step 1: Done with Rose checkmark -->
+          <div class="w-5 h-5 rounded-full bg-paper border border-rose flex items-center justify-center shadow-xs">
+            <svg class="w-3 h-3 text-rose stroke-[2.8] stroke-current fill-none" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <div class="w-4 h-[1.5px] bg-ink/70"></div>
+
+          <!-- Step 2: Current (Active Ink Dot with Ring) -->
+          <div class="w-5 h-5 rounded-full bg-paper border-[1.5px] border-ink flex items-center justify-center">
+            <div class="w-2.5 h-2.5 rounded-full bg-ink"></div>
+          </div>
+
+          <div class="w-4 h-[1.5px] bg-border"></div>
+
+          <!-- Step 3: Upcoming -->
+          <div class="w-2.5 h-2.5 rounded-full bg-border"></div>
+        </div>
+
+        <!-- Stepper Text Labels -->
+        <div class="flex items-center justify-between w-[124px] text-[10px] tracking-wide mt-1">
+          <span class="text-ink-soft">Love</span>
+          <span class="text-ink font-semibold">Read</span>
+          <span class="text-ink-muted">Avoid</span>
+        </div>
+      </div>
+
+      <!-- Tertiary Skip Action (44 × 44 touch target) -->
+      <button type="button" class="h-11 px-2 flex items-center justify-center text-[13px] font-medium text-ink-soft hover:text-ink transition-colors">
+        Skip for now
+      </button>
+    </nav>
+
+    <!-- Scrollable Form Content -->
+    <div class="flex-1 overflow-y-auto custom-scroll px-6 pt-4 pb-8 space-y-7">
+
+      <!-- 120 px Illustration Placeholder labelled "pace illustration" -->
+      <section aria-labelledby="step-heading" class="space-y-4">
+        <div class="w-full h-[120px] rounded-2xl bg-paper-subtle border border-dashed border-[#D6C8B2] flex flex-col items-center justify-center relative overflow-hidden group shadow-inner">
+          <!-- Subtle decorative graphic watermark -->
+          <div class="absolute inset-0 opacity-25 flex items-center justify-around pointer-events-none px-4">
+            <!-- Hourglass / Metronome subtle lines -->
+            <svg class="w-14 h-14 stroke-ink-soft/40 fill-none stroke-[1.2]" viewBox="0 0 24 24">
+              <path d="M5 22h14M5 2h14m-2 20v-5.2a6 6 0 0 0-1.76-4.24L12 11.32l-3.24 3.24A6 6 0 0 0 7 18.8V22M7 2v5.2a6 6 0 0 0 1.76 4.24L12 14.68l3.24-3.24A6 6 0 0 0 17 7.2V2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <!-- Open reading book quiet glyph -->
+            <svg class="w-12 h-12 stroke-ink-soft/40 fill-none stroke-[1.2]" viewBox="0 0 24 24">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Required Label Pill -->
+          <span class="px-3 py-1 rounded-full bg-paper/90 border border-border text-[11px] font-semibold tracking-wider uppercase text-ink-soft shadow-xs backdrop-blur-xs z-10">
+            pace illustration
+          </span>
+          <span class="text-[12px] text-ink-muted italic font-serif mt-1 z-10">reading rhythm & prose texture</span>
+        </div>
+
+        <!-- Headline & Description Lockup -->
+        <div>
+          <h1 id="step-heading" class="font-serif font-semibold text-[30px] leading-[36px] text-ink tracking-tight">
+            How do you like to read?
+          </h1>
+          <p class="font-sans text-[15px] leading-[22px] text-ink-soft mt-1.5">
+            All optional. Leave anything on No preference.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: PACE -->
+      <section aria-labelledby="pace-heading" class="space-y-3">
+        <h2 id="pace-heading" class="font-serif font-semibold text-[17px] text-ink flex items-center justify-between">
+          <span>Pace</span>
+          <span class="text-[12px] font-sans font-normal text-ink-muted">Choose one</span>
+        </h2>
+
+        <!-- Four Stacked 56 px Selectable Cards -->
+        <div class="space-y-2.5" role="radiogroup" aria-labelledby="pace-heading">
+          <!-- Card 1: No preference -->
+          <label class="h-[56px] px-4 rounded-xl border border-border bg-paper-card flex items-center gap-3.5 cursor-pointer hover:border-ink/40 transition-all select-none">
+            <input type="radio" name="pace" value="no-preference" class="sr-only">
+            <!-- Unselected Radio Circle -->
+            <span class="w-5 h-5 rounded-full border-[1.5px] border-border bg-paper flex items-center justify-center shrink-0"></span>
+            <span class="font-sans text-[15px] font-medium text-ink">No preference</span>
+          </label>
+
+          <!-- Card 2: Slow and reflective -->
+          <label class="h-[56px] px-4 rounded-xl border border-border bg-paper-card flex items-center gap-3.5 cursor-pointer hover:border-ink/40 transition-all select-none">
+            <input type="radio" name="pace" value="slow-reflective" class="sr-only">
+            <!-- Unselected Radio Circle -->
+            <span class="w-5 h-5 rounded-full border-[1.5px] border-border bg-paper flex items-center justify-center shrink-0"></span>
+            <span class="font-sans text-[15px] font-medium text-ink">Slow and reflective</span>
+          </label>
+
+          <!-- Card 3: Balanced (SELECTED) -->
+          <label class="h-[56px] px-4 rounded-xl border-[1.5px] border-ink bg-paper-card shadow-xs flex items-center gap-3.5 cursor-pointer transition-all select-none ring-1 ring-ink/10">
+            <input type="radio" name="pace" value="balanced" checked class="sr-only">
+            <!-- Selected Filled Ink Radio -->
+            <span class="w-5 h-5 rounded-full border-[1.5px] border-ink bg-paper-card flex items-center justify-center shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-ink"></span>
+            </span>
+            <span class="font-sans text-[15px] font-semibold text-ink flex-1">Balanced</span>
+            <!-- Selected badge indicator -->
+            <span class="text-[11px] font-sans font-medium uppercase tracking-wider text-ink-muted">Default</span>
+          </label>
+
+          <!-- Card 4: Fast-moving -->
+          <label class="h-[56px] px-4 rounded-xl border border-border bg-paper-card flex items-center gap-3.5 cursor-pointer hover:border-ink/40 transition-all select-none">
+            <input type="radio" name="pace" value="fast-moving" class="sr-only">
+            <!-- Unselected Radio Circle -->
+            <span class="w-5 h-5 rounded-full border-[1.5px] border-border bg-paper flex items-center justify-center shrink-0"></span>
+            <span class="font-sans text-[15px] font-medium text-ink">Fast-moving</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section: WRITING STYLE -->
+      <section aria-labelledby="style-heading" class="space-y-3">
+        <h2 id="style-heading" class="font-serif font-semibold text-[17px] text-ink">
+          Writing style
+        </h2>
+
+        <!-- Three-Segment Control (min 44 px tall, wrapping supported) -->
+        <div class="p-1 rounded-xl bg-paper-subtle border border-border grid grid-cols-3 gap-1" role="radiogroup" aria-labelledby="style-heading">
+          <!-- Segment 1: No preference -->
+          <label class="min-h-[46px] px-2 py-1.5 rounded-lg flex items-center justify-center text-center cursor-pointer hover:bg-paper/60 transition-colors select-none">
+            <input type="radio" name="style" value="no-preference" class="sr-only">
+            <span class="text-[13px] leading-[16px] font-medium text-ink-soft">
+              No preference
+            </span>
+          </label>
+
+          <!-- Segment 2: Direct and clear -->
+          <label class="min-h-[46px] px-2 py-1.5 rounded-lg flex items-center justify-center text-center cursor-pointer hover:bg-paper/60 transition-colors select-none">
+            <input type="radio" name="style" value="direct-clear" class="sr-only">
+            <span class="text-[13px] leading-[16px] font-medium text-ink-soft">
+              Direct and clear
+            </span>
+          </label>
+
+          <!-- Segment 3: Lyrical and descriptive (SELECTED: Ink fill, cream text) -->
+          <label class="min-h-[46px] px-2 py-1.5 rounded-lg bg-ink text-paper shadow-sm flex items-center justify-center text-center cursor-pointer select-none">
+            <input type="radio" name="style" value="lyrical-descriptive" checked class="sr-only">
+            <span class="text-[13px] leading-[16px] font-semibold text-paper">
+              Lyrical & descriptive
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section: PLOT TWISTS -->
+      <section aria-labelledby="twists-heading" class="space-y-3 pt-1">
+        <div class="flex items-center justify-between">
+          <h2 id="twists-heading" class="font-serif font-semibold text-[17px] text-ink">
+            Plot twists
+          </h2>
+          <!-- Tertiary Clear Action -->
+          <button type="button" class="text-[13px] font-medium text-ink-soft hover:text-ink underline decoration-border hover:decoration-ink transition-colors">
+            Clear
+          </button>
+        </div>
+
+        <!-- Five 44 px Round Buttons 1 to 5 with End Labels (4 Selected) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between" role="group" aria-label="Plot twists rating from 1 to 5">
+            <!-- 1 -->
+            <button type="button" aria-label="1 - Not for me" class="w-11 h-11 rounded-full border border-border bg-paper-card text-ink font-sans text-[15px] font-medium hover:border-ink/50 active:scale-95 transition-all">
+              1
+            </button>
+            <!-- 2 -->
+            <button type="button" aria-label="2" class="w-11 h-11 rounded-full border border-border bg-paper-card text-ink font-sans text-[15px] font-medium hover:border-ink/50 active:scale-95 transition-all">
+              2
+            </button>
+            <!-- 3 -->
+            <button type="button" aria-label="3" class="w-11 h-11 rounded-full border border-border bg-paper-card text-ink font-sans text-[15px] font-medium hover:border-ink/50 active:scale-95 transition-all">
+              3
+            </button>
+            <!-- 4 (SELECTED: Ink fill, cream text) -->
+            <button type="button" aria-label="4 (selected)" class="w-11 h-11 rounded-full bg-ink text-paper font-sans text-[15px] font-semibold shadow-xs ring-2 ring-ink/20 active:scale-95 transition-all">
+              4
+            </button>
+            <!-- 5 -->
+            <button type="button" aria-label="5 - Love them" class="w-11 h-11 rounded-full border border-border bg-paper-card text-ink font-sans text-[15px] font-medium hover:border-ink/50 active:scale-95 transition-all">
+              5
+            </button>
+          </div>
+
+          <!-- End Labels under 1 and 5 in 12 px ink-soft -->
+          <div class="flex items-center justify-between text-[12px] text-ink-soft px-1">
+            <span>Not for me</span>
+            <span>Love them</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: PSYCHOLOGICAL DEPTH -->
+      <section aria-labelledby="depth-heading" class="space-y-3 pt-1">
+        <div class="flex items-center justify-between">
+          <h2 id="depth-heading" class="font-serif font-semibold text-[17px] text-ink">
+            Psychological depth
+          </h2>
+          <!-- Helper: "No preference" -->
+          <span class="text-[13px] font-medium text-ink-muted">
+            No preference
+          </span>
+        </div>
+
+        <!-- Five 44 px Round Buttons 1 to 5 with End Labels (Nothing selected) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between" role="group" aria-label="Psychological depth rating from 1 to 5">
+            <!-- 1 -->
+            <button type="button" aria-label="1 - Light" class="w-11 h-11 rounded-full border border-border bg-paper-card text-ink font-sans text-[15px] font-medium hover:border-ink/50 active:scale-95 transition-all">
+              1
+            </button>
+            <!-- 2 -->
+            <button type="button" aria-label="2" class="w-11 h-11 rounded-full border border-border bg-paper-card text-ink font-sans text-[15px] font-medium hover:border-ink/50 active:scale-95 transition-all">
+              2
+            </button>
+            <!-- 3 -->
+            <button type="button" aria-label="3" class="w-11 h-11 rounded-full border border-border bg-paper-card text-ink font-sans text-[15px] font-medium hover:border-ink/50 active:scale-95 transition-all">
+              3
+            </button>
+            <!-- 4 -->
+            <button type="button" aria-label="4" class="w-11 h-11 rounded-full border border-border bg-paper-card text-ink font-sans text-[15px] font-medium hover:border-ink/50 active:scale-95 transition-all">
+              4
+            </button>
+            <!-- 5 -->
+            <button type="button" aria-label="5 - Deep" class="w-11 h-11 rounded-full border border-border bg-paper-card text-ink font-sans text-[15px] font-medium hover:border-ink/50 active:scale-95 transition-all">
+              5
+            </button>
+          </div>
+
+          <!-- End Labels under 1 and 5 in 12 px ink-soft ("Light" and "Deep") -->
+          <div class="flex items-center justify-between text-[12px] text-ink-soft px-1">
+            <span>Light</span>
+            <span>Deep</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Padding spacer to ensure clean clearance above sticky footer -->
+      <div class="h-4"></div>
+    </div>
+
+    <!-- Sticky Footer with Top Hairline Border & Safe Area -->
+    <footer class="h-[76px] px-6 bg-paper/95 backdrop-blur-md border-t border-border shrink-0 flex items-center justify-between z-20">
+      <!-- Tertiary "Back" button -->
+      <button type="button" class="h-11 px-4 rounded-xl text-[15px] font-medium text-ink-soft hover:text-ink hover:bg-paper-subtle active:scale-95 transition-all">
+        Back
+      </button>
+
+      <!-- Ink Primary CTA "Continue →" -->
+      <button type="button" class="h-11 px-6 rounded-xl bg-ink text-paper text-[15px] font-semibold flex items-center gap-1.5 shadow-sm hover:bg-black active:scale-95 transition-all">
+        <span>Continue</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </footer>
+
+    <!-- iOS Home Indicator -->
+    <div class="h-5 w-full flex items-center justify-center shrink-0 bg-paper z-30 pb-2">
+      <div class="w-32 h-1 bg-ink/30 rounded-full"></div>
+    </div>
+
+  </main>
+
+  <!-- Editorial Design System Footer Spec Note -->
+  <footer class="w-full max-w-[390px] mt-4 text-center text-xs text-[#8A7E72] font-mono leading-relaxed">
+    Marginalia System Spec: Step 2 of 3 (Read) · 390 × 844 px phone canvas · Fraunces 600 headlines · Instrument Sans inputs · Ink CTA (#1C1A17) · Rose check (#B8325A)
+  </footer>
+
+</body>
+</html>

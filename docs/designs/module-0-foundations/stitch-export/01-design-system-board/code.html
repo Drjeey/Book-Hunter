@@ -1,0 +1,1409 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=1440, initial-scale=1.0" name="viewport">
+<title>Book Hunter — Complete Design System Board</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#FAF5EC',
+          'paper-deep': '#F1E8D8',
+          card: '#FFFDF8',
+          ink: '#1C1A17',
+          'ink-soft': '#5A5048',
+          line: '#E4D9C6',
+          rose: '#B8325A',
+          'rose-deep': '#8E1840',
+          'rose-wash': '#F6DDE2',
+          forest: '#1F3B2E',
+          'forest-soft': '#2E5240',
+          sage: '#9BB09A',
+          marigold: '#E3A33B',
+          danger: '#B3261E',
+          success: '#2F6B47',
+        },
+        fontFamily: {
+          fraunces: ['Fraunces', 'serif'],
+          sans: ['"Instrument Sans"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+          caveat: ['Caveat', 'cursive'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    background-color: #FAF5EC;
+    color: #1C1A17;
+    font-family: 'Instrument Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .paper-texture {
+    background-image: radial-gradient(rgba(28, 26, 23, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  .spine-shadow {
+    box-shadow: inset 5px 0 8px -2px rgba(0, 0, 0, 0.45);
+  }
+</style>
+</head>
+<body class="min-w-[1440px] w-full min-h-screen bg-paper text-ink paper-texture selection:bg-rose-wash selection:text-rose-deep">
+
+<main class="max-w-[1440px] mx-auto px-16 py-16">
+  <!-- Header -->
+  <header class="border-b border-line pb-10 mb-16 flex items-baseline justify-between">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono tracking-wider uppercase bg-[#F1E8D8] text-ink-soft border border-line">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
+          Design System Spec · v1.3
+        </span>
+        <span class="text-xs font-mono text-ink-soft tracking-wider uppercase">Canvas 1440px Desktop</span>
+      </div>
+      <h1 class="font-fraunces text-4xl font-semibold tracking-tight text-ink mt-1">Marginalia</h1>
+      <p class="text-ink-soft text-base mt-2 max-w-2xl font-normal leading-relaxed">
+        Visual foundations for <span class="text-ink font-medium">Book Hunter</span> — a private, single-user reading companion. A quiet notebook inside an independent bookshop: warm cream paper, black ink, raspberry pencil marks, and calm forest shelves.
+      </p>
+    </div>
+    <div class="text-right">
+      <div class="font-mono text-xs uppercase tracking-wider text-ink-soft">App Archetype</div>
+      <div class="text-sm font-medium text-ink mt-1">Single-User Personal Library</div>
+      <div class="text-xs text-ink-soft mt-0.5">No social · No store · Private notes &amp; taste</div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: BRAND -->
+  <section class="mb-20">
+    <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">01</span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 1 · Brand Identity</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-soft">Wordmark &amp; Emblem Geometry</span>
+    </div>
+    <div class="bg-card rounded-2xl border border-line p-12 shadow-sm">
+      <div class="grid grid-cols-12 gap-12 items-center">
+        <div class="col-span-7 pr-8 border-r border-line">
+          <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-6">Primary Wordmark &amp; Line Mark Lockup</span>
+          <div class="inline-flex items-center gap-5 p-6 rounded-xl bg-paper border border-line">
+            <svg class="text-ink flex-shrink-0" fill="none" height="48" viewBox="0 0 48 48" width="48" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 16C21 13 16 12 8 12V34C16 34 21 35.5 24 38C27 35.5 32 34 40 34V20" stroke="#1C1A17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path>
+              <path d="M24 16V38" stroke="#1C1A17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path>
+              <circle cx="35" cy="11" fill="#FAF5EC" r="5.5" stroke="#1C1A17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></circle>
+              <line stroke="#1C1A17" stroke-linecap="round" stroke-width="1.75" x1="39" x2="43.5" y1="15" y2="19.5"></line>
+              <path d="M33 9C34 8 36 8 37 9" stroke="#B8325A" stroke-linecap="round" stroke-width="1.75"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-fraunces text-4xl font-semibold text-ink tracking-tight leading-none">Book Hunter</span>
+              <span class="font-mono text-xs text-ink-soft tracking-wider uppercase mt-1.5">Personal Reading Companion</span>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 ml-4 -rotate-3 select-none font-caveat">
+            <svg class="text-rose flex-shrink-0" fill="none" height="24" viewBox="0 0 32 24" width="32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M28 8C20 6 12 10 4 16M4 16L9 12M4 16L8 20" stroke="#B8325A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path>
+            </svg>
+            <span class="text-[24px] font-semibold text-rose tracking-wide">your private reading companion</span>
+          </div>
+        </div>
+        <div class="col-span-5 space-y-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-2">Typography &amp; Mark Specifications</span>
+          <div class="bg-paper p-4 rounded-xl border border-line">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-semibold text-ink font-fraunces">Typeface: Fraunces</span>
+              <span class="text-xs font-mono text-rose font-medium">Weight: 600 (Semibold)</span>
+            </div>
+            <p class="text-xs text-ink-soft leading-relaxed">Optical size variable serif with humanist warmth, sharp serifs, and soft curves.</p>
+          </div>
+          <div class="bg-paper p-4 rounded-xl border border-line">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-semibold text-ink font-fraunces">Icon Stroke: 1.75 px Rounded</span>
+              <span class="text-xs font-mono text-ink font-medium">#1C1A17</span>
+            </div>
+            <p class="text-xs text-ink-soft leading-relaxed">Open codex spine with asymmetric search glass at upper right with 1.75px delicate penmanship.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: COLOUR -->
+  <section class="mb-20">
+    <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">02</span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 2 · Colour System &amp; Semantic Tokens</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-soft">15 Color Swatches · Roles &amp; Token Applications</span>
+    </div>
+    <div class="grid grid-cols-5 gap-6">
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-paper border border-line mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-ink-soft uppercase tracking-wider bg-white/70 px-1.5 py-0.5 rounded">Core Base</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">paper</h3>
+            <span class="font-mono text-xs font-medium text-ink">#FAF5EC</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">App background canvas, foundational page cream.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-paper-deep border border-line mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-ink-soft uppercase tracking-wider bg-white/70 px-1.5 py-0.5 rounded">Sunken</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">paper-deep</h3>
+            <span class="font-mono text-xs font-medium text-ink">#F1E8D8</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Inputs, sunken areas, search wells, active filter troughs.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-card border border-line mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-ink-soft uppercase tracking-wider bg-black/5 px-1.5 py-0.5 rounded">Elevated</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">card</h3>
+            <span class="font-mono text-xs font-medium text-ink">#FFFDF8</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Cards, modal sheets, popovers, book detail surfaces.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-ink border border-ink mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-paper/80 uppercase tracking-wider bg-white/10 px-1.5 py-0.5 rounded">Primary Ink</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">ink</h3>
+            <span class="font-mono text-xs font-medium text-ink">#1C1A17</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">High-contrast text, headings, icons, primary buttons.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-ink-soft border border-ink-soft mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-paper/90 uppercase tracking-wider bg-white/10 px-1.5 py-0.5 rounded">Secondary</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">ink-soft</h3>
+            <span class="font-mono text-xs font-medium text-ink">#5A5048</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Secondary labels, publication meta, timestamps, subtext.</p>
+      </div>
+
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-line border border-[#D5C9B4] mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-ink-soft uppercase tracking-wider bg-white/60 px-1.5 py-0.5 rounded">Structure</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">line</h3>
+            <span class="font-mono text-xs font-medium text-ink">#E4D9C6</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">1px hairline borders, notebook dividers, subtle frames.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between ring-1 ring-rose/20">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-rose border border-rose mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-paper uppercase tracking-wider bg-black/20 px-1.5 py-0.5 rounded">Owner's Pencil</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">rose</h3>
+            <span class="font-mono text-xs font-medium text-rose">#B8325A</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Brand accent, selection states, active links, owner marks.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-rose-deep border border-rose-deep mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-paper uppercase tracking-wider bg-white/10 px-1.5 py-0.5 rounded">Pressed</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">rose-deep</h3>
+            <span class="font-mono text-xs font-medium text-ink">#8E1840</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Pressed rose, active button clicks, focused accents.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-rose-wash border border-[#ECC0CA] mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-rose-deep uppercase tracking-wider bg-white/70 px-1.5 py-0.5 rounded">Pencil Wash</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">rose-wash</h3>
+            <span class="font-mono text-xs font-medium text-ink">#F6DDE2</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Selected chip fill, highlighted marginalia tags, quote badges.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-forest border border-forest mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-paper uppercase tracking-wider bg-white/10 px-1.5 py-0.5 rounded">Bookshop Shelf</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">forest</h3>
+            <span class="font-mono text-xs font-medium text-ink">#1F3B2E</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Immersive panels, shelf inspection views, scan photo modes.</p>
+      </div>
+
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-forest-soft border border-forest-soft mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-paper uppercase tracking-wider bg-white/10 px-1.5 py-0.5 rounded">Shelf Card</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">forest-soft</h3>
+            <span class="font-mono text-xs font-medium text-ink">#2E5240</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Cards resting on forest backdrops, elevated shelf surfaces.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-sage border border-[#8DA28C] mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-ink uppercase tracking-wider bg-white/60 px-1.5 py-0.5 rounded">Botanical Note</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">sage</h3>
+            <span class="font-mono text-xs font-medium text-ink">#9BB09A</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Supporting tone, shelf category tags, neutral status marks.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-marigold border border-marigold mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-ink uppercase tracking-wider bg-white/60 px-1.5 py-0.5 rounded">Stars Only</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">marigold</h3>
+            <span class="font-mono text-xs font-medium text-ink">#E3A33B</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Star ratings strictly. Never used for text readability.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-danger border border-danger mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-paper uppercase tracking-wider bg-black/20 px-1.5 py-0.5 rounded">Destructive</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">danger</h3>
+            <span class="font-mono text-xs font-medium text-ink">#B3261E</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Remove book from shelf, clear notes, error alerts.</p>
+      </div>
+      <div class="bg-card rounded-xl border border-line p-4 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-full h-20 rounded-lg bg-success border border-success mb-3 flex items-end p-2.5">
+            <span class="text-[10px] font-mono font-medium text-paper uppercase tracking-wider bg-black/20 px-1.5 py-0.5 rounded">Finished</span>
+          </div>
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-fraunces text-base font-semibold text-ink">success</h3>
+            <span class="font-mono text-xs font-medium text-ink">#2F6B47</span>
+          </div>
+        </div>
+        <p class="text-xs text-ink-soft mt-2 border-t border-line/60 pt-2">Shelf scan match confirmed, reading milestone completed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: STATUS & ACCESSIBLE CONTRAST -->
+  <section class="mb-20">
+    <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">03</span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 3 · Status &amp; Accessible Contrast</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-soft">Reading Lifecycle States · Paper &amp; Forest Legibility</span>
+    </div>
+    <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-10">
+      <div class="border-b border-line/60 pb-8">
+        <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-4">Reading Lifecycle Status Indicators</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-wash/70 border border-[#ECC0CA]">
+            <span class="w-2 h-2 rounded-full bg-rose"></span>
+            <span class="font-mono text-xs font-medium text-rose-deep">Want to read</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest/10 border border-forest/20">
+            <span class="w-2 h-2 rounded-full bg-forest"></span>
+            <span class="font-mono text-xs font-medium text-ink">Reading</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E5ECE4] border border-[#8DA28C]/40">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span class="font-mono text-xs font-medium text-ink">Read</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-paper-deep border border-line">
+            <span class="w-2 h-2 rounded-full bg-ink-soft"></span>
+            <span class="font-mono text-xs font-medium text-ink-soft">Did not finish</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-4">Core Token Contrast Pairings &amp; Verification</span>
+        <div class="grid grid-cols-4 gap-6">
+          <div class="rounded-xl border border-line p-6 bg-paper">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] font-semibold text-ink bg-white/70 px-2 py-0.5 rounded border border-line">Ratio 16.2:1</span>
+              <span class="font-mono text-[10px] text-ink-soft uppercase tracking-wider">AAA Pass</span>
+            </div>
+            <div class="font-fraunces text-xl font-semibold text-ink">ink on paper</div>
+            <div class="font-mono text-xs text-ink-soft mt-0.5">#1C1A17 on #FAF5EC</div>
+            <p class="text-xs text-ink-soft pt-3 mt-4 border-t border-line/60">Primary text legibility · AAA high contrast body copy</p>
+          </div>
+          <div class="rounded-xl border border-line p-6 bg-paper">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] font-semibold text-ink bg-white/70 px-2 py-0.5 rounded border border-line">Ratio 5.8:1</span>
+              <span class="font-mono text-[10px] text-ink-soft uppercase tracking-wider">AA Pass</span>
+            </div>
+            <div class="font-fraunces text-xl font-semibold text-ink-soft">ink-soft on paper</div>
+            <div class="font-mono text-xs text-ink-soft mt-0.5">#5A5048 on #FAF5EC</div>
+            <p class="text-xs text-ink-soft pt-3 mt-4 border-t border-line/60">Secondary text &amp; metadata · AA compliant readable notes</p>
+          </div>
+          <div class="rounded-xl border border-line p-6 bg-paper">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] font-semibold text-rose-deep bg-white/70 px-2 py-0.5 rounded border border-line">Ratio 4.9:1</span>
+              <span class="font-mono text-[10px] text-rose uppercase tracking-wider">AA Pass</span>
+            </div>
+            <div class="font-fraunces text-xl font-semibold text-rose">rose on paper</div>
+            <div class="font-mono text-xs text-rose mt-0.5">#B8325A on #FAF5EC</div>
+            <p class="text-xs text-ink-soft pt-3 mt-4 border-t border-line/60">Interactive accent &amp; margin notes · AA compliant</p>
+          </div>
+          <div class="rounded-xl border border-forest-soft p-6 bg-forest text-paper">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] font-semibold text-paper bg-white/10 px-2 py-0.5 rounded border border-forest-soft">Ratio 13.4:1</span>
+              <span class="font-mono text-[10px] text-sage uppercase tracking-wider">AAA Pass</span>
+            </div>
+            <div class="font-fraunces text-xl font-semibold text-paper">cream on forest</div>
+            <div class="font-mono text-xs text-paper/80 mt-0.5">#FAF5EC on #1F3B2E</div>
+            <p class="text-xs text-paper/80 pt-3 mt-4 border-t border-forest-soft">Dark mode shelves &amp; inspection view · High-contrast</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TYPOGRAPHY -->
+  <section class="mb-20">
+    <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">04</span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 4 · Typography Specimen</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-soft">Fraunces · Instrument Sans · Caveat</span>
+    </div>
+    <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-6">
+      <div class="flex items-baseline justify-between border-b border-line/60 pb-5">
+        <div class="w-56 flex-shrink-0">
+          <span class="font-mono text-xs font-semibold uppercase text-ink block">Display</span>
+          <span class="font-mono text-[11px] text-ink-soft">Fraunces 600 · 56/60</span>
+        </div>
+        <div class="flex-1 text-ink font-semibold font-fraunces text-[56px] leading-[60px] tracking-tight">Every shelf has a story.</div>
+      </div>
+      <div class="flex items-baseline justify-between border-b border-line/60 pb-5">
+        <div class="w-56 flex-shrink-0">
+          <span class="font-mono text-xs font-semibold uppercase text-ink block">H1</span>
+          <span class="font-mono text-[11px] text-ink-soft">Fraunces 600 · 40/46</span>
+        </div>
+        <div class="flex-1 text-ink font-semibold font-fraunces text-[40px] leading-[46px] tracking-tight">My Library</div>
+      </div>
+      <div class="flex items-baseline justify-between border-b border-line/60 pb-5">
+        <div class="w-56 flex-shrink-0">
+          <span class="font-mono text-xs font-semibold uppercase text-ink block">H2</span>
+          <span class="font-mono text-[11px] text-ink-soft">Fraunces 600 · 26/32</span>
+        </div>
+        <div class="flex-1 text-ink font-semibold font-fraunces text-[26px] leading-[32px] tracking-tight">Currently reading</div>
+      </div>
+      <div class="flex items-baseline justify-between border-b border-line/60 pb-5">
+        <div class="w-56 flex-shrink-0">
+          <span class="font-mono text-xs font-semibold uppercase text-ink block">H3</span>
+          <span class="font-mono text-[11px] text-ink-soft">Instrument Sans 600 · 18/24</span>
+        </div>
+        <div class="flex-1 text-ink font-semibold text-[18px] leading-[24px]">The Remains of the Day</div>
+      </div>
+      <div class="flex items-baseline justify-between border-b border-line/60 pb-5">
+        <div class="w-56 flex-shrink-0">
+          <span class="font-mono text-xs font-semibold uppercase text-ink block">Body</span>
+          <span class="font-mono text-[11px] text-ink-soft">Instrument Sans 400 · 16/24</span>
+        </div>
+        <div class="flex-1 text-ink font-normal text-[16px] leading-[24px] max-w-2xl">Search by title or author, then save a book to keep track of it.</div>
+      </div>
+      <div class="flex items-baseline justify-between border-b border-line/60 pb-5">
+        <div class="w-56 flex-shrink-0">
+          <span class="font-mono text-xs font-semibold uppercase text-ink block">Small</span>
+          <span class="font-mono text-[11px] text-ink-soft">Instrument Sans 500 · 13/18</span>
+        </div>
+        <div class="flex-1 text-ink-soft font-medium text-[13px] leading-[18px]">Kazuo Ishiguro · 1989</div>
+      </div>
+      <div class="flex items-baseline justify-between border-b border-line/60 pb-5">
+        <div class="w-56 flex-shrink-0">
+          <span class="font-mono text-xs font-semibold uppercase text-ink block">Overline</span>
+          <span class="font-mono text-[11px] text-ink-soft">Instrument Sans 600 · 12/16 · 0.08em</span>
+        </div>
+        <div class="flex-1 text-ink uppercase font-semibold text-[12px] leading-[16px] tracking-[0.08em]">UP NEXT</div>
+      </div>
+      <div class="flex items-center justify-between border-b border-line/60 pb-5">
+        <div class="w-56 flex-shrink-0">
+          <span class="font-mono text-xs font-semibold uppercase text-rose block">Margin note</span>
+          <span class="font-mono text-[11px] text-ink-soft">Caveat 600 · 26px</span>
+        </div>
+        <div class="flex-1 inline-flex flex-col items-start font-caveat">
+          <span class="text-[26px] font-semibold text-rose leading-tight">finish this one first?</span>
+          <svg class="text-rose mt-1" fill="none" height="8" viewBox="0 0 170 8" width="170"><path d="M2 5C45 2 95 7 168 3" stroke="#B8325A" stroke-linecap="round" stroke-width="1.75"></path></svg>
+        </div>
+      </div>
+      <div class="flex items-start justify-between pt-1">
+        <div class="w-56 flex-shrink-0 pt-1">
+          <span class="font-mono text-xs font-semibold uppercase text-ink block">Note body</span>
+          <span class="font-mono text-[11px] text-ink-soft">Fraunces 400 Italic · Drop Cap</span>
+        </div>
+        <div class="flex-1 max-w-2xl">
+          <p class="font-fraunces italic text-[18px] leading-[28px] text-ink">
+            <span class="float-left text-[60px] leading-[50px] font-semibold font-fraunces text-rose pr-3 pt-1 not-italic select-none">I</span>read it on the train and missed my stop twice.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SPACING & RADIUS -->
+  <section class="mb-20">
+    <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">05</span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 5 · Spacing &amp; Corner Radius</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-soft">Rhythm Scale · Structural Curves · Elevation Principle</span>
+    </div>
+    <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-10">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-4">Proportional Rhythm Scale (4px Increment)</span>
+        <div class="grid grid-cols-3 gap-6 bg-paper p-6 rounded-xl border border-line">
+          <div class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-ink w-12">4px</span><div class="h-4 bg-ink rounded w-1"></div><span class="text-xs text-ink-soft">Micro-gaps, badges</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-ink w-12">8px</span><div class="h-4 bg-ink rounded w-2"></div><span class="text-xs text-ink-soft">Chip padding, icon gaps</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-ink w-12">12px</span><div class="h-4 bg-ink rounded w-3"></div><span class="text-xs text-ink-soft">Card headers, offsets</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-ink w-12">16px</span><div class="h-4 bg-ink rounded w-4"></div><span class="text-xs text-ink-soft">Base standard padding</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-ink w-12">24px</span><div class="h-4 bg-ink rounded w-6"></div><span class="text-xs text-ink-soft">Card margins, shelves</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-ink w-12">32px</span><div class="h-4 bg-ink rounded w-8"></div><span class="text-xs text-ink-soft">Section sub-groupings</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-ink w-12">48px</span><div class="h-4 bg-ink rounded w-12"></div><span class="text-xs text-ink-soft">Major section breaks</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-ink w-12">64px</span><div class="h-4 bg-ink rounded w-16"></div><span class="text-xs text-ink-soft">Canvas outer margins</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-ink w-12">96px</span><div class="h-4 bg-ink rounded w-24"></div><span class="text-xs text-ink-soft">Hero landmarks</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-4">Corner Radius Hierarchy</span>
+        <div class="grid grid-cols-4 gap-6">
+          <div class="bg-paper p-5 rounded-lg border border-line text-center">
+            <div class="font-fraunces text-base font-semibold text-ink">8px</div>
+            <div class="text-xs font-mono text-ink-soft mt-1">Inputs, small chips</div>
+          </div>
+          <div class="bg-paper p-5 rounded-2xl border border-line text-center">
+            <div class="font-fraunces text-base font-semibold text-ink">16px</div>
+            <div class="text-xs font-mono text-ink-soft mt-1">Cards, popovers</div>
+          </div>
+          <div class="bg-paper p-5 rounded-3xl border border-line text-center">
+            <div class="font-fraunces text-base font-semibold text-ink">24px</div>
+            <div class="text-xs font-mono text-ink-soft mt-1">Sheets, hero panels</div>
+          </div>
+          <div class="bg-paper p-5 rounded-full border border-line text-center">
+            <div class="font-fraunces text-base font-semibold text-ink">Full</div>
+            <div class="text-xs font-mono text-ink-soft mt-1">Pills, avatars</div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-paper-deep/70 p-4 rounded-xl border border-line text-xs text-ink-soft flex items-center justify-between">
+        <span><strong class="text-ink">Architectural Elevation Rule:</strong> Borders over shadows. Only floating layers get a shadow: <code class="font-mono text-ink">0 12 32 rgba(28,26,23,.12)</code>.</span>
+        <span class="font-mono text-[11px] text-rose">Marginalia Tactile Paper</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: BUTTONS -->
+  <section class="mb-20">
+    <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">06</span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 6 · Buttons &amp; Interactive States</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-soft">5 Canonical States · Height 48px · Radius 12px · Instrument Sans 600</span>
+    </div>
+    <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-8">
+      <div class="grid grid-cols-5 gap-6 border-b border-line/60 pb-3 font-mono text-xs uppercase tracking-wider text-ink-soft text-center">
+        <div>Default</div>
+        <div>Hover</div>
+        <div>Focus (Ring 2px)</div>
+        <div>Pressed (Scale 98%)</div>
+        <div>Disabled (40%)</div>
+      </div>
+      <!-- Primary -->
+      <div class="border-b border-line/60 pb-6">
+        <div class="text-xs font-mono text-ink-soft mb-3 uppercase tracking-wider">Primary (Ink fill #1C1A17, Cream text)</div>
+        <div class="grid grid-cols-5 gap-6 items-center">
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-ink text-paper text-sm font-semibold flex items-center gap-2 shadow-sm">Save to library →</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-[#2C2925] text-paper text-sm font-semibold flex items-center gap-2 shadow">Save to library →</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-ink text-paper text-sm font-semibold flex items-center gap-2 shadow-sm ring-2 ring-ink ring-offset-2 ring-offset-paper">Save to library →</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-ink text-paper text-sm font-semibold flex items-center gap-2 shadow-inner scale-[0.98]">Save to library →</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-ink text-paper text-sm font-semibold flex items-center gap-2 opacity-40 cursor-not-allowed select-none" disabled="">Save to library →</button></div>
+        </div>
+      </div>
+      <!-- Secondary -->
+      <div class="border-b border-line/60 pb-6">
+        <div class="text-xs font-mono text-ink-soft mb-3 uppercase tracking-wider">Secondary (1.5px ink outline on card)</div>
+        <div class="grid grid-cols-5 gap-6 items-center">
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-card text-ink text-sm font-semibold border-[1.5px] border-ink shadow-sm">Choose another photo</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-paper-deep text-ink text-sm font-semibold border-[1.5px] border-ink shadow-sm">Choose another photo</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-card text-ink text-sm font-semibold border-[1.5px] border-ink ring-2 ring-ink ring-offset-2 ring-offset-paper shadow-sm">Choose another photo</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-paper-deep text-ink text-sm font-semibold border-[1.5px] border-ink shadow-inner scale-[0.98]">Choose another photo</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-card text-ink text-sm font-semibold border-[1.5px] border-ink opacity-40 cursor-not-allowed select-none" disabled="">Choose another photo</button></div>
+        </div>
+      </div>
+      <!-- Tertiary -->
+      <div class="border-b border-line/60 pb-6">
+        <div class="text-xs font-mono text-ink-soft mb-3 uppercase tracking-wider">Tertiary (Text only, underline on hover)</div>
+        <div class="grid grid-cols-5 gap-6 items-center">
+          <div class="flex justify-center"><button class="h-12 px-5 rounded-xl text-ink text-sm font-semibold">Maybe later</button></div>
+          <div class="flex justify-center"><button class="h-12 px-5 rounded-xl text-ink text-sm font-semibold underline decoration-1 underline-offset-4 bg-paper/60">Maybe later</button></div>
+          <div class="flex justify-center"><button class="h-12 px-5 rounded-xl text-ink text-sm font-semibold ring-2 ring-ink ring-offset-2 ring-offset-paper">Maybe later</button></div>
+          <div class="flex justify-center"><button class="h-12 px-5 rounded-xl text-ink-soft text-sm font-semibold scale-[0.98]">Maybe later</button></div>
+          <div class="flex justify-center"><button class="h-12 px-5 rounded-xl text-ink text-sm font-semibold opacity-40 cursor-not-allowed select-none" disabled="">Maybe later</button></div>
+        </div>
+      </div>
+      <!-- Destructive -->
+      <div class="border-b border-line/60 pb-6">
+        <div class="text-xs font-mono text-danger mb-3 uppercase tracking-wider">Destructive (#B3261E outline &amp; text)</div>
+        <div class="grid grid-cols-5 gap-6 items-center">
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-card text-danger text-sm font-semibold border-[1.5px] border-danger shadow-sm">Remove from library</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-[#FDF2F1] text-danger text-sm font-semibold border-[1.5px] border-danger shadow-sm">Remove from library</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-card text-danger text-sm font-semibold border-[1.5px] border-danger ring-2 ring-danger ring-offset-2 ring-offset-paper shadow-sm">Remove from library</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-[#FCE8E6] text-danger text-sm font-semibold border-[1.5px] border-danger shadow-inner scale-[0.98]">Remove from library</button></div>
+          <div class="flex justify-center"><button class="h-12 px-6 rounded-xl bg-card text-danger text-sm font-semibold border-[1.5px] border-danger opacity-40 cursor-not-allowed select-none" disabled="">Remove from library</button></div>
+        </div>
+      </div>
+      <!-- Icon Button -->
+      <div>
+        <div class="text-xs font-mono text-ink-soft mb-3 uppercase tracking-wider">Icon Button (44×44 round, card fill, caption "Close")</div>
+        <div class="grid grid-cols-5 gap-6 items-center">
+          <div class="flex flex-col items-center gap-1.5"><button aria-label="Close" class="w-11 h-11 rounded-full bg-card border border-line flex items-center justify-center text-ink shadow-sm"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="18"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button><span class="font-mono text-[10px] text-ink-soft uppercase">Close</span></div>
+          <div class="flex flex-col items-center gap-1.5"><button aria-label="Close" class="w-11 h-11 rounded-full bg-paper-deep border border-line flex items-center justify-center text-ink shadow-sm"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="18"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button><span class="font-mono text-[10px] text-ink-soft uppercase">Close</span></div>
+          <div class="flex flex-col items-center gap-1.5"><button aria-label="Close" class="w-11 h-11 rounded-full bg-card border border-line flex items-center justify-center text-ink shadow-sm ring-2 ring-ink ring-offset-2 ring-offset-paper"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="18"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button><span class="font-mono text-[10px] text-ink-soft uppercase">Close</span></div>
+          <div class="flex flex-col items-center gap-1.5"><button aria-label="Close" class="w-11 h-11 rounded-full bg-paper-deep border border-line flex items-center justify-center text-ink shadow-inner scale-[0.98]"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="18"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button><span class="font-mono text-[10px] text-ink-soft uppercase">Close</span></div>
+          <div class="flex flex-col items-center gap-1.5"><button aria-label="Close" class="w-11 h-11 rounded-full bg-card border border-line flex items-center justify-center text-ink opacity-40 cursor-not-allowed select-none" disabled=""><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="18"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button><span class="font-mono text-[10px] text-ink-soft uppercase">Close</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: INPUTS & SEARCH -->
+  <section class="mb-20">
+    <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">07</span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 7 · Inputs &amp; Search</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-soft">Form Controls, Autocomplete Dropdown &amp; Private Margin Notes</span>
+    </div>
+    <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-12">
+      <!-- Text Fields -->
+      <div class="border-b border-line/60 pb-10">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-1">Single-Line Text Fields</span>
+            <h3 class="font-fraunces text-xl font-semibold text-ink">Form Input States &amp; Validation</h3>
+          </div>
+          <span class="font-mono text-xs text-ink-soft">Height 52px · Radius 12px · Background #F1E8D8</span>
+        </div>
+        <div class="grid grid-cols-5 gap-6">
+          <div class="flex flex-col">
+            <label class="text-[13px] font-semibold text-ink mb-1.5 uppercase tracking-wider font-mono">Display name</label>
+            <div class="h-[52px] px-4 rounded-xl bg-paper-deep border border-line flex items-center text-[15px] text-ink-soft/80 shadow-inner">e.g. Marian</div>
+            <span class="text-[13px] text-ink-soft mt-1.5">Shown only to you</span>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[13px] font-semibold text-ink mb-1.5 uppercase tracking-wider font-mono">Display name</label>
+            <div class="h-[52px] px-4 rounded-xl bg-paper-deep border border-ink flex items-center text-[15px] text-ink ring-2 ring-ink ring-offset-2 ring-offset-paper">
+              <span class="text-ink font-medium">Marian</span><span class="w-0.5 h-5 bg-rose ml-0.5 animate-pulse"></span>
+            </div>
+            <span class="text-[13px] text-ink-soft mt-1.5">Shown only to you</span>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[13px] font-semibold text-ink mb-1.5 uppercase tracking-wider font-mono">Display name</label>
+            <div class="h-[52px] px-4 rounded-xl bg-paper-deep border border-line flex items-center text-[15px] text-ink font-medium shadow-inner">Marian Halcombe</div>
+            <span class="text-[13px] text-ink-soft mt-1.5">Shown only to you</span>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[13px] font-semibold text-danger mb-1.5 uppercase tracking-wider font-mono">Display name</label>
+            <div class="h-[52px] px-4 rounded-xl bg-paper-deep border-[1.5px] border-danger flex items-center justify-between text-[15px] text-ink">
+              <span>Marian</span>
+              <svg class="text-danger flex-shrink-0" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+            </div>
+            <span class="text-[13px] text-danger mt-1.5 font-medium">Enter a display name to continue.</span>
+          </div>
+          <div class="flex flex-col opacity-50 cursor-not-allowed select-none">
+            <label class="text-[13px] font-semibold text-ink-soft mb-1.5 uppercase tracking-wider font-mono">Display name</label>
+            <div class="h-[52px] px-4 rounded-xl bg-paper-deep border border-line flex items-center text-[15px] text-ink-soft/70 shadow-inner">Read-only ledger</div>
+            <span class="text-[13px] text-ink-soft mt-1.5">Locked by system profile</span>
+          </div>
+        </div>
+      </div>
+      <!-- Search & Note -->
+      <div class="grid grid-cols-12 gap-12 items-start">
+        <div class="col-span-7 space-y-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-1">Search Well &amp; Autocomplete</span>
+          <div class="h-14 px-5 rounded-full bg-card border-[1.5px] border-ink flex items-center justify-between shadow-sm gap-3">
+            <div class="flex items-center gap-3 flex-1">
+              <svg class="text-ink flex-shrink-0" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="20"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+              <span class="text-[16px] text-ink-soft">Search by title or author</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button aria-label="Clear search" class="w-7 h-7 rounded-full bg-paper-deep border border-line flex items-center justify-center text-ink-soft hover:text-ink"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
+              <button class="h-10 px-5 rounded-full bg-ink text-paper text-sm font-semibold shadow-sm">Search</button>
+            </div>
+          </div>
+          <div class="mt-3 bg-card border border-line rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(28,26,23,0.12)]">
+            <div class="px-5 py-3 border-b border-line bg-paper/60 flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold text-ink-soft uppercase tracking-wider">Recent Searches</span>
+              <button class="font-mono text-[10px] text-rose font-medium uppercase tracking-wider hover:underline">Clear History</button>
+            </div>
+            <div class="divide-y divide-line/60">
+              <div class="px-5 py-3.5 flex items-center justify-between bg-card hover:bg-paper-deep/60 transition-colors cursor-pointer">
+                <div class="flex items-center gap-3.5"><svg class="text-ink-soft flex-shrink-0" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span class="text-[15px] font-medium text-ink">Piranesi</span></div>
+                <button class="text-ink-soft hover:text-danger"><svg fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="12"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
+              </div>
+              <div class="px-5 py-3.5 flex items-center justify-between bg-card hover:bg-paper-deep/60 transition-colors cursor-pointer">
+                <div class="flex items-center gap-3.5"><svg class="text-ink-soft flex-shrink-0" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span class="text-[15px] font-medium text-ink">Ursula K. Le Guin</span></div>
+                <button class="text-ink-soft hover:text-danger"><svg fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="12"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
+              </div>
+              <div class="px-5 py-3.5 flex items-center justify-between bg-card hover:bg-paper-deep/60 transition-colors cursor-pointer">
+                <div class="flex items-center gap-3.5"><svg class="text-ink-soft flex-shrink-0" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span class="text-[15px] font-medium text-ink">The Overstory</span></div>
+                <button class="text-ink-soft hover:text-danger"><svg fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="12"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-5 space-y-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-rose block mb-1">Marginalia Thoughts</span>
+          <div class="bg-paper-deep rounded-xl border border-line p-5 shadow-inner flex flex-col justify-between h-[232px]">
+            <div>
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-line/60">
+                <label class="font-mono text-xs font-semibold text-ink uppercase tracking-wider">Private note</label>
+                
+              </div>
+              <p class="font-fraunces italic text-[16px] leading-[26px] text-ink">
+                “Found on the third shelf behind the poetry section. Has pencil notes on the flyleaf about Chapter 4.”
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-line/60 font-mono text-[12px] text-ink-soft"><span class="font-medium text-ink-soft ml-auto">142 / 2000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: CHIPS & SEGMENTED CONTROLS -->
+  <section class="mb-20">
+    <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">08</span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 8 · Chips &amp; Segmented Controls</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-soft">Filter Collections, Genre Taste Selectors &amp; Reading View Toggles</span>
+    </div>
+    <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-10">
+      <!-- Filter Chips -->
+      <div class="border-b border-line/60 pb-8">
+        <div class="flex items-baseline justify-between mb-4">
+          <span class="font-fraunces text-xl font-semibold text-ink">Lifecycle Filter Chips</span>
+          <span class="font-mono text-xs text-ink-soft">Height 36px · Rounded-full</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="h-9 px-4 rounded-full bg-card border border-line inline-flex items-center gap-2.5 text-[14px] font-medium text-ink shadow-sm">
+            <span>All books</span>
+            <span class="px-2 py-0.5 rounded-full bg-paper-deep text-ink-soft text-xs font-mono font-semibold border border-line/60">24</span>
+          </button>
+          <button class="h-9 px-4 rounded-full bg-card border border-line inline-flex items-center gap-2.5 text-[14px] font-medium text-ink shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-rose"></span>
+            <span>Want to read</span>
+            <span class="px-2 py-0.5 rounded-full bg-paper-deep text-ink-soft text-xs font-mono font-semibold border border-line/60">9</span>
+          </button>
+          <button class="h-9 px-4 rounded-full bg-rose-wash border border-rose inline-flex items-center gap-2.5 text-[14px] font-semibold text-rose-deep shadow-sm">
+            <svg class="text-rose flex-shrink-0" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="14"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Reading</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/70 text-rose-deep text-xs font-mono font-bold border border-rose/30">2</span>
+          </button>
+          <button class="h-9 px-4 rounded-full bg-card border border-line inline-flex items-center gap-2.5 text-[14px] font-medium text-ink shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span>Read</span>
+            <span class="px-2 py-0.5 rounded-full bg-paper-deep text-ink-soft text-xs font-mono font-semibold border border-line/60">11</span>
+          </button>
+          <button class="h-9 px-4 rounded-full bg-card border border-line inline-flex items-center gap-2.5 text-[14px] font-medium text-ink shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-ink-soft"></span>
+            <span>Did not finish</span>
+            <span class="px-2 py-0.5 rounded-full bg-paper-deep text-ink-soft text-xs font-mono font-semibold border border-line/60">2</span>
+          </button>
+        </div>
+      </div>
+      <!-- Taste Profile -->
+      <div class="border-b border-line/60 pb-8">
+        <div class="flex items-baseline justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <span class="font-fraunces text-xl font-semibold text-ink">Favourite genres</span>
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-wash text-rose-deep border border-[#ECC0CA]">2 of 5 selected</span>
+          </div>
+          <span class="font-mono text-xs text-ink-soft">Multi-select chips · 36px tall</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3"><button class="h-9 px-4 rounded-full bg-rose-wash border border-rose text-rose-deep inline-flex items-center gap-2 text-[14px] font-semibold shadow-sm"><svg class="text-rose flex-shrink-0" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="14"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Literary fiction</span></button><button class="h-9 px-4 rounded-full bg-card border border-line text-[14px] font-medium text-ink shadow-sm">Mystery</button><button class="h-9 px-4 rounded-full bg-card border border-line text-[14px] font-medium text-ink shadow-sm">Fantasy</button><button class="h-9 px-4 rounded-full bg-rose-wash border border-rose text-rose-deep inline-flex items-center gap-2 text-[14px] font-semibold shadow-sm"><svg class="text-rose flex-shrink-0" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="14"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Historical fiction</span></button></div>
+      </div>
+      <!-- Segmented & Toggle -->
+      <div class="grid grid-cols-12 gap-8 items-start">
+        <div class="col-span-7 space-y-3">
+          <span class="font-fraunces text-lg font-semibold text-ink block">Segmented Status Switcher</span>
+          <div class="inline-flex p-1 rounded-xl bg-paper-deep border border-line shadow-inner">
+            <button class="px-4 py-2 rounded-lg text-[13px] font-medium text-ink-soft">Want to read</button>
+            <button class="px-4 py-2 rounded-lg text-[13px] font-semibold bg-ink text-paper shadow-sm flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
+              <span>Reading</span>
+            </button>
+            <button class="px-4 py-2 rounded-lg text-[13px] font-medium text-ink-soft">Read</button>
+            <button class="px-4 py-2 rounded-lg text-[13px] font-medium text-ink-soft">Did not finish</button>
+          </div>
+        </div>
+        <div class="col-span-5 space-y-3">
+          <span class="font-fraunces text-lg font-semibold text-ink block">Two-Option View Toggle</span>
+          <div class="inline-flex p-1 rounded-lg bg-paper-deep border border-line shadow-inner">
+            <button class="h-9 px-4 rounded-md bg-card border border-line text-ink text-[13px] font-semibold inline-flex items-center gap-2 shadow-sm">
+              <svg class="text-ink" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="16"><rect height="18" rx="2" width="7" x="3" y="3"></rect><rect height="18" rx="2" width="7" x="14" y="3"></rect></svg>
+              <span>Shelf view</span>
+            </button>
+            <button class="h-9 px-4 rounded-md text-ink-soft hover:text-ink text-[13px] font-medium inline-flex items-center gap-2">
+              <svg class="text-ink-soft" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="16"><line x1="8" x2="21" y1="6" y2="6"></line><line x1="8" x2="21" y1="12" y2="12"></line><line x1="8" x2="21" y1="18" y2="18"></line><line x1="3" x2="3.01" y1="6" y2="6"></line><line x1="3" x2="3.01" y1="12" y2="12"></line><line x1="3" x2="3.01" y1="18" y2="18"></line></svg>
+              <span>List view</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: BOOK COVERS & CARDS -->
+  <section class="mb-20">
+    <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">09</span>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 9 · Book Covers &amp; Cards</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-soft">Cover Treatments · Grid &amp; List Cards · Hero &amp; Stats</span>
+    </div>
+
+    <div class="space-y-12">
+      <!-- 1. Cover Treatments -->
+      <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-6">
+        <div class="flex items-baseline justify-between border-b border-line/60 pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-1">Cover Foundations</span>
+            <h3 class="font-fraunces text-xl font-semibold text-ink">Aspect Ratio 2:3 · Soft Spine Shadow &amp; Hairline Stroke</h3>
+          </div>
+          <span class="font-mono text-xs text-ink-soft">Radius 6px · Inner line · Left spine shadow</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-8 pt-2">
+          <!-- Cover 1: The Remains of the Day -->
+          <div class="flex flex-col items-center">
+            <div class="relative w-full aspect-[2/3] rounded-[6px] overflow-hidden border border-line shadow-md group">
+              <img alt="The Remains of the Day" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpS37wdXa6BS6trruNBwJIVkyzAUJAjmbE7YOGznPyCH3UNtt_tUJ3Wx7y_P4j_PW2LiL_24T68x3G-9Ls4gCn_NbI4vP0a53qOPELAKgLMxZ2L6RirGQ-r34kMDGaWdrIJ61EcE17drMtrAcNaOMKN_6BVpgh_Ao5D2ZcJrhttLWdNMHhtElbJu3sNXcRQusnByaqkywwk_awbyrpZEHLU8qyuTm_6d98xlbyGtH0">
+              <!-- Spine shadow -->
+              <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none"></div>
+              <!-- 1px inner line -->
+              <div class="absolute inset-0 rounded-[6px] border border-black/10 pointer-events-none"></div>
+            </div>
+            <div class="mt-3 text-center">
+              <span class="font-fraunces text-sm font-semibold text-ink block leading-snug">The Remains of the Day</span>
+              <span class="text-xs text-ink-soft font-medium">Kazuo Ishiguro</span>
+            </div>
+          </div>
+
+          <!-- Cover 2: Piranesi -->
+          <div class="flex flex-col items-center">
+            <div class="relative w-full aspect-[2/3] rounded-[6px] overflow-hidden border border-line shadow-md group">
+              <img alt="Piranesi" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJzm0sInbCFloMnjYGtzqq14mVA9gk6JUlb-G2akKZ6QdRMEaV3UX0SqYybriTlQqX09b-9iWzi-WIzopvOHS6r05xdHjZpgDH9RZUTsSyYSILrNeIIK2hQ9DvLloVlevKpytBersLJX9C0jv9xrpq-44e0SwAQNFUWH9RU8bgvBTvhtpmq1Ypgqx8zXSLCzj8xJ2DqiyL46ang4qZkiFk0dYa8I-xgIbH6fEPJPW8">
+              <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-0 rounded-[6px] border border-black/10 pointer-events-none"></div>
+            </div>
+            <div class="mt-3 text-center">
+              <span class="font-fraunces text-sm font-semibold text-ink block leading-snug">Piranesi</span>
+              <span class="text-xs text-ink-soft font-medium">Susanna Clarke</span>
+            </div>
+          </div>
+
+          <!-- Cover 3: The Overstory -->
+          <div class="flex flex-col items-center">
+            <div class="relative w-full aspect-[2/3] rounded-[6px] overflow-hidden border border-line shadow-md group">
+              <img alt="The Overstory" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDshCOXg0-h16dwev2VPlza9j5lHJ9NBdFI1kvL1nXm4zsBEQvAR9U1gkwM1CyV6fUJpQgXR9PcMrUwE2guSZyV04NPd5jsizVUfmf4P6nt1KKwSrIo68MZrt-EYJjENNnXfEzwYvN95eKfvzoy4DMNd2J1PyeexqFu7RBBtsHds2BMF1uwxP4TnU6hmp8EOmXn-mXB6J4u9TepEcv-fS4162WB0JoKoNkcVgep1k-B">
+              <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-0 rounded-[6px] border border-black/10 pointer-events-none"></div>
+            </div>
+            <div class="mt-3 text-center">
+              <span class="font-fraunces text-sm font-semibold text-ink block leading-snug">The Overstory</span>
+              <span class="text-xs text-ink-soft font-medium">Richard Powers</span>
+            </div>
+          </div>
+
+          <!-- Cover 4: Typeset Cover -->
+          <div class="flex flex-col items-center">
+            <div class="relative w-full aspect-[2/3] rounded-[6px] overflow-hidden bg-forest border border-forest-soft shadow-md flex flex-col justify-between p-6">
+              <!-- Left spine shadow -->
+              <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none"></div>
+              <!-- 1px inner line -->
+              <div class="absolute inset-0 rounded-[6px] border border-white/10 pointer-events-none"></div>
+              
+              <div class="relative z-10 flex justify-end">
+                <span class="font-mono text-[9px] uppercase tracking-widest text-sage border border-sage/40 px-1.5 py-0.5 rounded">Typeset</span>
+              </div>
+              <div class="relative z-10 my-auto text-center px-1">
+                <h4 class="font-fraunces text-xl font-semibold text-paper leading-tight">The Left Hand of Darkness</h4>
+                <div class="w-10 h-0.5 bg-rose mx-auto my-3"></div>
+                <p class="text-xs text-paper/85 tracking-wide">Ursula K. Le Guin</p>
+              </div>
+              <div class="relative z-10 text-center font-mono text-[10px] text-sage/70 tracking-widest uppercase">
+                No Cover Image
+              </div>
+            </div>
+            <div class="mt-3 text-center">
+              <span class="font-fraunces text-sm font-semibold text-ink block leading-snug">The Left Hand of Darkness</span>
+              <span class="text-xs text-rose font-medium font-mono">Typeset Fallback</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Grid Book Cards -->
+      <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-6">
+        <div class="flex items-baseline justify-between border-b border-line/60 pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-1">Grid Layout Presentation</span>
+            <h3 class="font-fraunces text-xl font-semibold text-ink">Grid Book Cards &amp; Hover State</h3>
+          </div>
+          <span class="font-mono text-xs text-ink-soft">Radius 16px · Max 2 lines title · Status indicator</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8 items-start pt-2"><div class="col-span-6 bg-card rounded-2xl border border-line p-5 shadow-sm space-y-4 flex flex-col"><div class="flex items-center justify-between"><span class="font-mono text-xs font-semibold uppercase text-ink-soft tracking-wider">Default State</span><span class="font-mono text-[11px] text-ink-soft">Resting Elevation</span></div><div class="flex flex-col gap-4"><div class="relative w-full aspect-[2/3] rounded-[6px] overflow-hidden border border-line shadow-sm"><img alt="The Remains of the Day" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpS37wdXa6BS6trruNBwJIVkyzAUJAjmbE7YOGznPyCH3UNtt_tUJ3Wx7y_P4j_PW2LiL_24T68x3G-9Ls4gCn_NbI4vP0a53qOPELAKgLMxZ2L6RirGQ-r34kMDGaWdrIJ61EcE17drMtrAcNaOMKN_6BVpgh_Ao5D2ZcJrhttLWdNMHhtElbJu3sNXcRQusnByaqkywwk_awbyrpZEHLU8qyuTm_6d98xlbyGtH0"><div class="absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none"></div><div class="absolute inset-0 rounded-[6px] border border-black/10 pointer-events-none"></div></div><div class="space-y-1"><h4 class="font-fraunces text-xl font-semibold text-ink leading-tight line-clamp-2">The Remains of the Day</h4><p class="text-sm text-ink-soft font-medium">Kazuo Ishiguro · 1989</p></div><div class="pt-4 border-t border-line/60 flex items-center justify-between"><div class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-forest"></span><span class="font-mono text-xs font-medium text-ink">Reading</span></div><span class="font-mono text-xs text-ink-soft">Added 12 Oct</span></div></div></div><div class="col-span-6 bg-card rounded-2xl border border-[#1C1A17] p-5 shadow-[0_12px_32px_rgba(28,26,23,0.12)] space-y-4 -translate-y-1 transition-transform flex flex-col"><div class="flex items-center justify-between"><span class="font-mono text-xs font-semibold uppercase text-rose tracking-wider">Hover State (Lifts 4px)</span><span class="font-mono text-[11px] text-ink-soft">Darker Border · Quick Action</span></div><div class="flex flex-col gap-4"><div class="relative w-full aspect-[2/3] rounded-[6px] overflow-hidden border border-line shadow-md"><img alt="Piranesi" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJzm0sInbCFloMnjYGtzqq14mVA9gk6JUlb-G2akKZ6QdRMEaV3UX0SqYybriTlQqX09b-9iWzi-WIzopvOHS6r05xdHjZpgDH9RZUTsSyYSILrNeIIK2hQ9DvLloVlevKpytBersLJX9C0jv9xrpq-44e0SwAQNFUWH9RU8bgvBTvhtpmq1Ypgqx8zXSLCzj8xJ2DqiyL46ang4qZkiFk0dYa8I-xgIbH6fEPJPW8"><div class="absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none"></div><div class="absolute inset-0 rounded-[6px] border border-black/10 pointer-events-none"></div><div class="absolute inset-x-2 bottom-2 z-10"><button class="w-full py-1.5 px-2 rounded-full bg-ink/90 backdrop-blur-sm text-paper font-mono text-[11px] font-semibold tracking-wide border border-white/20 shadow-md flex items-center justify-center gap-1.5 hover:bg-ink"><span class="w-1.5 h-1.5 rounded-full bg-rose"></span><span>Change status</span></button></div></div><div class="space-y-1"><h4 class="font-fraunces text-xl font-semibold text-ink leading-tight line-clamp-2">Piranesi</h4><p class="text-sm text-ink-soft font-medium">Susanna Clarke · 2020</p></div><div class="pt-4 border-t border-line/60 flex items-center justify-between"><div class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-forest"></span><span class="font-mono text-xs font-medium text-ink">Reading</span></div><span class="font-mono text-xs text-rose font-medium">Action button active</span></div></div></div></div>
+      </div>
+
+      <!-- 3. List Rows -->
+      <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-6">
+        <div class="flex items-baseline justify-between border-b border-line/60 pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-1">Compact Inventory View</span>
+            <h3 class="font-fraunces text-xl font-semibold text-ink">List Rows (64 × 96 Cover)</h3>
+          </div>
+          <span class="font-mono text-xs text-ink-soft">Right Action Button or Library Badge</span>
+        </div>
+
+        <div class="space-y-4 pt-2"><div class="bg-card rounded-xl border border-line p-4 flex items-center justify-between shadow-sm hover:border-[#1C1A17]/40 transition-colors"><div class="flex items-center gap-5"><div class="w-16 h-24 rounded-[4px] overflow-hidden border border-line relative shadow-sm flex-shrink-0"><img alt="Piranesi" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJzm0sInbCFloMnjYGtzqq14mVA9gk6JUlb-G2akKZ6QdRMEaV3UX0SqYybriTlQqX09b-9iWzi-WIzopvOHS6r05xdHjZpgDH9RZUTsSyYSILrNeIIK2hQ9DvLloVlevKpytBersLJX9C0jv9xrpq-44e0SwAQNFUWH9RU8bgvBTvhtpmq1Ypgqx8zXSLCzj8xJ2DqiyL46ang4qZkiFk0dYa8I-xgIbH6fEPJPW8"><div class="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none"></div><div class="absolute inset-0 rounded-[4px] border border-black/10 pointer-events-none"></div></div><div><h4 class="font-fraunces text-lg font-semibold text-ink leading-snug">Piranesi</h4><p class="text-sm text-ink-soft font-medium mt-0.5">Susanna Clarke · 2020</p></div></div><div><button class="h-10 px-5 rounded-xl bg-ink text-paper text-sm font-semibold flex items-center justify-center gap-1.5 shadow-sm hover:bg-[#2C2925] transition-colors"><span>Save</span><span class="text-base leading-none">→</span></button></div></div><div class="bg-card rounded-xl border border-line p-4 flex items-center justify-between shadow-sm hover:border-[#1C1A17]/40 transition-colors"><div class="flex items-center gap-5"><div class="w-16 h-24 rounded-[4px] overflow-hidden border border-line relative shadow-sm flex-shrink-0"><img alt="The Overstory" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDshCOXg0-h16dwev2VPlza9j5lHJ9NBdFI1kvL1nXm4zsBEQvAR9U1gkwM1CyV6fUJpQgXR9PcMrUwE2guSZyV04NPd5jsizVUfmf4P6nt1KKwSrIo68MZrt-EYJjENNnXfEzwYvN95eKfvzoy4DMNd2J1PyeexqFu7RBBtsHds2BMF1uwxP4TnU6hmp8EOmXn-mXB6J4u9TepEcv-fS4162WB0JoKoNkcVgep1k-B"><div class="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-black/45 via-black/15 to-transparent pointer-events-none"></div><div class="absolute inset-0 rounded-[4px] border border-black/10 pointer-events-none"></div></div><div><h4 class="font-fraunces text-lg font-semibold text-ink leading-snug">The Overstory</h4><p class="text-sm text-ink-soft font-medium mt-0.5">Richard Powers · 2018</p></div></div><div><span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E5ECE4] border border-[#8DA28C]/50 text-xs font-mono font-semibold text-[#1F3B2E]"><span>In your library</span><span class="text-sm font-bold">✓</span></span></div></div></div>
+      </div>
+
+      <!-- 4. Hero Panel & Stats Row -->
+      <div class="bg-forest rounded-[24px] border border-forest-soft p-12 text-paper shadow-md space-y-10">
+        <div class="flex items-center justify-between border-b border-forest-soft pb-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-sage font-semibold">Featured Reading Showcase · Hero Panel</span>
+          <span class="font-mono text-xs text-paper/60">Radius 24px · Forest #1F3B2E</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-12 items-center">
+          <div class="col-span-8 space-y-6">
+            <div class="space-y-2">
+              <span class="font-mono text-xs uppercase tracking-[0.14em] text-sage font-semibold block">CURRENTLY READING</span>
+              <h3 class="font-fraunces text-[32px] font-semibold text-paper leading-[38px] tracking-tight">Piranesi</h3>
+              <p class="text-base text-paper/80 font-normal">Susanna Clarke · 2020</p>
+            </div>
+            <p class="text-sm text-paper/75 font-normal leading-relaxed max-w-xl">
+              "Piranesi lives in the House. Perhaps he always has. In his notebooks day after day he makes a clear and careful record of its wonders: the labyrinth of halls, the thousands upon thousands of statues."
+            </p>
+            <div>
+              <button class="inline-flex items-center gap-2 text-paper font-semibold text-[15px] hover:text-sage transition-colors underline decoration-1 underline-offset-8">
+                <span>Open book</span>
+                <span class="text-lg leading-none">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-span-4 flex justify-center">
+            <div class="relative w-44 aspect-[2/3] rounded-[6px] overflow-hidden border border-forest-soft shadow-[0_20px_40px_rgba(0,0,0,0.5)] rotate-[4deg] transition-transform hover:rotate-0">
+              <img alt="Piranesi" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJzm0sInbCFloMnjYGtzqq14mVA9gk6JUlb-G2akKZ6QdRMEaV3UX0SqYybriTlQqX09b-9iWzi-WIzopvOHS6r05xdHjZpgDH9RZUTsSyYSILrNeIIK2hQ9DvLloVlevKpytBersLJX9C0jv9xrpq-44e0SwAQNFUWH9RU8bgvBTvhtpmq1Ypgqx8zXSLCzj8xJ2DqiyL46ang4qZkiFk0dYa8I-xgIbH6fEPJPW8">
+              <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/55 via-black/20 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-0 rounded-[6px] border border-white/10 pointer-events-none"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-4 rounded-xl border border-forest-soft bg-[#254637] divide-x divide-forest-soft">
+          <!-- Stat 1 -->
+          <div class="p-5 flex flex-col justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-sage block mb-1">Status</span>
+            <div class="inline-flex items-center gap-2 mt-1">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              <span class="font-fraunces text-lg font-semibold text-paper">Reading</span>
+            </div>
+          </div>
+          <!-- Stat 2 -->
+          <div class="p-5 flex flex-col justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-sage block mb-1">Your rating</span>
+            <div class="flex items-center gap-1 mt-1 text-marigold text-base">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span class="text-paper/30">★</span>
+            </div>
+          </div>
+          <!-- Stat 3 -->
+          <div class="p-5 flex flex-col justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-sage block mb-1">Published</span>
+            <span class="font-fraunces text-lg font-semibold text-paper mt-1">2020</span>
+          </div>
+          <!-- Stat 4 -->
+          <div class="p-5 flex flex-col justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-sage block mb-1">Added</span>
+            <span class="font-fraunces text-lg font-semibold text-paper mt-1">3 Nov</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- SECTION 10: FEEDBACK & SYSTEM STATES -->
+<section class="mb-20">
+  <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+    <div class="flex items-center gap-3">
+      <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">10</span>
+      <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 10 · Feedback &amp; System States</h2>
+    </div>
+    <span class="font-mono text-xs text-ink-soft">Toasts, Inline Alerts, Skeletons &amp; Local Storage Indicator</span>
+  </div>
+
+  <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-12">
+    <!-- Toast Notifications & Storage Pill -->
+    <div class="border-b border-line/60 pb-10">
+      <div class="flex items-baseline justify-between mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-1">Transient Feedback &amp; Privacy State</span>
+          <h3 class="font-fraunces text-xl font-semibold text-ink">Toasts &amp; Local Device Storage</h3>
+        </div>
+        <span class="font-mono text-xs text-ink-soft">Height 48px · Ink Canvas #1C1A17 · Shadow 0 12px 32px</span>
+      </div>
+
+      <div class="grid grid-cols-12 gap-8 items-center">
+        <!-- Toast 1: Destructive/Undo -->
+        <div class="col-span-4">
+          <div class="h-12 px-4 rounded-xl bg-ink text-paper border border-white/20 shadow-[0_12px_32px_rgba(28,26,23,0.12)] flex items-center justify-between gap-4">
+            <span class="text-[14px] font-normal text-paper truncate">Removed “Circe” from your library</span>
+            <button class="inline-flex items-center gap-1.5 text-paper hover:text-rose-wash text-[13px] font-semibold underline underline-offset-4 flex-shrink-0 transition-colors">
+              <svg class="text-paper flex-shrink-0" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14">
+                <path d="M3 7v6h6"></path>
+                <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+              </svg>
+              <span>Undo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toast 2: Success -->
+        <div class="col-span-4">
+          <div class="h-12 px-4 rounded-xl bg-ink text-paper border border-white/20 shadow-[0_12px_32px_rgba(28,26,23,0.12)] flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5 truncate">
+              <span class="w-5 h-5 rounded-full bg-forest-soft border border-sage/40 flex items-center justify-center flex-shrink-0">
+                <svg class="text-sage" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="12">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="text-[14px] font-normal text-paper truncate">Saved to your library</span>
+            </div>
+            <button class="inline-flex items-center gap-1 text-rose hover:text-rose-wash text-[13px] font-semibold flex-shrink-0 transition-colors">
+              <span>View</span>
+              <span class="text-sm leading-none">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Storage Pill -->
+        <div class="col-span-4 flex justify-end">
+          <div class="h-9 px-3.5 rounded-full bg-card border border-line flex items-center gap-2 shadow-sm">
+            <svg class="text-ink-soft flex-shrink-0" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="14">
+              <rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span class="text-[13px] font-medium text-ink-soft">Saved on this device</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Error Banner -->
+    <div class="border-b border-line/60 pb-10 space-y-4">
+      <div class="flex items-baseline justify-between mb-2">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-danger block mb-1">Inline Form &amp; Network Alert</span>
+          <h3 class="font-fraunces text-xl font-semibold text-ink">Error Banner</h3>
+        </div>
+        <span class="font-mono text-xs text-ink-soft">Danger Border #B3261E · Surface #FDF2F1</span>
+      </div>
+
+      <div class="rounded-xl bg-[#FDF2F1] border border-danger/30 p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-danger/10 border border-danger/20 flex items-center justify-center flex-shrink-0">
+            <svg class="text-danger" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" x2="12" y1="8" y2="12"></line>
+              <line x1="12" x2="12.01" y1="16" y2="16"></line>
+            </svg>
+          </div>
+          <p class="text-sm text-ink font-normal">
+            The catalog didn’t respond. Check your connection and try again.
+          </p>
+        </div>
+        <button class="text-danger hover:text-ink font-semibold text-sm underline underline-offset-4 transition-colors flex-shrink-0">
+          Try again
+        </button>
+      </div>
+    </div>
+
+    <!-- Skeleton Placeholders -->
+    <div>
+      <div class="flex items-baseline justify-between mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-1">Loading Hierarchy</span>
+          <h3 class="font-fraunces text-xl font-semibold text-ink">Skeleton Loading States</h3>
+        </div>
+        <span class="font-mono text-xs text-ink-soft">Tonal Fill #F1E8D8 · Calm Content Shimmer</span>
+      </div>
+
+      <div class="grid grid-cols-12 gap-8 items-start">
+        <!-- Grid Card Skeleton -->
+        <div class="col-span-6 bg-card rounded-2xl border border-line p-5 shadow-sm space-y-4">
+          <span class="font-mono text-xs font-semibold uppercase text-ink-soft tracking-wider block">Grid Card Placeholder</span>
+          <div class="flex gap-5">
+            <div class="w-36 flex-shrink-0">
+              <div class="aspect-[2/3] rounded-[6px] bg-paper-deep border border-line animate-pulse"></div>
+            </div>
+            <div class="flex-1 flex flex-col justify-between py-1">
+              <div class="space-y-3">
+                <div class="h-5 bg-paper-deep rounded w-3/4 animate-pulse"></div>
+                <div class="h-4 bg-paper-deep rounded w-1/2 animate-pulse"></div>
+                <div class="h-3 bg-paper-deep rounded w-2/3 animate-pulse mt-1"></div>
+              </div>
+              <div class="pt-4 border-t border-line/60 flex items-center justify-between">
+                <div class="h-4 bg-paper-deep rounded-full w-20 animate-pulse"></div>
+                <div class="h-3 bg-paper-deep rounded w-16 animate-pulse"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- List Row Skeleton -->
+        <div class="col-span-6 bg-card rounded-2xl border border-line p-5 shadow-sm space-y-4">
+          <span class="font-mono text-xs font-semibold uppercase text-ink-soft tracking-wider block">List Row Placeholder</span>
+          <div class="bg-card rounded-xl border border-line p-4 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-5 flex-1">
+              <div class="w-16 h-24 rounded-[4px] bg-paper-deep border border-line flex-shrink-0 animate-pulse"></div>
+              <div class="space-y-2.5 flex-1 max-w-xs">
+                <div class="h-4 bg-paper-deep rounded w-3/4 animate-pulse"></div>
+                <div class="h-3 bg-paper-deep rounded w-1/2 animate-pulse"></div>
+                <div class="flex items-center gap-2 pt-1">
+                  <div class="h-4 bg-paper-deep rounded w-24 animate-pulse"></div>
+                  <div class="h-3 bg-paper-deep rounded w-12 animate-pulse"></div>
+                </div>
+              </div>
+            </div>
+            <div class="w-24 h-10 rounded-xl bg-paper-deep animate-pulse flex-shrink-0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11: ICONOGRAPHY -->
+<section class="mb-20">
+  <div class="flex items-center justify-between border-b border-line pb-4 mb-8">
+    <div class="flex items-center gap-3">
+      <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-paper tracking-wider">11</span>
+      <h2 class="font-mono text-xs uppercase tracking-widest text-ink-soft font-semibold">Section 11 · Iconography</h2>
+    </div>
+    <span class="font-mono text-xs text-ink-soft">24px Rounded Lines · 1.75px Stroke · Neutral &amp; Active Rose States</span>
+  </div>
+
+  <div class="bg-card rounded-2xl border border-line p-12 shadow-sm space-y-8">
+    <div>
+      <span class="text-xs font-mono uppercase tracking-wider text-ink-soft block mb-1">Canonical Glyph System</span>
+      <h3 class="font-fraunces text-xl font-semibold text-ink">20 Core Utility &amp; Wayfinding Glyphs</h3>
+    </div>
+
+    <div class="grid grid-cols-5 gap-6">
+      <!-- 1. Home -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">home</span>
+      </div>
+
+      <!-- 2. Compass -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">compass</span>
+      </div>
+
+      <!-- 3. Scan Frame -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">scan frame</span>
+      </div>
+
+      <!-- 4. Books (Active Rose Variant) -->
+      <div class="bg-rose-wash/70 p-4 rounded-xl border border-[#ECC0CA] flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-rose text-paper border border-rose-deep flex items-center justify-center shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+            <path d="M6 6h10"></path>
+            <path d="M6 10h10"></path>
+          </svg>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="font-mono text-xs font-bold text-rose-deep">books</span>
+          <span class="font-mono text-[9px] uppercase tracking-wider text-rose bg-white/60 px-1 rounded">active</span>
+        </div>
+      </div>
+
+      <!-- 5. User -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">user</span>
+      </div>
+
+      <!-- 6. Search -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">search</span>
+      </div>
+
+      <!-- 7. Camera -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+            <circle cx="12" cy="13" r="3"></circle>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">camera</span>
+      </div>
+
+      <!-- 8. Image -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+            <circle cx="9" cy="9" r="2"></circle>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">image</span>
+      </div>
+
+      <!-- 9. Check -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">check</span>
+      </div>
+
+      <!-- 10. Close -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">close</span>
+      </div>
+
+      <!-- 11. Arrow-Right -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <line x1="5" x2="19" y1="12" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">arrow-right</span>
+      </div>
+
+      <!-- 12. Star -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">star</span>
+      </div>
+
+      <!-- 13. Note -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">note</span>
+      </div>
+
+      <!-- 14. Trash -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">trash</span>
+      </div>
+
+      <!-- 15. Undo -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <path d="M3 7v6h6"></path>
+            <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">undo</span>
+      </div>
+
+      <!-- 16. Info -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" x2="12" y1="16" y2="12"></line>
+            <line x1="12" x2="12.01" y1="8" y2="8"></line>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">info</span>
+      </div>
+
+      <!-- 17. Lock -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">lock</span>
+      </div>
+
+      <!-- 18. Filter -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">filter</span>
+      </div>
+
+      <!-- 19. Grid -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <rect height="7" width="7" x="3" y="3"></rect>
+            <rect height="7" width="7" x="14" y="3"></rect>
+            <rect height="7" width="7" x="14" y="14"></rect>
+            <rect height="7" width="7" x="3" y="14"></rect>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">grid</span>
+      </div>
+
+      <!-- 20. List -->
+      <div class="bg-paper p-4 rounded-xl border border-line flex flex-col items-center justify-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-xl bg-card border border-line flex items-center justify-center text-ink shadow-sm">
+          <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24">
+            <line x1="8" x2="21" y1="6" y2="6"></line>
+            <line x1="8" x2="21" y1="12" y2="12"></line>
+            <line x1="8" x2="21" y1="18" y2="18"></line>
+            <line x1="3" x2="3.01" y1="6" y2="6"></line>
+            <line x1="3" x2="3.01" y1="12" y2="12"></line>
+            <line x1="3" x2="3.01" y1="18" y2="18"></line>
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-medium text-ink">list</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESSIBILITY SPECIFICATION BANNER -->
+<aside class="bg-card rounded-2xl border border-line p-8 shadow-sm">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-[#E5ECE4] text-[#1F3B2E] border border-[#8DA28C]/50 tracking-wider uppercase">
+      Accessibility Specification
+    </span>
+    <span class="font-mono text-xs text-ink-soft">WCAG 2.1 AA Compliance Standard</span>
+  </div>
+  <p class="font-fraunces text-base font-normal leading-relaxed text-ink mt-2">
+    Normal text contrast at least 4.5:1. Visible focus on every interactive element. Touch targets at least 44 × 44 px. Colour is never the only signal. Reduced motion replaces movement with fades.
+  </p>
+</aside></main>
+
+
+
+
+
+
+</body></html>

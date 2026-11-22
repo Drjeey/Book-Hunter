@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Hunter design gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#FAF5EC; --deep:#F1E8D8; --card:#FFFDF8; --ink:#1C1A17; --soft:#5A5048; --line:#E4D9C6; --rose:#B8325A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Instrument Sans", system-ui, sans-serif; }
+  header { padding:48px 48px 24px; max-width:1400px; margin:0 auto; }
+  h1 { font:600 44px/1.1 Fraunces, Georgia, serif; margin:0; }
+  .note { font:600 26px Caveat, cursive; color:var(--rose); }
+  header p { color:var(--soft); max-width:70ch; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  nav a { padding:8px 14px; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-weight:500; font-size:14px; background:var(--card); }
+  nav a:hover { background:var(--deep); }
+  main { max-width:1400px; margin:0 auto; padding:0 48px 96px; }
+  h2 { font:600 28px/1.2 Fraunces, Georgia, serif; margin:64px 0 8px; padding-top:16px; border-top:1px solid var(--line); }
+  h2 + p { color:var(--soft); margin:0 0 24px; }
+  .grid { display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start; }
+  figure { margin:0; }
+  figcaption { font-size:14px; font-weight:600; margin-top:8px; }
+  figcaption span { display:block; font-weight:400; color:var(--soft); }
+  .frame { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; position:relative; }
+  .frame iframe { border:0; transform-origin:0 0; position:absolute; top:0; left:0; pointer-events:none; }
+  .frame a.open { position:absolute; inset:0; }
+  .imgs { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; }
+  .imgs figure { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; }
+  .imgs img { width:100%; height:160px; object-fit:contain; display:block; }
+  .imgs .dark { background:#1F3B2E; }
+  .flag { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; background:#F6DDE2; color:#8E1840; margin-left:6px; }
+  @media (max-width:700px){ header, main { padding-left:16px; padding-right:16px; } h1 { font-size:34px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Book Hunter — design gallery</h1>
+  <div class="note">Module 0 · Marginalia foundations</div>
+  <p>Every screen Stitch has produced so far, shown live from its exported page, plus the approved illustrations. Click any screen to open it full size. These are design mockups: the running app still uses the old pink interface until the redesign is built.</p>
+  <nav>
+    <a href="#system">Design system</a><a href="#shell">App shell</a><a href="#overlays">Pop-ups &amp; states</a><a href="#images">Illustrations</a>
+  </nav>
+</header>
+<main>
+  <h2 id="system">Design system</h2>
+  <p>The master board: colours, type, buttons, inputs, chips, covers, cards, feedback and icons.</p>
+  <div class="grid" data-group="system"></div>
+
+  <h2 id="shell">App shell</h2>
+  <p>Desktop sidebar, storage pop-over, tablet icon rail, and the mobile tab bar (top of page and scrolled).</p>
+  <div class="grid" data-group="shell"></div>
+
+  <h2 id="overlays">Pop-ups &amp; shared states</h2>
+  <p>Rating and note panel, remove dialog, toasts, empty and error pages, connection banners.</p>
+  <div class="grid" data-group="overlays"></div>
+
+  <h2 id="images">Illustrations</h2>
+  <p>Trimmed, background-removed versions used by the app (from <code>frontend/src/assets/illustrations</code>).</p>
+  <div class="imgs" id="imgs"></div>
+</main>
+<script>
+const base = 'module-0-foundations/stitch-export/';
+const screens = [
+  ['system','01-design-system-board','Design system board','1440 wide · long board',1440,2400,560],
+  ['shell','02-desktop-shell','Desktop shell','1440 × 900',1440,900,560],
+  ['shell','03-desktop-shell-storage-popover','Storage pop-over','1440 × 900',1440,900,560],
+  ['shell','04-tablet-shell','Tablet icon rail','1024 × 768',1024,768,440],
+  ['shell','05-mobile-shell','Mobile shell','390 × 844',390,844,260,'avatar missing (Fix 14)'],
+  ['shell','06-mobile-shell-scrolled','Mobile, scrolled','390 × 844',390,844,260],
+  ['overlays','07-mobile-reflection-sheet','Rating & note sheet','390 × 844 board',390,844,260],
+  ['overlays','08-desktop-reflection-drawer','Rating & note drawer','1440 × 900',1440,900,560,'pop-over also open (Fix 15)'],
+  ['overlays','09-remove-dialog','Remove dialog','1440 × 900',1440,900,560],
+  ['overlays','10-toasts','Toasts','spec board',1440,1540,560],
+  ['overlays','11-empty-error-states','Empty & error pages','spec board',1440,2480,560],
+  ['overlays','12-connection-banners','Connection banners','spec board',1440,1600,560,'ratings shown as 4.8 (Fix 16)'],
+];
+for (const [group, dir, title, size, w, h, shown, flag] of screens) {
+  const scale = shown / w, boxH = Math.min(h * scale, 760);
+  const fig = document.createElement('figure');
+  fig.innerHTML = `<div class="frame" style="width:${shown}px;height:${boxH}px">
+      <iframe src="${base}${dir}/code.html" style="width:${w}px;height:${h}px;transform:scale(${scale})" loading="lazy" title="${title}"></iframe>
+      <a class="open" href="${base}${dir}/code.html" target="_blank" aria-label="Open ${title} full size"></a></div>
+    <figcaption>${title}${flag ? `<span class="flag">${flag}</span>` : ''}<span>${size}</span></figcaption>`;
+  document.querySelector(`[data-group="${group}"]`).append(fig);
+}
+const imgs = [['reader-corner-cutout.png','Reader corner (cut-out)'],['reader-corner.jpg','Reader corner (cream)'],['paper-grain.png','Paper grain'],
+  ['mark-underline.png','Underline'],['mark-double-underline.png','Double underline'],['mark-circle.png','Circle'],
+  ['mark-arrow.png','Arrow'],['mark-star.png','Star'],['mark-spark.png','Spark — retry pending']];
+const box = document.getElementById('imgs');
+for (const [f, label] of imgs) {
+  const fig = document.createElement('figure');
+  fig.innerHTML = `<img src="../../frontend/src/assets/illustrations/${f}" alt="${label}"><figcaption>${label}</figcaption>`;
+  box.append(fig);
+}
+</script>
+</body>
+</html>

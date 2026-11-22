@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Hunter — Mobile Reflection Sheet (Circe)</title>
+  <!-- Google Fonts: Fraunces, Instrument Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF5EC',
+            'paper-card': '#FFFDF8',
+            'paper-deep': '#F1E8D8',
+            'hairline': '#E4D9C6',
+            'hairline-strong': '#D5C7B0',
+            ink: '#1C1A17',
+            'ink-soft': '#5A5048',
+            'ink-muted': '#8C7E72',
+            marigold: '#E3A33B',
+            rose: '#B8325A',
+            sage: '#9BB09A',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'serif'],
+            sans: ['"Instrument Sans"', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #121110;
+      font-family: 'Instrument Sans', sans-serif;
+      color: #1C1A17;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Device frame container */
+    .mobile-frame {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      background-color: #FAF5EC;
+      overflow: hidden;
+      border-radius: 48px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 0 12px #262422, 0 0 0 13px #3D3935;
+    }
+
+    /* Paper texture simulation */
+    .paper-texture {
+      background-image: radial-gradient(rgba(28, 26, 23, 0.035) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    /* Custom outline button focus */
+    .interactive-tap {
+      transition: all 0.15s ease;
+    }
+    .interactive-tap:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body><div class="min-h-screen w-full bg-[#121110] text-ink p-8 md:p-12 flex flex-col items-center justify-start overflow-x-auto">
+  <!-- Header Overview -->
+  <div class="max-w-6xl w-full mb-10 text-center">
+    <p class="font-sans text-xs uppercase tracking-widest text-[#8C7E72] font-semibold mb-2">Book Hunter • Mobile Flow Specs</p>
+    <h1 class="font-serif font-bold text-3xl md:text-4xl text-[#FAF5EC] tracking-tight">Reflection Sheet Lifecycle States</h1>
+    <p class="font-sans text-sm text-[#8C7E72] mt-2 max-w-xl mx-auto">Interactive reflection drawer behaviors comparing initial entry, active input, and unsaved changes confirmation.</p>
+  </div>
+
+  <!-- 3 Phones Row -->
+  <div class="flex flex-row items-start justify-center gap-12 pb-12 w-full min-w-max mx-auto px-4">
+
+    <!-- ==================== VARIANT 1: PRISTINE STATE ==================== -->
+    <div class="flex flex-col items-center">
+      <div class="mb-4 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#262422] text-[#E4D9C6] border border-[#3D3935] text-xs font-semibold tracking-wide">
+          1. Pristine / Unchanged State — Save Disabled (40% opacity)
+        </span>
+      </div>
+      <div class="mobile-frame flex flex-col justify-between">
+        <!-- Background Dimmed Content -->
+        <div class="absolute inset-0 flex flex-col pointer-events-none paper-texture select-none" aria-hidden="true">
+          <div class="h-11 w-full px-7 flex items-center justify-between text-xs font-semibold text-ink/75 pt-2 z-10">
+            <span>9:41</span>
+            <div class="w-28 h-6 bg-[#1C1A17] rounded-full mx-auto -mt-1"></div>
+            <div class="flex items-center space-x-1.5">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.25c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l.64-.64C7.93 20.26 9.88 21 12 21s4.07-.74 5.6-1.98l.64.64c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41l-.62-.64C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"></path></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"></path></svg>
+              <div class="w-5 h-2.5 border border-ink/80 rounded-sm p-0.5 flex items-center">
+                <div class="h-full w-3 bg-ink/80 rounded-2xs"></div>
+              </div>
+            </div>
+          </div>
+          <div class="h-14 px-4 flex items-center justify-between border-b border-hairline/60 bg-paper">
+            <div class="w-7 h-7 flex items-center justify-center text-ink">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path><circle cx="15" cy="15" r="3"></circle><line x1="17.2" y1="17.2" x2="20" y2="20"></line></svg>
+            </div>
+            <span class="font-serif font-bold text-ink text-lg tracking-tight">Book Hunter</span>
+            <div class="w-9 h-9 rounded-full bg-sage flex items-center justify-center text-[#FFFDF8] font-serif font-bold text-xs tracking-wider border border-white/20">AN</div>
+          </div>
+          <div class="px-4 pt-4 pb-2">
+            <p class="font-sans font-semibold text-[11px] tracking-wider text-ink-soft uppercase mb-1">Wednesday, 18 November</p>
+            <h1 class="font-serif font-bold text-[28px] leading-tight text-ink">Good evening, Amara</h1>
+            <div class="mt-0.5 flex items-center gap-1.5">
+              <span class="font-handwriting text-rose text-[21px] leading-none">two books on the go</span>
+            </div>
+          </div>
+          <div class="px-4 mt-3 space-y-4">
+            <div class="w-full h-36 rounded-2xl bg-paper-deep border border-hairline/60 p-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="h-4 w-28 bg-hairline-strong/60 rounded"></div>
+                <div class="h-5 w-48 bg-hairline-strong/80 rounded"></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-hairline-strong/60"></div>
+                <div class="h-3 w-20 bg-hairline-strong/50 rounded"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Backdrop -->
+        <div class="absolute inset-0 bg-[#1C1A17]/45 backdrop-blur-[2px] z-20"></div>
+
+        <!-- Sheet -->
+        <div class="relative z-30 mt-auto w-full bg-paper-card rounded-t-[24px] shadow-2xl border-t border-hairline/80 flex flex-col max-h-[85%] pb-7">
+          <div class="w-full flex justify-center pt-3 pb-2.5 cursor-grab">
+            <div class="w-[36px] h-[4px] bg-hairline-strong rounded-full"></div>
+          </div>
+
+          <div class="px-5 pt-1 space-y-5">
+            <!-- Header -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-hairline">
+              <div class="flex items-center space-x-3.5">
+                <div class="w-[48px] h-[72px] rounded-[6px] bg-[#D88A3B] border border-black/10 overflow-hidden relative shadow-sm shrink-0 flex flex-col justify-between p-1.5 select-none" style="background: linear-gradient(135deg, #B96627 0%, #D88A3B 55%, #F0B26A 100%);">
+                  <div class="absolute inset-0 border border-white/20 rounded-[5px] pointer-events-none"></div>
+                  <div class="absolute left-1 top-0 bottom-0 w-[1px] bg-black/15"></div>
+                  <div class="text-right">
+                    <svg class="w-3.5 h-3.5 text-white/70 ml-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"></line></svg>
+                  </div>
+                  <div class="z-10 pl-1">
+                    <p class="font-serif font-black text-[9px] leading-[10px] text-white tracking-wide uppercase drop-shadow-sm">Circe</p>
+                    <p class="font-sans text-[6px] text-white/90 leading-[8px] font-medium tracking-tight">M. Miller</p>
+                  </div>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-sans font-semibold text-[18px] leading-snug text-ink tracking-tight">Circe</span>
+                  <span class="font-sans text-[13px] text-ink-soft leading-tight mt-0.5">Madeline Miller</span>
+                  
+                </div>
+              </div>
+              <button type="button" aria-label="Close" class="w-10 h-10 rounded-full flex items-center justify-center text-ink hover:bg-paper-deep/80 transition-colors -mr-1">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+
+            <!-- Pristine Rating: 0 filled stars -->
+            <div class="space-y-2">
+              <div class="flex items-baseline justify-between">
+                <label class="font-sans font-semibold text-[14px] text-ink tracking-tight">Your rating</label>
+                <span class="font-sans text-[12px] font-medium text-ink-muted tracking-tight">Not rated yet</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-1">
+                <!-- 5 Outline Stars -->
+                <button type="button" aria-label="1 star" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-none stroke-hairline-strong stroke-[1.7] text-hairline-strong group-hover:stroke-marigold/70 transition-colors" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+                <button type="button" aria-label="2 stars" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-none stroke-hairline-strong stroke-[1.7] text-hairline-strong group-hover:stroke-marigold/70 transition-colors" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+                <button type="button" aria-label="3 stars" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-none stroke-hairline-strong stroke-[1.7] text-hairline-strong group-hover:stroke-marigold/70 transition-colors" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+                <button type="button" aria-label="4 stars" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-none stroke-hairline-strong stroke-[1.7] text-hairline-strong group-hover:stroke-marigold/70 transition-colors" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+                <button type="button" aria-label="5 stars" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-none stroke-hairline-strong stroke-[1.7] text-hairline-strong group-hover:stroke-marigold/70 transition-colors" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <svg class="w-3.5 h-3.5 text-ink-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <p class="font-sans text-[12px] text-ink-soft">Tap a star to rate</p>
+              </div>
+            </div>
+
+            <!-- Private Note: Empty with placeholder -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="font-sans font-semibold text-[14px] text-ink tracking-tight flex items-center gap-1.5">
+                  <span>Private note</span>
+                  <svg class="w-3.5 h-3.5 text-ink-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </label>
+                <span class="font-handwriting text-rose text-[15px]">stored locally</span>
+              </div>
+              <div class="relative rounded-[12px] bg-paper-deep border border-hairline focus-within:border-ink/60 p-3">
+                <textarea rows="5" class="w-full bg-transparent resize-none border-none outline-none font-sans text-[14.5px] leading-relaxed text-ink placeholder-ink-muted/70" placeholder="Add your thoughts, favorite quotes, or reflections..."></textarea>
+                <div class="flex justify-end pt-1">
+                  <span class="font-sans text-[11px] font-medium text-ink-muted tabular-nums tracking-tight">0 / 2000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer: Disabled Save (40% opacity) -->
+            <div class="pt-2 flex items-center justify-end space-x-3">
+              <button type="button" class="px-4 py-3 rounded-[12px] font-sans font-medium text-[14px] text-ink-soft hover:text-ink active:bg-paper-deep/60 transition-colors interactive-tap">Cancel</button>
+              <button type="button" disabled="" style="opacity: 0.4; cursor: not-allowed;" class="px-5 py-3 rounded-[12px] bg-ink text-paper font-sans font-semibold text-[14px] tracking-tight shadow-md flex items-center justify-center space-x-2">
+                <span>Save reflection</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full flex justify-center pt-5">
+            <div class="w-32 h-1 bg-ink/30 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MIDDLE FRAME: ACTIVE EDITING STATE ==================== -->
+    <div class="flex flex-col items-center">
+      <div class="mb-4 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#262422] text-[#E4D9C6] border border-[#3D3935] text-xs font-semibold tracking-wide">
+          Active Editing State
+        </span>
+      </div>
+      <div class="mobile-frame flex flex-col justify-between">
+        <!-- Background Dimmed Content -->
+        <div class="absolute inset-0 flex flex-col pointer-events-none paper-texture select-none" aria-hidden="true">
+          <div class="h-11 w-full px-7 flex items-center justify-between text-xs font-semibold text-ink/75 pt-2 z-10">
+            <span>9:41</span>
+            <div class="w-28 h-6 bg-[#1C1A17] rounded-full mx-auto -mt-1"></div>
+            <div class="flex items-center space-x-1.5">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.25c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l.64-.64C7.93 20.26 9.88 21 12 21s4.07-.74 5.6-1.98l.64.64c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41l-.62-.64C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"></path></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"></path></svg>
+              <div class="w-5 h-2.5 border border-ink/80 rounded-sm p-0.5 flex items-center">
+                <div class="h-full w-3 bg-ink/80 rounded-2xs"></div>
+              </div>
+            </div>
+          </div>
+          <div class="h-14 px-4 flex items-center justify-between border-b border-hairline/60 bg-paper">
+            <div class="w-7 h-7 flex items-center justify-center text-ink">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path><circle cx="15" cy="15" r="3"></circle><line x1="17.2" y1="17.2" x2="20" y2="20"></line></svg>
+            </div>
+            <span class="font-serif font-bold text-ink text-lg tracking-tight">Book Hunter</span>
+            <div class="w-9 h-9 rounded-full bg-sage flex items-center justify-center text-[#FFFDF8] font-serif font-bold text-xs tracking-wider border border-white/20">AN</div>
+          </div>
+          <div class="px-4 pt-4 pb-2">
+            <p class="font-sans font-semibold text-[11px] tracking-wider text-ink-soft uppercase mb-1">Wednesday, 18 November</p>
+            <h1 class="font-serif font-bold text-[28px] leading-tight text-ink">Good evening, Amara</h1>
+            <div class="mt-0.5 flex items-center gap-1.5">
+              <span class="font-handwriting text-rose text-[21px] leading-none">two books on the go</span>
+            </div>
+          </div>
+          <div class="px-4 mt-3 space-y-4">
+            <div class="w-full h-36 rounded-2xl bg-paper-deep border border-hairline/60 p-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="h-4 w-28 bg-hairline-strong/60 rounded"></div>
+                <div class="h-5 w-48 bg-hairline-strong/80 rounded"></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-hairline-strong/60"></div>
+                <div class="h-3 w-20 bg-hairline-strong/50 rounded"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Backdrop -->
+        <div class="absolute inset-0 bg-[#1C1A17]/45 backdrop-blur-[2px] z-20"></div>
+
+        <!-- Sheet -->
+        <div class="relative z-30 mt-auto w-full bg-paper-card rounded-t-[24px] shadow-2xl border-t border-hairline/80 flex flex-col max-h-[85%] pb-7">
+          <div class="w-full flex justify-center pt-3 pb-2.5 cursor-grab">
+            <div class="w-[36px] h-[4px] bg-hairline-strong rounded-full"></div>
+          </div>
+
+          <div class="px-5 pt-1 space-y-5">
+            <!-- Header -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-hairline">
+              <div class="flex items-center space-x-3.5">
+                <div class="w-[48px] h-[72px] rounded-[6px] bg-[#D88A3B] border border-black/10 overflow-hidden relative shadow-sm shrink-0 flex flex-col justify-between p-1.5 select-none" style="background: linear-gradient(135deg, #B96627 0%, #D88A3B 55%, #F0B26A 100%);">
+                  <div class="absolute inset-0 border border-white/20 rounded-[5px] pointer-events-none"></div>
+                  <div class="absolute left-1 top-0 bottom-0 w-[1px] bg-black/15"></div>
+                  <div class="text-right">
+                    <svg class="w-3.5 h-3.5 text-white/70 ml-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"></line></svg>
+                  </div>
+                  <div class="z-10 pl-1">
+                    <p class="font-serif font-black text-[9px] leading-[10px] text-white tracking-wide uppercase drop-shadow-sm">Circe</p>
+                    <p class="font-sans text-[6px] text-white/90 leading-[8px] font-medium tracking-tight">M. Miller</p>
+                  </div>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-sans font-semibold text-[18px] leading-snug text-ink tracking-tight">Circe</span>
+                  <span class="font-sans text-[13px] text-ink-soft leading-tight mt-0.5">Madeline Miller</span>
+                  
+                </div>
+              </div>
+              <button type="button" aria-label="Close" class="w-10 h-10 rounded-full flex items-center justify-center text-ink hover:bg-paper-deep/80 active:bg-paper-deep transition-colors interactive-tap -mr-1">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+
+            <!-- 4 Stars filled -->
+            <div class="space-y-2">
+              <div class="flex items-baseline justify-between">
+                <label class="font-sans font-semibold text-[14px] text-ink tracking-tight">Your rating</label>
+                <span class="font-sans text-[12px] font-medium text-marigold tracking-tight">4 of 5 stars</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-1">
+                <button type="button" aria-label="1 star" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-marigold text-marigold filter drop-shadow-[0_1px_2px_rgba(227,163,59,0.25)] transition-transform group-hover:scale-105" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+                <button type="button" aria-label="2 stars" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-marigold text-marigold filter drop-shadow-[0_1px_2px_rgba(227,163,59,0.25)] transition-transform group-hover:scale-105" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+                <button type="button" aria-label="3 stars" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-marigold text-marigold filter drop-shadow-[0_1px_2px_rgba(227,163,59,0.25)] transition-transform group-hover:scale-105" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+                <button type="button" aria-label="4 stars" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-marigold text-marigold filter drop-shadow-[0_1px_2px_rgba(227,163,59,0.25)] transition-transform group-hover:scale-105" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+                <button type="button" aria-label="5 stars" class="p-1 focus:outline-none interactive-tap group">
+                  <svg class="w-[40px] h-[40px] fill-none stroke-hairline-strong stroke-[1.7] text-hairline-strong hover:stroke-marigold/70 transition-colors" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <svg class="w-3.5 h-3.5 text-ink-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <p class="font-sans text-[12px] text-ink-soft">Tap a star again to clear it</p>
+              </div>
+            </div>
+
+            <!-- Private note -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="font-sans font-semibold text-[14px] text-ink tracking-tight flex items-center gap-1.5">
+                  <span>Private note</span>
+                  <svg class="w-3.5 h-3.5 text-ink-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </label>
+                <span class="font-handwriting text-rose text-[15px]">stored locally</span>
+              </div>
+              <div class="relative rounded-[12px] bg-paper-deep border border-hairline focus-within:border-ink/60 focus-within:ring-2 focus-within:ring-ink/10 transition-all p-3">
+                <textarea rows="5" class="w-full bg-transparent resize-none border-none outline-none font-sans text-[14.5px] leading-relaxed text-ink placeholder-ink-muted/70">Loved the slow build on Aiaia. The middle drags, but the ending earns it.</textarea>
+                <div class="flex justify-end pt-1">
+                  <span class="font-sans text-[11px] font-medium text-ink-muted tabular-nums tracking-tight">86 / 2000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer: Active -->
+            <div class="pt-2 flex items-center justify-end space-x-3">
+              <button type="button" class="px-4 py-3 rounded-[12px] font-sans font-medium text-[14px] text-ink-soft hover:text-ink active:bg-paper-deep/60 transition-colors interactive-tap">Cancel</button>
+              <button type="button" class="px-5 py-3 rounded-[12px] bg-ink hover:bg-black active:bg-ink/90 text-paper font-sans font-semibold text-[14px] tracking-tight shadow-md flex items-center justify-center space-x-2 transition-all interactive-tap">
+                <span>Save reflection</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full flex justify-center pt-5">
+            <div class="w-32 h-1 bg-ink/30 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VARIANT 2: DISCARD CONFIRMATION ==================== -->
+    <div class="flex flex-col items-center">
+      <div class="mb-4 text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#262422] text-[#E4D9C6] border border-[#3D3935] text-xs font-semibold tracking-wide">
+          2. Discard Confirmation State
+        </span>
+      </div>
+      <div class="mobile-frame flex flex-col justify-between">
+        <!-- Background Dimmed Content -->
+        <div class="absolute inset-0 flex flex-col pointer-events-none paper-texture select-none" aria-hidden="true">
+          <div class="h-11 w-full px-7 flex items-center justify-between text-xs font-semibold text-ink/75 pt-2 z-10">
+            <span>9:41</span>
+            <div class="w-28 h-6 bg-[#1C1A17] rounded-full mx-auto -mt-1"></div>
+            <div class="flex items-center space-x-1.5">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.25c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l.64-.64C7.93 20.26 9.88 21 12 21s4.07-.74 5.6-1.98l.64.64c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41l-.62-.64C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"></path></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"></path></svg>
+              <div class="w-5 h-2.5 border border-ink/80 rounded-sm p-0.5 flex items-center">
+                <div class="h-full w-3 bg-ink/80 rounded-2xs"></div>
+              </div>
+            </div>
+          </div>
+          <div class="h-14 px-4 flex items-center justify-between border-b border-hairline/60 bg-paper">
+            <div class="w-7 h-7 flex items-center justify-center text-ink">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path><circle cx="15" cy="15" r="3"></circle><line x1="17.2" y1="17.2" x2="20" y2="20"></line></svg>
+            </div>
+            <span class="font-serif font-bold text-ink text-lg tracking-tight">Book Hunter</span>
+            <div class="w-9 h-9 rounded-full bg-sage flex items-center justify-center text-[#FFFDF8] font-serif font-bold text-xs tracking-wider border border-white/20">AN</div>
+          </div>
+          <div class="px-4 pt-4 pb-2">
+            <p class="font-sans font-semibold text-[11px] tracking-wider text-ink-soft uppercase mb-1">Wednesday, 18 November</p>
+            <h1 class="font-serif font-bold text-[28px] leading-tight text-ink">Good evening, Amara</h1>
+            <div class="mt-0.5 flex items-center gap-1.5">
+              <span class="font-handwriting text-rose text-[21px] leading-none">two books on the go</span>
+            </div>
+          </div>
+          <div class="px-4 mt-3 space-y-4">
+            <div class="w-full h-36 rounded-2xl bg-paper-deep border border-hairline/60 p-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="h-4 w-28 bg-hairline-strong/60 rounded"></div>
+                <div class="h-5 w-48 bg-hairline-strong/80 rounded"></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-hairline-strong/60"></div>
+                <div class="h-3 w-20 bg-hairline-strong/50 rounded"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Backdrop -->
+        <div class="absolute inset-0 bg-[#1C1A17]/45 backdrop-blur-[2px] z-20"></div>
+
+        <!-- Sheet -->
+        <div class="relative z-30 mt-auto w-full bg-paper-card rounded-t-[24px] shadow-2xl border-t border-hairline/80 flex flex-col max-h-[85%] pb-7">
+          <div class="w-full flex justify-center pt-3 pb-2.5 cursor-grab">
+            <div class="w-[36px] h-[4px] bg-hairline-strong rounded-full"></div>
+          </div>
+
+          <div class="px-5 pt-1 space-y-5">
+            <!-- Header -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-hairline">
+              <div class="flex items-center space-x-3.5">
+                <div class="w-[48px] h-[72px] rounded-[6px] bg-[#D88A3B] border border-black/10 overflow-hidden relative shadow-sm shrink-0 flex flex-col justify-between p-1.5 select-none" style="background: linear-gradient(135deg, #B96627 0%, #D88A3B 55%, #F0B26A 100%);">
+                  <div class="absolute inset-0 border border-white/20 rounded-[5px] pointer-events-none"></div>
+                  <div class="absolute left-1 top-0 bottom-0 w-[1px] bg-black/15"></div>
+                  <div class="text-right">
+                    <svg class="w-3.5 h-3.5 text-white/70 ml-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"></line></svg>
+                  </div>
+                  <div class="z-10 pl-1">
+                    <p class="font-serif font-black text-[9px] leading-[10px] text-white tracking-wide uppercase drop-shadow-sm">Circe</p>
+                    <p class="font-sans text-[6px] text-white/90 leading-[8px] font-medium tracking-tight">M. Miller</p>
+                  </div>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-sans font-semibold text-[18px] leading-snug text-ink tracking-tight">Circe</span>
+                  <span class="font-sans text-[13px] text-ink-soft leading-tight mt-0.5">Madeline Miller</span>
+                  
+                </div>
+              </div>
+              <button type="button" aria-label="Close" class="w-10 h-10 rounded-full flex items-center justify-center bg-paper-deep text-ink border border-hairline -mr-1">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+
+            <!-- Rating -->
+            <div class="space-y-2 opacity-80">
+              <div class="flex items-baseline justify-between">
+                <label class="font-sans font-semibold text-[14px] text-ink tracking-tight">Your rating</label>
+                <span class="font-sans text-[12px] font-medium text-marigold tracking-tight">4 of 5 stars</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-1">
+                <div class="p-1"><svg class="w-[40px] h-[40px] fill-marigold text-marigold filter drop-shadow-[0_1px_2px_rgba(227,163,59,0.25)]" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                <div class="p-1"><svg class="w-[40px] h-[40px] fill-marigold text-marigold filter drop-shadow-[0_1px_2px_rgba(227,163,59,0.25)]" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                <div class="p-1"><svg class="w-[40px] h-[40px] fill-marigold text-marigold filter drop-shadow-[0_1px_2px_rgba(227,163,59,0.25)]" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                <div class="p-1"><svg class="w-[40px] h-[40px] fill-marigold text-marigold filter drop-shadow-[0_1px_2px_rgba(227,163,59,0.25)]" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+                <div class="p-1"><svg class="w-[40px] h-[40px] fill-none stroke-hairline-strong stroke-[1.7] text-hairline-strong" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
+              </div>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <svg class="w-3.5 h-3.5 text-ink-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <p class="font-sans text-[12px] text-ink-soft">Tap a star again to clear it</p>
+              </div>
+            </div>
+
+            <!-- Private note -->
+            <div class="space-y-2 opacity-80">
+              <div class="flex items-center justify-between">
+                <label class="font-sans font-semibold text-[14px] text-ink tracking-tight flex items-center gap-1.5">
+                  <span>Private note</span>
+                  <svg class="w-3.5 h-3.5 text-ink-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </label>
+                <span class="font-handwriting text-rose text-[15px]">stored locally</span>
+              </div>
+              <div class="relative rounded-[12px] bg-paper-deep border border-hairline p-3">
+                <p class="font-sans text-[14.5px] leading-relaxed text-ink">Loved the slow build on Aiaia. The middle drags, but the ending earns it.</p>
+                <div class="flex justify-end pt-1">
+                  <span class="font-sans text-[11px] font-medium text-ink-muted tabular-nums tracking-tight">86 / 2000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transitioned Inline Discard Confirmation Block -->
+            <div class="pt-1">
+              <div class="rounded-[16px] bg-paper-deep/80 border border-hairline/80 p-3.5 flex flex-col space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-2">
+                    <div class="w-2 h-2 rounded-full bg-[#B3261E]"></div>
+                    <span class="font-sans font-semibold text-[14.5px] text-ink tracking-tight">Discard your changes?</span>
+                  </div>
+                  <span class="text-[11px] font-sans text-ink-muted">Unsaved notes will be lost</span>
+                </div>
+                <div class="flex items-center justify-end space-x-2 pt-0.5">
+                  <!-- Keep Editing Secondary Button -->
+                  <button type="button" class="px-3.5 py-2 rounded-[10px] bg-paper-card border border-hairline font-sans font-medium text-[13px] text-ink hover:bg-paper active:bg-paper-deep transition-colors interactive-tap shadow-sm">
+                    Keep editing
+                  </button>
+                  <!-- Discard Destructive Button -->
+                  <button type="button" class="px-4 py-2 rounded-[10px] bg-[#B3261E]/10 hover:bg-[#B3261E]/15 active:bg-[#B3261E]/20 text-[#B3261E] font-sans font-semibold text-[13px] tracking-tight transition-colors interactive-tap">
+                    Discard
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full flex justify-center pt-5">
+            <div class="w-32 h-1 bg-ink/30 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body></html>

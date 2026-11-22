@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book Hunter — Slim System Banners</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --paper: #FAF5EC;
+      --paper-card: #FFFDF8;
+      --paper-deep: #F1E8D8;
+      --paper-skeleton: #E8DEC8;
+      --border-line: #E4D9C6;
+      --ink: #1C1A17;
+      --ink-soft: #5A5048;
+      --rose: #B8325A;
+      --marigold: #E3A33B;
+    }
+    body {
+      background-color: #141311;
+      color: #FAF5EC;
+      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 40px 24px 80px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+    .desktop-frame-shadow {
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .mobile-frame-shadow {
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 8px #1E1D1B, 0 0 0 9px rgba(255, 255, 255, 0.12);
+    }
+    @keyframes subtle-pulse {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0.55; }
+    }
+    .animate-subtle {
+      animation: subtle-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#F1E8D8] selection:text-[#1C1A17]">
+<!-- Header Specification Area -->
+<header class="max-w-[1520px] mx-auto mb-12 pb-8 border-b border-stone-800">
+<div class="flex flex-wrap items-center justify-between gap-6">
+<div>
+<div class="flex items-center gap-2 mb-2.5">
+<span class="px-2.5 py-0.5 rounded text-[11px] font-mono tracking-wider uppercase bg-stone-900 text-stone-300 border border-stone-800">Canonical App Shell · Spec</span>
+<span class="text-xs text-stone-400">System Banners Specification</span>
+</div>
+<h1 class="font-serif text-3xl md:text-4xl font-semibold tracking-tight text-white mb-2">
+          Book Hunter System Banners
+        </h1>
+<p class="text-stone-400 text-sm md:text-base max-w-3xl leading-relaxed">
+          Subtle, non-disruptive system state banners fitted beneath top chromes within the canonical Book Hunter desktop sidebar &amp; mobile shell layout. Rendered strictly in <code class="text-amber-200 bg-stone-900 px-1.5 py-0.5 rounded text-xs font-mono">#F1E8D8</code> warm tint with hairline <code class="text-amber-200 bg-stone-900 px-1.5 py-0.5 rounded text-xs font-mono">#E4D9C6</code> dividers and conversational reassurance.
+        </p>
+</div>
+<!-- Quick Specs Badge -->
+<div class="flex items-center gap-3 bg-[#1C1A17] border border-stone-800 p-3.5 rounded-xl text-xs font-mono">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#E3A33B]"></span>
+<span class="text-stone-300">Surface: #F1E8D8</span>
+</div>
+<span class="text-stone-700">|</span>
+<div class="text-stone-300">Border: #E4D9C6</div>
+<span class="text-stone-700">|</span>
+<div class="text-stone-300">Type: 14 px Instrument Sans</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1520px] mx-auto space-y-20">
+<!-- ========================================================================= -->
+<!-- STATE 1: OFFLINE BANNER (Desktop & Mobile) -->
+<!-- ========================================================================= -->
+<section class="space-y-6">
+<div class="flex items-baseline justify-between border-b border-stone-800 pb-3">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-[#E3A33B] ring-4 ring-[#E3A33B]/20"></span>
+<h2 class="font-serif text-xl font-semibold text-white tracking-wide">
+            State 1 — Offline Connection
+          </h2>
+<span class="text-xs font-mono text-stone-400 bg-stone-900 px-2 py-0.5 rounded border border-stone-800">Passive Banner</span>
+</div>
+<p class="text-xs font-mono text-stone-400">Desktop (Canonical 260px Sidebar) &amp; Mobile (390 × 844)</p>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- DESKTOP SCREEN CARD (Span 8) -->
+<div class="xl:col-span-8 flex flex-col">
+<div class="flex items-center justify-between text-xs font-mono text-stone-400 mb-2.5 px-1">
+<span class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Desktop Shell — Canonical Left Sidebar + Banner under Content Top Header
+            </span>
+<span>Viewport: 1440 × 640 scaled</span>
+</div>
+<!-- Desktop Shell Window -->
+<div class="bg-[#FAF5EC] text-[#1C1A17] rounded-2xl overflow-hidden desktop-frame-shadow border border-[#E4D9C6] flex h-[620px] relative select-none">
+<!-- CANONICAL LEFT SIDEBAR (~260px) -->
+<aside class="w-[260px] bg-[#F1E8D8] border-r border-[#E4D9C6] flex flex-col justify-between shrink-0 p-5">
+<div class="space-y-7">
+<!-- Logo lockup -->
+<div class="space-y-1">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-[#1C1A17] flex items-center justify-center text-[#FAF5EC] shadow-sm shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<span class="font-serif font-bold text-lg text-[#1C1A17] tracking-tight">Book Hunter</span>
+</div>
+<p class="font-hand text-[15px] text-[#B8325A] leading-tight pl-0.5">your private reading companion</p>
+</div>
+<!-- Navigation items -->
+<nav class="space-y-1 text-sm font-medium">
+<!-- Home -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#5A5048] hover:bg-[#FAF5EC]/70 hover:text-[#1C1A17] transition-colors" href="#">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"></path>
+</svg>
+<span>Home</span>
+</a>
+<!-- Discover -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#5A5048] hover:bg-[#FAF5EC]/70 hover:text-[#1C1A17] transition-colors" href="#">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<span>Discover</span>
+</a>
+<!-- Shelf Scan -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#5A5048] hover:bg-[#FAF5EC]/70 hover:text-[#1C1A17] transition-colors" href="#">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="16" rx="2" width="18" x="3" y="4"></rect>
+<line x1="7" x2="17" y1="8" y2="8"></line>
+<line x1="7" x2="17" y1="12" y2="12"></line>
+<line x1="7" x2="13" y1="16" y2="16"></line>
+</svg>
+<span>Shelf Scan</span>
+</a>
+<!-- My Library (ACTIVE) -->
+<a class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#1C1A17] text-[#FAF5EC] font-semibold shadow-xs" href="#">
+<div class="flex items-center gap-3">
+<!-- stack of books icon -->
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+<path d="M4 14.5A2.5 2.5 0 0 1 6.5 12H16"></path>
+<path d="M4 9.5A2.5 2.5 0 0 1 6.5 7H16"></path>
+</svg>
+<span>My Library</span>
+</div>
+<span class="text-xs px-2 py-0.5 rounded-full bg-[#34312C] text-[#FAF5EC] font-mono">24</span>
+</a>
+<!-- Profile -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#5A5048] hover:bg-[#FAF5EC]/70 hover:text-[#1C1A17] transition-colors" href="#">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar bottom items -->
+<div class="space-y-3 pt-4 border-t border-[#E4D9C6]">
+<!-- "Saved on this device" pill -->
+<div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#FAF5EC] border border-[#E4D9C6] text-[11px] text-[#5A5048]">
+<svg class="w-3.5 h-3.5 text-[#5A5048]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+</svg>
+<span>Saved on this device</span>
+</div>
+<!-- Amara Reader avatar chip -->
+<div class="flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-[#FAF5EC] transition-colors">
+<div class="w-8 h-8 rounded-full bg-[#E5DAC8] text-[#1C1A17] font-serif font-semibold text-xs flex items-center justify-center border border-[#D7CABB]">
+                    AN
+                  </div>
+<div class="min-w-0">
+<p class="text-xs font-semibold text-[#1C1A17] truncate">Amara</p>
+<p class="text-[10px] text-[#5A5048] font-mono">Personal Archive</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<div class="flex-1 flex flex-col bg-[#FAF5EC] overflow-hidden">
+<!-- Content Header (Chrome) -->
+<div class="h-14 px-8 border-b border-[#E4D9C6] flex items-center justify-between shrink-0 bg-[#FAF5EC]">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono uppercase tracking-wider text-[#5A5048]">Archive View</span>
+<span class="text-xs text-[#E4D9C6]">/</span>
+<span class="text-xs font-medium text-[#1C1A17]">Offline Reading List</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-mono text-[#5A5048]">
+<span class="w-2 h-2 rounded-full bg-[#E3A33B]"></span>
+<span>Local cache</span>
+</div>
+</div>
+<!-- SLIM OFFLINE SYSTEM BANNER -->
+<!-- Positioned directly underneath top chrome, #F1E8D8 fill, hairline border, 14px type, info icon -->
+<div class="bg-[#F1E8D8] border-b border-[#E4D9C6] px-8 py-2.5 flex items-center gap-2.5 text-[14px] shrink-0">
+<svg class="w-[18px] h-[18px] text-[#5A5048] shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+<div class="leading-normal">
+<span class="font-semibold text-[#1C1A17]">You’re offline.</span>
+<span class="text-[#5A5048] ml-1">Search needs a connection; your saved books are still here.</span>
+</div>
+</div>
+<!-- Page Body: Normal My Library with saved book cards -->
+<div class="flex-1 p-8 overflow-y-auto space-y-6">
+<!-- Page Title -->
+<div class="flex items-baseline justify-between border-b border-[#E4D9C6] pb-3">
+<div class="flex items-baseline gap-3">
+<h3 class="font-serif text-2xl font-semibold text-[#1C1A17]">My Library</h3>
+<span class="text-xs font-mono text-[#5A5048]">24 books saved</span>
+</div>
+<span class="text-xs font-mono text-[#5A5048] bg-[#F1E8D8] px-2.5 py-1 rounded-md border border-[#E4D9C6]">All Shelves</span>
+</div>
+<!-- Realistic Book Cards Grid -->
+<div class="grid grid-cols-4 gap-5">
+<!-- Book 1: The Remains of the Day -->
+<div class="bg-[#FFFDF8] rounded-xl border border-[#E4D9C6] p-3 flex flex-col justify-between shadow-xs hover:border-[#1C1A17]/30 transition-all">
+<div class="aspect-[2/3] w-full rounded-md bg-[#2C3E50] p-3 flex flex-col justify-between text-[#FAF5EC] shadow-xs mb-3">
+<span class="text-[9px] uppercase tracking-widest text-[#E4D9C6]/80 font-mono">Faber &amp; Faber</span>
+<div>
+<p class="font-serif text-sm font-semibold leading-tight line-clamp-2">The Remains of the Day</p>
+<p class="text-[10px] text-[#E4D9C6]/90 mt-1">Kazuo Ishiguro</p>
+</div>
+<span class="text-[9px] font-mono text-[#E4D9C6]/70">1989</span>
+</div>
+<div>
+<h4 class="font-medium text-xs text-[#1C1A17] truncate">The Remains of the Day</h4>
+<p class="text-[11px] text-[#5A5048] truncate">Kazuo Ishiguro · 1989</p>
+<div class="flex items-center gap-1 mt-1 text-[#E3A33B] text-xs">
+<span>★</span><span class="text-[11px] font-mono font-medium text-[#1C1A17]">4.8</span>
+</div>
+</div>
+</div>
+<!-- Book 2: Piranesi -->
+<div class="bg-[#FFFDF8] rounded-xl border border-[#E4D9C6] p-3 flex flex-col justify-between shadow-xs hover:border-[#1C1A17]/30 transition-all">
+<div class="aspect-[2/3] w-full rounded-md bg-[#1F4E5B] p-3 flex flex-col justify-between text-[#FAF5EC] shadow-xs mb-3">
+<span class="text-[9px] uppercase tracking-widest text-[#E4D9C6]/80 font-mono">Bloomsbury</span>
+<div>
+<p class="font-serif text-sm font-semibold leading-tight">Piranesi</p>
+<p class="text-[10px] text-[#E4D9C6]/90 mt-1">Susanna Clarke</p>
+</div>
+<span class="text-[9px] font-mono text-[#E4D9C6]/70">2020</span>
+</div>
+<div>
+<h4 class="font-medium text-xs text-[#1C1A17] truncate">Piranesi</h4>
+<p class="text-[11px] text-[#5A5048] truncate">Susanna Clarke · 2020</p>
+<div class="flex items-center gap-1 mt-1 text-[#E3A33B] text-xs">
+<span>★</span><span class="text-[11px] font-mono font-medium text-[#1C1A17]">5.0</span>
+</div>
+</div>
+</div>
+<!-- Book 3: Circe -->
+<div class="bg-[#FFFDF8] rounded-xl border border-[#E4D9C6] p-3 flex flex-col justify-between shadow-xs hover:border-[#1C1A17]/30 transition-all">
+<div class="aspect-[2/3] w-full rounded-md bg-[#A04D26] p-3 flex flex-col justify-between text-[#FAF5EC] shadow-xs mb-3">
+<span class="text-[9px] uppercase tracking-widest text-[#E4D9C6]/80 font-mono">Little, Brown</span>
+<div>
+<p class="font-serif text-sm font-semibold leading-tight">Circe</p>
+<p class="text-[10px] text-[#E4D9C6]/90 mt-1">Madeline Miller</p>
+</div>
+<span class="text-[9px] font-mono text-[#E4D9C6]/70">2018</span>
+</div>
+<div>
+<h4 class="font-medium text-xs text-[#1C1A17] truncate">Circe</h4>
+<p class="text-[11px] text-[#5A5048] truncate">Madeline Miller · 2018</p>
+<div class="flex items-center gap-1 mt-1 text-[#E3A33B] text-xs">
+<span>★</span><span class="text-[11px] font-mono font-medium text-[#1C1A17]">4.5</span>
+</div>
+</div>
+</div>
+<!-- Book 4: The Overstory -->
+<div class="bg-[#FFFDF8] rounded-xl border border-[#E4D9C6] p-3 flex flex-col justify-between shadow-xs hover:border-[#1C1A17]/30 transition-all">
+<div class="aspect-[2/3] w-full rounded-md bg-[#2D5A3C] p-3 flex flex-col justify-between text-[#FAF5EC] shadow-xs mb-3">
+<span class="text-[9px] uppercase tracking-widest text-[#E4D9C6]/80 font-mono">W. W. Norton</span>
+<div>
+<p class="font-serif text-sm font-semibold leading-tight">The Overstory</p>
+<p class="text-[10px] text-[#E4D9C6]/90 mt-1">Richard Powers</p>
+</div>
+<span class="text-[9px] font-mono text-[#E4D9C6]/70">2018</span>
+</div>
+<div>
+<h4 class="font-medium text-xs text-[#1C1A17] truncate">The Overstory</h4>
+<p class="text-[11px] text-[#5A5048] truncate">Richard Powers · 2018</p>
+<div class="flex items-center gap-1 mt-1 text-[#E3A33B] text-xs">
+<span>★</span><span class="text-[11px] font-mono font-medium text-[#1C1A17]">4.6</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- MOBILE SCREEN CARD (Span 4) -->
+<div class="xl:col-span-4 flex flex-col items-center xl:items-start">
+<div class="flex items-center justify-between w-[390px] text-xs font-mono text-stone-400 mb-2.5 px-1">
+<span class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-pink-400"></span>
+              Mobile Shell — 5-Tab Bar + Under-Top-Bar Banner
+            </span>
+<span>390 × 844</span>
+</div>
+<!-- Mobile Phone Device (390 × 844 proportion, clipped viewport) -->
+<div class="w-[390px] h-[620px] bg-[#FAF5EC] text-[#1C1A17] rounded-[44px] overflow-hidden mobile-frame-shadow border border-[#E4D9C6] flex flex-col relative select-none">
+<!-- iOS Status Bar & Dynamic Island -->
+<div class="h-10 px-7 bg-[#FAF5EC] flex items-center justify-between text-[13px] font-semibold text-[#1C1A17] z-20 shrink-0">
+<span>9:41</span>
+<div class="w-24 h-4 bg-[#1C1A17] rounded-full"></div>
+<div class="flex items-center gap-1 text-xs">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<line x1="1" x2="23" y1="1" y2="23"></line>
+<path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+<path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+</svg>
+<div class="w-4 h-2.5 rounded-sm border border-[#1C1A17] p-0.5 flex items-center">
+<div class="w-full h-full bg-[#1C1A17] rounded-xs"></div>
+</div>
+</div>
+</div>
+<!-- Mobile Top Bar (56px) -->
+<div class="h-14 px-5 bg-[#FAF5EC] border-b border-[#E4D9C6] flex items-center justify-between z-20 shrink-0">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-[#1C1A17] flex items-center justify-center text-[#FAF5EC]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<span class="font-serif font-bold text-base text-[#1C1A17]">Book Hunter</span>
+</div>
+<div class="w-7 h-7 rounded-full bg-[#E5DAC8] text-[#1C1A17] font-serif font-semibold text-xs flex items-center justify-center border border-[#D7CABB]">
+                AN
+              </div>
+</div>
+<!-- SLIM OFFLINE SYSTEM BANNER (Mobile) -->
+<div class="bg-[#F1E8D8] border-b border-[#E4D9C6] px-4 py-2.5 flex items-start gap-2.5 text-[14px] shrink-0">
+<svg class="w-[18px] h-[18px] text-[#5A5048] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+<div class="leading-snug pr-1">
+<span class="font-semibold text-[#1C1A17]">You’re offline.</span>
+<span class="text-[#5A5048]"> Search needs a connection; your saved books are still here.</span>
+</div>
+</div>
+<!-- Mobile Content Area (My Library normal state) -->
+<div class="flex-1 px-4 py-3.5 overflow-y-auto space-y-3">
+<div class="flex items-center justify-between pb-1">
+<h4 class="font-serif text-lg font-semibold text-[#1C1A17]">My Library</h4>
+<span class="text-xs font-mono text-[#5A5048]">24 books</span>
+</div>
+<!-- List Items -->
+<div class="space-y-2">
+<div class="bg-[#FFFDF8] p-2.5 rounded-xl border border-[#E4D9C6] flex items-center gap-3">
+<div class="w-10 h-14 rounded bg-[#2C3E50] p-1 flex flex-col justify-end shrink-0 text-[#FAF5EC]">
+<span class="text-[7px] font-serif font-bold leading-tight">REMAINS</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-semibold text-xs text-[#1C1A17] truncate">The Remains of the Day</p>
+<p class="text-[11px] text-[#5A5048]">Kazuo Ishiguro · 1989</p>
+<div class="flex items-center gap-1 mt-0.5 text-[#E3A33B] text-[11px]">
+<span>★</span><span class="text-[#1C1A17] font-mono">4.8</span>
+</div>
+</div>
+</div>
+<div class="bg-[#FFFDF8] p-2.5 rounded-xl border border-[#E4D9C6] flex items-center gap-3">
+<div class="w-10 h-14 rounded bg-[#1F4E5B] p-1 flex flex-col justify-end shrink-0 text-[#FAF5EC]">
+<span class="text-[7px] font-serif font-bold leading-tight">PIRANESI</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-semibold text-xs text-[#1C1A17] truncate">Piranesi</p>
+<p class="text-[11px] text-[#5A5048]">Susanna Clarke · 2020</p>
+<div class="flex items-center gap-1 mt-0.5 text-[#E3A33B] text-[11px]">
+<span>★</span><span class="text-[#1C1A17] font-mono">5.0</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CANONICAL 5-TAB BOTTOM NAVIGATION BAR (64px + home indicator) -->
+<div class="h-16 bg-[#FFFDF8] border-t border-[#E4D9C6] px-3 flex items-center justify-around text-xs shrink-0 relative">
+<!-- Home -->
+<div class="flex flex-col items-center gap-1 min-w-[52px] h-[44px] justify-center text-[#5A5048]">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"></path>
+</svg>
+<span class="text-[10px]">Home</span>
+</div>
+<!-- Discover -->
+<div class="flex flex-col items-center gap-1 min-w-[52px] h-[44px] justify-center text-[#5A5048]">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<span class="text-[10px]">Discover</span>
+</div>
+<!-- Shelf Scan (Floating Raised Center Button) -->
+<div class="flex flex-col items-center -mt-5">
+<div class="w-11 h-11 rounded-full bg-[#1C1A17] text-[#FAF5EC] flex items-center justify-center shadow-md">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="16" rx="2" width="18" x="3" y="4"></rect>
+<line x1="7" x2="17" y1="8" y2="8"></line>
+<line x1="7" x2="17" y1="12" y2="12"></line>
+</svg>
+</div>
+<span class="text-[10px] text-[#5A5048] mt-1">Scan</span>
+</div>
+<!-- Library (ACTIVE) -->
+<div class="flex flex-col items-center gap-1 min-w-[52px] h-[44px] justify-center text-[#1C1A17] font-semibold">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+<span class="text-[10px]">Library</span>
+</div>
+<!-- Profile/Me -->
+<div class="flex flex-col items-center gap-1 min-w-[52px] h-[44px] justify-center text-[#5A5048]">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+<span class="text-[10px]">Me</span>
+</div>
+</div>
+<!-- Home indicator bar -->
+<div class="h-3 bg-[#FFFDF8] flex items-center justify-center pb-1 shrink-0">
+<div class="w-28 h-1 bg-[#1C1A17]/25 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- STATE 2: SERVER UNREACHABLE BANNER (Desktop & Mobile) -->
+<!-- ========================================================================= -->
+<section class="space-y-6 pt-4">
+<div class="flex items-baseline justify-between border-b border-stone-800 pb-3">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-[#B8325A] ring-4 ring-[#B8325A]/20"></span>
+<h2 class="font-serif text-xl font-semibold text-white tracking-wide">
+            State 2 — Server Unreachable
+          </h2>
+<span class="text-xs font-mono text-stone-400 bg-stone-900 px-2 py-0.5 rounded border border-stone-800">Actionable Banner with Retry</span>
+</div>
+<p class="text-xs font-mono text-stone-400">Loading-Skeleton State (Clean — Zero daemons / Docker tags)</p>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- DESKTOP SCREEN CARD (Span 8) -->
+<div class="xl:col-span-8 flex flex-col">
+<div class="flex items-center justify-between text-xs font-mono text-stone-400 mb-2.5 px-1">
+<span class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Desktop Shell — Canonical Left Sidebar + Server Banner + Content Skeleton
+            </span>
+<span>Viewport: 1440 × 640 scaled</span>
+</div>
+<!-- Desktop Shell Window -->
+<div class="bg-[#FAF5EC] text-[#1C1A17] rounded-2xl overflow-hidden desktop-frame-shadow border border-[#E4D9C6] flex h-[620px] relative select-none">
+<!-- CANONICAL LEFT SIDEBAR (~260px) -->
+<aside class="w-[260px] bg-[#F1E8D8] border-r border-[#E4D9C6] flex flex-col justify-between shrink-0 p-5">
+<div class="space-y-7">
+<!-- Logo lockup -->
+<div class="space-y-1">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-[#1C1A17] flex items-center justify-center text-[#FAF5EC] shadow-sm shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<span class="font-serif font-bold text-lg text-[#1C1A17] tracking-tight">Book Hunter</span>
+</div>
+<p class="font-hand text-[15px] text-[#B8325A] leading-tight pl-0.5">your private reading companion</p>
+</div>
+<!-- Navigation items -->
+<nav class="space-y-1 text-sm font-medium">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#5A5048] hover:bg-[#FAF5EC]/70 hover:text-[#1C1A17] transition-colors" href="#">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"></path>
+</svg>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#5A5048] hover:bg-[#FAF5EC]/70 hover:text-[#1C1A17] transition-colors" href="#">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<span>Discover</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#5A5048] hover:bg-[#FAF5EC]/70 hover:text-[#1C1A17] transition-colors" href="#">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="16" rx="2" width="18" x="3" y="4"></rect>
+<line x1="7" x2="17" y1="8" y2="8"></line>
+<line x1="7" x2="17" y1="12" y2="12"></line>
+</svg>
+<span>Shelf Scan</span>
+</a>
+<!-- My Library (ACTIVE) -->
+<a class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#1C1A17] text-[#FAF5EC] font-semibold shadow-xs" href="#">
+<div class="flex items-center gap-3">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+<path d="M4 14.5A2.5 2.5 0 0 1 6.5 12H16"></path>
+<path d="M4 9.5A2.5 2.5 0 0 1 6.5 7H16"></path>
+</svg>
+<span>My Library</span>
+</div>
+<span class="text-xs px-2 py-0.5 rounded-full bg-[#34312C] text-[#FAF5EC] font-mono">24</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-[#5A5048] hover:bg-[#FAF5EC]/70 hover:text-[#1C1A17] transition-colors" href="#">
+<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar bottom items -->
+<div class="space-y-3 pt-4 border-t border-[#E4D9C6]">
+<div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#FAF5EC] border border-[#E4D9C6] text-[11px] text-[#5A5048]">
+<svg class="w-3.5 h-3.5 text-[#5A5048]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+</svg>
+<span>Saved on this device</span>
+</div>
+<div class="flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-[#FAF5EC] transition-colors">
+<div class="w-8 h-8 rounded-full bg-[#E5DAC8] text-[#1C1A17] font-serif font-semibold text-xs flex items-center justify-center border border-[#D7CABB]">
+                    AN
+                  </div>
+<div class="min-w-0">
+<p class="text-xs font-semibold text-[#1C1A17] truncate">Amara</p>
+<p class="text-[10px] text-[#5A5048] font-mono">Personal Archive</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<div class="flex-1 flex flex-col bg-[#FAF5EC] overflow-hidden">
+<!-- Content Header (Chrome) -->
+<div class="h-14 px-8 border-b border-[#E4D9C6] flex items-center justify-between shrink-0 bg-[#FAF5EC]">
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono uppercase tracking-wider text-[#5A5048]">Archive View</span>
+<span class="text-xs text-[#E4D9C6]">/</span>
+<span class="text-xs font-medium text-[#1C1A17]">Connecting…</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-mono text-[#5A5048]">
+<span class="w-2 h-2 rounded-full bg-[#B8325A] animate-pulse"></span>
+<span>Connecting to server</span>
+</div>
+</div>
+<!-- SLIM SERVER UNREACHABLE BANNER (with Retry Button) -->
+<!-- Strictly no Docker / daemon / port 3000 / process text -->
+<div class="bg-[#F1E8D8] border-b border-[#E4D9C6] px-8 py-2.5 flex items-center gap-2.5 text-[14px] shrink-0">
+<svg class="w-[18px] h-[18px] text-[#5A5048] shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+<span class="text-[#1C1A17]">Can’t reach the Book Hunter server on this computer. Is it running?</span>
+<!-- Clickable "Retry" text button -->
+<button class="inline-flex items-center gap-1 font-semibold text-[#1C1A17] underline decoration-[#1C1A17]/40 hover:decoration-[#1C1A17] underline-offset-4 hover:text-[#B8325A] transition-all cursor-pointer" type="button">
+<span>Retry</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.19"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Page Body: My Library in Clean Loading-Skeleton State -->
+<div class="flex-1 p-8 overflow-y-auto space-y-6">
+<!-- Skeleton Heading Bar -->
+<div class="flex items-baseline justify-between border-b border-[#E4D9C6] pb-3">
+<div class="space-y-2">
+<div class="h-6 w-36 bg-[#E8DEC8] rounded-md animate-subtle"></div>
+<div class="h-3 w-24 bg-[#E8DEC8]/70 rounded animate-subtle"></div>
+</div>
+<div class="h-6 w-20 bg-[#E8DEC8]/60 rounded-md animate-subtle"></div>
+</div>
+<!-- Skeleton 2:3 Book Cards Row -->
+<div class="grid grid-cols-4 gap-5">
+<!-- Skeleton Card 1 -->
+<div class="bg-[#FFFDF8] rounded-xl border border-[#E4D9C6] p-3 flex flex-col justify-between shadow-xs">
+<div class="aspect-[2/3] w-full rounded-md bg-[#E8DEC8] animate-subtle mb-3 flex items-center justify-center text-[#5A5048]/30">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<div class="space-y-2 pt-1">
+<div class="h-3.5 w-4/5 bg-[#E8DEC8] rounded animate-subtle"></div>
+<div class="h-2.5 w-3/5 bg-[#E8DEC8]/70 rounded animate-subtle"></div>
+<div class="h-2.5 w-1/4 bg-[#E8DEC8]/50 rounded animate-subtle mt-1"></div>
+</div>
+</div>
+<!-- Skeleton Card 2 -->
+<div class="bg-[#FFFDF8] rounded-xl border border-[#E4D9C6] p-3 flex flex-col justify-between shadow-xs">
+<div class="aspect-[2/3] w-full rounded-md bg-[#E8DEC8] animate-subtle mb-3 flex items-center justify-center text-[#5A5048]/30">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<div class="space-y-2 pt-1">
+<div class="h-3.5 w-3/4 bg-[#E8DEC8] rounded animate-subtle"></div>
+<div class="h-2.5 w-2/3 bg-[#E8DEC8]/70 rounded animate-subtle"></div>
+<div class="h-2.5 w-1/4 bg-[#E8DEC8]/50 rounded animate-subtle mt-1"></div>
+</div>
+</div>
+<!-- Skeleton Card 3 -->
+<div class="bg-[#FFFDF8] rounded-xl border border-[#E4D9C6] p-3 flex flex-col justify-between shadow-xs">
+<div class="aspect-[2/3] w-full rounded-md bg-[#E8DEC8] animate-subtle mb-3 flex items-center justify-center text-[#5A5048]/30">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<div class="space-y-2 pt-1">
+<div class="h-3.5 w-5/6 bg-[#E8DEC8] rounded animate-subtle"></div>
+<div class="h-2.5 w-1/2 bg-[#E8DEC8]/70 rounded animate-subtle"></div>
+<div class="h-2.5 w-1/4 bg-[#E8DEC8]/50 rounded animate-subtle mt-1"></div>
+</div>
+</div>
+<!-- Skeleton Card 4 -->
+<div class="bg-[#FFFDF8] rounded-xl border border-[#E4D9C6] p-3 flex flex-col justify-between shadow-xs">
+<div class="aspect-[2/3] w-full rounded-md bg-[#E8DEC8] animate-subtle mb-3 flex items-center justify-center text-[#5A5048]/30">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<div class="space-y-2 pt-1">
+<div class="h-3.5 w-2/3 bg-[#E8DEC8] rounded animate-subtle"></div>
+<div class="h-2.5 w-3/4 bg-[#E8DEC8]/70 rounded animate-subtle"></div>
+<div class="h-2.5 w-1/4 bg-[#E8DEC8]/50 rounded animate-subtle mt-1"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- MOBILE SCREEN CARD (Span 4) -->
+<div class="xl:col-span-4 flex flex-col items-center xl:items-start">
+<div class="flex items-center justify-between w-[390px] text-xs font-mono text-stone-400 mb-2.5 px-1">
+<span class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-pink-400"></span>
+              Mobile Shell — Server Unreachable &amp; Skeleton State
+            </span>
+<span>390 × 844</span>
+</div>
+<!-- Mobile Phone Device -->
+<div class="w-[390px] h-[620px] bg-[#FAF5EC] text-[#1C1A17] rounded-[44px] overflow-hidden mobile-frame-shadow border border-[#E4D9C6] flex flex-col relative select-none">
+<!-- iOS Status Bar & Dynamic Island -->
+<div class="h-10 px-7 bg-[#FAF5EC] flex items-center justify-between text-[13px] font-semibold text-[#1C1A17] z-20 shrink-0">
+<span>9:41</span>
+<div class="w-24 h-4 bg-[#1C1A17] rounded-full"></div>
+<div class="flex items-center gap-1 text-xs">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+<path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+</svg>
+<div class="w-4 h-2.5 rounded-sm border border-[#1C1A17] p-0.5 flex items-center">
+<div class="w-full h-full bg-[#1C1A17] rounded-xs"></div>
+</div>
+</div>
+</div>
+<!-- Mobile Top Bar (56px) -->
+<div class="h-14 px-5 bg-[#FAF5EC] border-b border-[#E4D9C6] flex items-center justify-between z-20 shrink-0">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-[#1C1A17] flex items-center justify-center text-[#FAF5EC]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<span class="font-serif font-bold text-base text-[#1C1A17]">Book Hunter</span>
+</div>
+<div class="w-7 h-7 rounded-full bg-[#E5DAC8] text-[#1C1A17] font-serif font-semibold text-xs flex items-center justify-center border border-[#D7CABB]">
+                AN
+              </div>
+</div>
+<!-- SLIM SERVER UNREACHABLE BANNER (Mobile) -->
+<!-- Direct child beneath top bar, background #F1E8D8, info icon, 14px text, "Retry" button -->
+<div class="bg-[#F1E8D8] border-b border-[#E4D9C6] px-4 py-2.5 flex items-start gap-2.5 text-[14px] shrink-0">
+<svg class="w-[18px] h-[18px] text-[#5A5048] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="16" y2="12"></line>
+<line x1="12" x2="12.01" y1="8" y2="8"></line>
+</svg>
+<div class="leading-snug">
+<span class="text-[#1C1A17]">Can’t reach the Book Hunter server on this computer. Is it running?</span>
+<button class="inline-flex items-center gap-1 font-semibold text-[#1C1A17] underline decoration-[#1C1A17]/40 underline-offset-4 hover:text-[#B8325A] ml-1.5 transition-colors" type="button">
+<span>Retry</span>
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.19"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Mobile Content Area: Loading Skeletons -->
+<div class="flex-1 px-4 py-3.5 overflow-y-auto space-y-3">
+<div class="flex items-center justify-between pb-1">
+<div class="h-5 w-24 bg-[#E8DEC8] rounded animate-subtle"></div>
+<div class="h-3 w-14 bg-[#E8DEC8]/70 rounded animate-subtle"></div>
+</div>
+<!-- List Item Skeletons -->
+<div class="space-y-2">
+<div class="bg-[#FFFDF8] p-2.5 rounded-xl border border-[#E4D9C6] flex items-center gap-3">
+<div class="w-10 h-14 rounded bg-[#E8DEC8] shrink-0 animate-subtle flex items-center justify-center text-[#5A5048]/25">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+</svg>
+</div>
+<div class="min-w-0 flex-1 space-y-2">
+<div class="h-3.5 w-3/4 bg-[#E8DEC8] rounded animate-subtle"></div>
+<div class="h-2.5 w-1/2 bg-[#E8DEC8]/70 rounded animate-subtle"></div>
+<div class="h-2 w-1/4 bg-[#E8DEC8]/50 rounded animate-subtle"></div>
+</div>
+</div>
+<div class="bg-[#FFFDF8] p-2.5 rounded-xl border border-[#E4D9C6] flex items-center gap-3">
+<div class="w-10 h-14 rounded bg-[#E8DEC8] shrink-0 animate-subtle flex items-center justify-center text-[#5A5048]/25">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+</svg>
+</div>
+<div class="min-w-0 flex-1 space-y-2">
+<div class="h-3.5 w-2/3 bg-[#E8DEC8] rounded animate-subtle"></div>
+<div class="h-2.5 w-3/5 bg-[#E8DEC8]/70 rounded animate-subtle"></div>
+<div class="h-2 w-1/4 bg-[#E8DEC8]/50 rounded animate-subtle"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- CANONICAL 5-TAB BOTTOM NAVIGATION BAR (Mobile) -->
+<div class="h-16 bg-[#FFFDF8] border-t border-[#E4D9C6] px-3 flex items-center justify-around text-xs shrink-0 relative">
+<div class="flex flex-col items-center gap-1 min-w-[52px] h-[44px] justify-center text-[#5A5048]">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"></path>
+</svg>
+<span class="text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[52px] h-[44px] justify-center text-[#5A5048]">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<span class="text-[10px]">Discover</span>
+</div>
+<!-- Raised center button -->
+<div class="flex flex-col items-center -mt-5">
+<div class="w-11 h-11 rounded-full bg-[#1C1A17] text-[#FAF5EC] flex items-center justify-center shadow-md">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="16" rx="2" width="18" x="3" y="4"></rect>
+<line x1="7" x2="17" y1="8" y2="8"></line>
+<line x1="7" x2="17" y1="12" y2="12"></line>
+</svg>
+</div>
+<span class="text-[10px] text-[#5A5048] mt-1">Scan</span>
+</div>
+<!-- Library (ACTIVE) -->
+<div class="flex flex-col items-center gap-1 min-w-[52px] h-[44px] justify-center text-[#1C1A17] font-semibold">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+<span class="text-[10px]">Library</span>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[52px] h-[44px] justify-center text-[#5A5048]">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+<span class="text-[10px]">Me</span>
+</div>
+</div>
+<!-- Home indicator bar -->
+<div class="h-3 bg-[#FFFDF8] flex items-center justify-center pb-1 shrink-0">
+<div class="w-28 h-1 bg-[#1C1A17]/25 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- CANONICAL SYSTEM DESIGN ARCHITECTURE TOKENS -->
+<!-- ========================================================================= -->
+<section class="mt-12 bg-[#1C1A17]/80 rounded-2xl border border-stone-800 p-8">
+<div class="flex items-center gap-2.5 mb-5">
+<span class="w-2 h-2 rounded-full bg-[#E3A33B]"></span>
+<h3 class="font-serif text-lg font-semibold text-white">Canonical Shell &amp; Banner Specifications</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-stone-300">
+<div class="space-y-2 bg-[#141311]/80 p-4 rounded-xl border border-stone-800">
+<div class="font-semibold text-stone-100 flex items-center justify-between">
+<span>Desktop Canonical Shell</span>
+<span class="font-mono text-[#E3A33B]">260px Sidebar</span>
+</div>
+<p class="text-stone-400 leading-relaxed">
+            Standard 260px left sidebar featuring Book Hunter brand lockup with Caveat rose tagline, 5 core nav links with ink active pill, and device-privacy badge at bottom. Never renders horizontal top tab navigation.
+          </p>
+</div>
+<div class="space-y-2 bg-[#141311]/80 p-4 rounded-xl border border-stone-800">
+<div class="font-semibold text-stone-100 flex items-center justify-between">
+<span>Mobile 5-Tab Bar</span>
+<span class="font-mono text-[#E3A33B]">64px Chrome</span>
+</div>
+<p class="text-stone-400 leading-relaxed">
+            Fixed bottom 5-tab bar with 44px+ tap targets: Home, Discover, floating raised ink circle for Shelf Scan, My Library (active), and Me/Profile. Ensures consistent reachability across iOS viewports.
+          </p>
+</div>
+<div class="space-y-2 bg-[#141311]/80 p-4 rounded-xl border border-stone-800">
+<div class="font-semibold text-stone-100 flex items-center justify-between">
+<span>Dignified Failure State</span>
+<span class="font-mono text-[#B8325A]">No Dev Speak</span>
+</div>
+<p class="text-stone-400 leading-relaxed">
+            Completely eliminates intimidating server technical jargon (no Docker, daemons, terminal scripts, or ports). Replaces dead cards with calming warm paper skeleton placeholders (#E8DEC8) and interactive Retry action.
+          </p>
+</div>
+</div>
+</section>
+</main>
+</body></html>

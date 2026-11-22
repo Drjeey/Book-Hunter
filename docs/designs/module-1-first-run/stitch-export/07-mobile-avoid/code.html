@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book Hunter — First-Run Setup Step 3</title>
+<!-- Load Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Fraunces & Instrument Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Configure Tailwind theme tokens -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#121110',
+            paper: '#FAF5EC',
+            'paper-card': '#FFFDF8',
+            'paper-tint': '#F1E8D8',
+            ink: '#1C1A17',
+            'ink-soft': '#5A5048',
+            'ink-muted': '#7D7267',
+            border: '#E4D9C6',
+            'border-dark': '#D6C8B2',
+            rose: {
+              DEFAULT: '#B8325A',
+              light: '#F6DDE2',
+              dark: '#8E1840',
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'serif'],
+            sans: ['"Instrument Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styling for Grids & Scrollbars -->
+<style data-purpose="desktop-canvas-grid">
+    .canvas-dot-grid {
+      background-color: #121110;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+<style data-purpose="phone-paper-grid">
+    .paper-dot-grid {
+      background-color: #FAF5EC;
+      background-image: radial-gradient(#D6C8B2 1.15px, transparent 1.15px);
+      background-size: 20px 20px;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<!-- END: Custom Styling for Grids & Scrollbars -->
+</head>
+<body class="canvas-dot-grid min-h-screen text-[#FAF5EC] font-sans antialiased flex flex-col items-center justify-center py-10 px-4 select-none">
+<!-- BEGIN: CanvasHeaderBreadcrumb -->
+<div class="mb-6 flex items-center space-x-2 text-[11px] tracking-widest font-semibold uppercase text-ink-muted">
+<span class="inline-block w-2 h-2 rounded-full bg-rose"></span>
+<span>FIRST-RUN ONBOARDING · STEP 03</span>
+<span class="opacity-40">|</span>
+<span>390 × 844 MOBILE VIEWPORT</span>
+</div>
+<!-- END: CanvasHeaderBreadcrumb -->
+<!-- BEGIN: MobileDeviceFrame -->
+<div class="relative w-[390px] h-[844px] rounded-[48px] bg-canvas border-[7px] border-[#2A2724] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/10 overflow-hidden flex flex-col" id="phone-viewport">
+<!-- Screen Viewport Content Wrapper -->
+<div class="relative w-full h-full paper-dot-grid text-ink flex flex-col overflow-hidden">
+<!-- BEGIN: StatusBar -->
+<div class="relative w-full h-11 px-7 flex items-center justify-between z-30 select-none text-[14px] font-semibold text-ink">
+<span>9:41</span>
+<!-- Dynamic Island Pill -->
+<div class="absolute left-1/2 -translate-x-1/2 top-2.5 w-[116px] h-[28px] bg-black rounded-full flex items-center justify-between px-3">
+<div class="w-2.5 h-2.5 rounded-full bg-[#101010] ring-1 ring-[#1f1f1f]"></div>
+<div class="w-2 h-2 rounded-full bg-[#0a1829] ring-1 ring-[#132c4a]"></div>
+</div>
+<!-- System Icons (Signal, Wi-Fi, Battery) -->
+<div class="flex items-center space-x-1.5 text-ink">
+<!-- Cellular -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M2 17h3v4H2v-4zm6-5h3v9H8v-9zm6-5h3v14h-3V7zm6-5h3v19h-3V2z"></path>
+</svg>
+<!-- Wi-Fi -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.5c3.78 0 7.21 1.5 9.74 3.97L12 19.35 2.26 11.47C4.79 8.99 8.22 7.5 12 7.5z"></path>
+</svg>
+<!-- Battery -->
+<div class="w-5 h-2.5 border border-ink rounded-sm p-0.5 flex items-center relative">
+<div class="h-full w-3 bg-ink rounded-2xs"></div>
+<div class="w-0.5 h-1 bg-ink absolute -right-1 top-0.5 rounded-r-xs"></div>
+</div>
+</div>
+</div>
+<!-- END: StatusBar -->
+<!-- BEGIN: TopNavigationBar -->
+<nav class="h-14 px-5 flex items-center justify-between border-b border-border/40 z-20 shrink-0">
+<!-- Back Button -->
+<button aria-label="Go back" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-ink hover:bg-black/5 active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5 stroke-[2.2] stroke-current fill-none" viewbox="0 0 24 24">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Stepper Indicator -->
+<div class="flex items-center space-x-1.5" data-purpose="stepper">
+<!-- Step 1: Love (Done) -->
+<div class="flex items-center space-x-1">
+<span class="w-4 h-4 rounded-full bg-rose-light border border-rose flex items-center justify-center text-rose-dark shadow-xs">
+<svg class="w-2.5 h-2.5 stroke-[3] stroke-current fill-none" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</span>
+<span class="text-[11px] font-semibold text-rose-dark">Love</span>
+</div>
+<!-- Divider 1 -->
+<span class="w-4 h-[1px] bg-border"></span>
+<!-- Step 2: Read (Done) -->
+<div class="flex items-center space-x-1">
+<span class="w-4 h-4 rounded-full bg-rose-light border border-rose flex items-center justify-center text-rose-dark shadow-xs">
+<svg class="w-2.5 h-2.5 stroke-[3] stroke-current fill-none" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</span>
+<span class="text-[11px] font-semibold text-rose-dark">Read</span>
+</div>
+<!-- Divider 2 -->
+<span class="w-4 h-[1px] bg-border"></span>
+<!-- Step 3: Avoid (Active) -->
+<div class="flex items-center space-x-1">
+<div class="w-4 h-4 rounded-full border border-ink flex items-center justify-center bg-transparent">
+<span class="w-2 h-2 rounded-full bg-ink"></span>
+</div>
+<span class="text-[11px] font-bold text-ink">Avoid</span>
+</div>
+</div>
+<!-- Skip Action -->
+<button class="text-[14px] font-medium text-ink-soft hover:text-ink active:underline" type="button">
+          Skip for now
+        </button>
+</nav>
+<!-- END: TopNavigationBar -->
+<!-- BEGIN: ScrollableContent -->
+<main class="flex-1 overflow-y-auto custom-scroll px-6 pt-3 pb-28">
+<!-- Illustration Placeholder -->
+<section class="relative w-full h-[120px] rounded-2xl bg-paper-tint border border-dashed border-border-dark overflow-hidden flex flex-col items-center justify-center text-center p-3">
+<!-- Background Line Art Graphic -->
+<img alt="Literary line art illustration of an open book with leaf bookmark" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-multiply pointer-events-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnyHt27H4tGxFFOyDCkecOsie4fpFL2Wt9ks6-Eh4qHve0RWbMo_ZmCLiXB9uDWh7XcUXB1CISeFZswgYVYlEkVskJnpNqXzTlzYGJInCBqe3AE0VcOaXkkbKa6eIcZKGPrzbundVglBXYg3HI8yKiB_4EN1p5MbWJAGM1po0ad-8hNJTQtOM59L9Evr810O0ln5HHqySIvWYniWbv5JLKJ83RmnJRnJOmBtbwreTc"/>
+<!-- Pill Tag and Subtitle -->
+<div class="relative z-10 flex flex-col items-center">
+<span class="bg-paper-card border border-border text-[11px] font-bold tracking-widest text-ink uppercase px-3 py-1 rounded-full shadow-xs">
+              AVOID ILLUSTRATION
+            </span>
+<p class="font-serif italic text-ink-soft text-xs mt-1.5 tracking-tight">
+              sensitivities, spoilers &amp; tropes
+            </p>
+</div>
+</section>
+<!-- Headline & Supporting Text -->
+<div class="mt-5">
+<h1 class="font-serif text-[28px] leading-[34px] font-semibold text-ink tracking-tight">
+            Anything you'd rather avoid?
+          </h1>
+<p class="text-[15px] leading-[22px] text-ink-soft mt-1.5 font-normal">
+            We'll keep these in mind when suggesting books. Pick up to five.
+          </p>
+</div>
+<!-- Section: Not for me Chips -->
+<section class="mt-5" data-purpose="chips-selector">
+<div class="flex items-center justify-between">
+<span class="text-[15px] font-semibold text-ink">Not for me</span>
+<span class="text-[13px] font-semibold text-ink-soft">2 of 5</span>
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-wrap gap-2.5 mt-3">
+<!-- Chip 1: Graphic violence (Selected) -->
+<button class="h-10 px-4 rounded-full bg-paper-tint border-[1.5px] border-ink text-ink font-semibold text-[14px] flex items-center space-x-1.5 shadow-xs transition-colors" type="button">
+<svg class="w-3.5 h-3.5 stroke-[2.5] stroke-current" fill="none" viewbox="0 0 24 24">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+<span>Graphic violence</span>
+</button>
+<!-- Chip 2: Explicit content (Unselected) -->
+<button class="h-10 px-4 rounded-full bg-paper-card border border-border text-ink font-normal text-[14px] flex items-center hover:border-ink-soft transition-colors" type="button">
+<span>Explicit content</span>
+</button>
+<!-- Chip 3: Slow openings (Unselected) -->
+<button class="h-10 px-4 rounded-full bg-paper-card border border-border text-ink font-normal text-[14px] flex items-center hover:border-ink-soft transition-colors" type="button">
+<span>Slow openings</span>
+</button>
+<!-- Chip 4: Ambiguous endings (Selected) -->
+<button class="h-10 px-4 rounded-full bg-paper-tint border-[1.5px] border-ink text-ink font-semibold text-[14px] flex items-center space-x-1.5 shadow-xs transition-colors" type="button">
+<svg class="w-3.5 h-3.5 stroke-[2.5] stroke-current" fill="none" viewbox="0 0 24 24">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+<span>Ambiguous endings</span>
+</button>
+<!-- Chip 5: Heavy romance (Unselected) -->
+<button class="h-10 px-4 rounded-full bg-paper-card border border-border text-ink font-normal text-[14px] flex items-center hover:border-ink-soft transition-colors" type="button">
+<span>Heavy romance</span>
+</button>
+<!-- Chip 6: Complex prose (Unselected) -->
+<button class="h-10 px-4 rounded-full bg-paper-card border border-border text-ink font-normal text-[14px] flex items-center hover:border-ink-soft transition-colors" type="button">
+<span>Complex prose</span>
+</button>
+</div>
+</section>
+<!-- Section: Reading Taste Summary Card -->
+<section class="mt-6 rounded-2xl bg-paper-card border border-border p-4 shadow-sm" data-purpose="taste-summary-card">
+<!-- Card Header -->
+<div class="flex items-center space-x-2 mb-3">
+<svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<h2 class="text-[14px] font-semibold text-ink">Your reading taste</h2>
+</div>
+<!-- Summary Rows -->
+<div class="space-y-2.5 text-[13px] divide-y divide-paper-tint">
+<!-- Row 1: Loves -->
+<div class="pt-2 first:pt-0 flex items-center justify-between">
+<div class="truncate pr-2">
+<span class="text-ink-soft">Loves:</span>
+<span class="font-medium text-ink ml-1">Literary fiction, Historical fiction</span>
+</div>
+<button class="text-rose-dark hover:underline font-medium shrink-0" type="button">Edit</button>
+</div>
+<!-- Row 2: Pace & Style -->
+<div class="pt-2 flex items-center justify-between">
+<div class="truncate pr-2">
+<span class="text-ink-soft">Pace:</span>
+<span class="font-medium text-ink ml-1">Balanced</span>
+<span class="text-ink-soft ml-1.5">· Style:</span>
+<span class="font-medium text-ink ml-1">No preference</span>
+</div>
+<button class="text-rose-dark hover:underline font-medium shrink-0" type="button">Edit</button>
+</div>
+<!-- Row 3: Avoids -->
+<div class="pt-2 flex items-center justify-between">
+<div class="truncate pr-2">
+<span class="text-ink-soft">Avoid:</span>
+<span class="font-medium text-ink ml-1">Graphic violence, Ambiguous endings</span>
+</div>
+<button class="text-rose-dark hover:underline font-medium shrink-0" type="button">Edit</button>
+</div>
+</div>
+</section>
+</main>
+<!-- END: ScrollableContent -->
+<!-- BEGIN: StickyFooter -->
+<footer class="absolute bottom-0 left-0 right-0 bg-paper/95 backdrop-blur-xs border-t border-border px-6 pt-3 pb-7 flex flex-col z-30">
+<!-- Buttons container -->
+<div class="flex items-center justify-between">
+<button class="h-11 px-3 text-[15px] font-medium text-ink-soft hover:text-ink transition-colors flex items-center active:scale-95" type="button">
+            Back
+          </button>
+<button class="h-12 px-6 rounded-xl bg-ink text-paper font-semibold text-[15px] flex items-center space-x-2 shadow-sm hover:opacity-90 active:scale-98 transition-all" type="button">
+<span>Save and finish</span>
+<span class="text-lg leading-none">→</span>
+</button>
+</div>
+<!-- Home Indicator Bar -->
+<div class="w-[134px] h-[5px] bg-ink/75 rounded-full mx-auto mt-4 shrink-0"></div>
+</footer>
+<!-- END: StickyFooter -->
+</div>
+</div>
+<!-- END: MobileDeviceFrame -->
+<!-- BEGIN: CanvasFooterCaption -->
+<footer class="mt-6 text-center max-w-xl text-[12px] leading-relaxed text-ink-muted">
+    Marginalia System Spec: Step 3 of 3 (Avoid) · 390 × 844 px phone canvas · Fraunces 600 headlines · Instrument Sans inputs · Ink CTA (#1C1A17) · Avoid tag state (#F1E8D8 / 1.5px #1C1A17 border)
+  </footer>
+<!-- END: CanvasFooterCaption -->
+</body></html>

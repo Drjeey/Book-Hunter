@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Book Hunter — App Shell</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FAF5EC;
+    --paper-deep: #F1E8D8;
+    --card: #FFFDF8;
+    --ink: #1C1A17;
+    --ink-soft: #5A5048;
+    --line: #E4D9C6;
+    --rose: #B8325A;
+    --rose-deep: #8E1840;
+    --rose-wash: #F6DDE2;
+    --forest: #1F3B2E;
+    --forest-soft: #2E5240;
+    --sage: #9BB09A;
+    --marigold: #E3A33B;
+    --danger: #B3261E;
+    --success: #2F6B47;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    width: 1440px;
+    height: 900px;
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .app-layout {
+    display: flex;
+    width: 1440px;
+    height: 900px;
+  }
+
+  /* Left Sidebar: 248px wide, full height, background #F1E8D8, right border 1px #E4D9C6, padding 24px */
+  .sidebar {
+    width: 248px;
+    height: 900px;
+    background-color: var(--paper-deep);
+    border-right: 1px solid var(--line);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .sidebar-top {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Logo: open-book-with-magnifier line icon 28px ink + wordmark Fraunces 600, 22px */
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  /* Navigation list, 8px gap */
+  .nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Each item 44px tall, radius full, 24px icon + Instrument Sans 500 15px label */
+  .nav-item {
+    height: 44px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: background-color 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  .nav-item .icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-item .label {
+    flex-grow: 1;
+    white-space: nowrap;
+  }
+
+  /* Selected: ink fill, cream text and icon */
+  .nav-item.selected {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .nav-item.selected .icon svg {
+    stroke: var(--paper);
+  }
+
+  /* Hover state: background #E4D9C6 */
+  .nav-item.hovered {
+    background-color: var(--line);
+    color: var(--ink);
+  }
+
+  .nav-item:hover:not(.selected) {
+    background-color: var(--line);
+  }
+
+  /* Count badge: ink-soft on right */
+  .nav-count {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .nav-item.selected .nav-count {
+    color: rgba(250, 245, 236, 0.7);
+  }
+
+  /* Bottom section */
+  .sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Storage pill: lock icon + "Saved on this device", 1px line border, radius full */
+  .storage-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background-color: rgba(255, 253, 248, 0.6);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .storage-pill svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--ink-soft);
+    flex-shrink: 0;
+  }
+
+  /* Profile chip: 36px circular avatar with initials "AN" on sage #9BB09A, name "Amara" in 15px semibold, "Reader profile" in 13px ink-soft */
+  .profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 4px;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 12px;
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+  }
+
+  .profile-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    background-color: var(--sage);
+    color: #FFFDF8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .profile-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .profile-name {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .profile-sub {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    line-height: 1.2;
+    margin-top: 2px;
+  }
+
+  /* Content area to the right: empty #FAF5EC */
+  .content-area {
+    flex-grow: 1;
+    height: 900px;
+    background-color: var(--paper);
+    position: relative;
+  }
+</style>
+</head>
+<body style="width: 1024px; min-width: 1024px; max-width: 1024px; height: 768px; min-height: 768px; max-height: 768px; overflow: hidden; background: rgb(250, 245, 236); display: flex; margin: 0px; box-sizing: border-box; font-family: &quot;Instrument Sans&quot;, -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; color: rgb(28, 26, 23);">
+<div class="app-layout" style="display: flex; width: 1024px; height: 768px; overflow: hidden;">
+<!-- Left Sidebar -->
+<aside class="sidebar" style="width: 72px; min-width: 72px; max-width: 72px; height: 768px; background-color: rgb(250, 245, 236); border-right: 1px solid rgb(228, 217, 198); padding: 20px 0px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; box-sizing: border-box; flex-shrink: 0; z-index: 20;">
+  <div style="display: flex; flex-direction: column; align-items: center; width: 100%; gap: 28px;">
+    <!-- Logo Mark -->
+    <a aria-label="Book Hunter" href="#" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+      <svg fill="none" height="28" viewBox="0 0 28 28" width="28" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 6.5C4 5.67157 4.67157 5 5.5 5H13V21H5.5C4.67157 21 4 20.3284 4 19.5V6.5Z" stroke="#1C1A17" stroke-linejoin="round" stroke-width="1.75"></path>
+        <path d="M13 5H20.5C21.3284 5 22 5.67157 22 6.5V11" stroke="#1C1A17" stroke-linejoin="round" stroke-width="1.75"></path>
+        <path d="M13 21H20.5C21.3284 21 22 20.3284 22 19.5V17" stroke="#1C1A17" stroke-linejoin="round" stroke-width="1.75"></path>
+        <path d="M13 5V21" stroke="#1C1A17" stroke-width="1.75"></path>
+        <circle cx="19.5" cy="14.5" r="3.25" stroke="#1C1A17" stroke-width="1.75"></circle>
+        <path d="M22 17L24.5 19.5" stroke="#1C1A17" stroke-linecap="round" stroke-width="1.75"></path>
+      </svg>
+    </a>
+    <!-- Navigation List (5 Icon Buttons) -->
+    <nav style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+      <ul style="list-style: none; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0; margin: 0; width: 100%;">
+        <!-- Home (Selected) -->
+        <li>
+          <a aria-label="Home" href="#" style="width: 44px; height: 44px; border-radius: 9999px; background-color: #1C1A17; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background-color 0.15s ease;">
+            <svg fill="none" height="22" stroke="#FAF5EC" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="22">
+              <path d="M3 9.5L12 3L21 9.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.5Z"></path>
+              <path d="M9 21V12H15V21"></path>
+            </svg>
+          </a>
+        </li>
+        <!-- Discover (Hover state with floating tooltip) -->
+        <li style="position: relative;">
+          <a aria-label="Discover" href="#" style="width: 44px; height: 44px; border-radius: 9999px; background-color: #E4D9C6; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <svg fill="none" height="22" stroke="#1C1A17" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="22">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon fill="none" points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" stroke="#1C1A17" stroke-width="1.75"></polygon>
+            </svg>
+          </a>
+          <!-- Tooltip -->
+          <div style="position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); background-color: #1C1A17; color: #FAF5EC; font-family: 'Instrument Sans', sans-serif; font-weight: 500; font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 6px; white-space: nowrap; box-shadow: 0 4px 12px rgba(28, 26, 23, 0.18); z-index: 100; pointer-events: none;">
+            Discover
+            <div style="position: absolute; right: 100%; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-right: 5px solid #1C1A17;"></div>
+          </div>
+        </li>
+        <!-- Shelf Scan -->
+        <li>
+          <a aria-label="Shelf Scan" href="#" style="width: 44px; height: 44px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <svg fill="none" height="22" stroke="#5A5048" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="22">
+              <path d="M4 8V5C4 4.44772 4.44772 4 5 4H8"></path>
+              <path d="M16 4H19C19.5523 4 20 4.44772 20 5V8"></path>
+              <path d="M20 16V19C20 19.5523 19.5523 20 19 20H16"></path>
+              <path d="M8 20H5C4.44772 20 4 19.5523 4 19V16"></path>
+              <line stroke="#5A5048" stroke-linecap="round" stroke-width="1.75" x1="7" x2="17" y1="12" y2="12"></line>
+            </svg>
+          </a>
+        </li>
+        <!-- My Library -->
+        <li>
+          <a aria-label="My Library" href="#" style="width: 44px; height: 44px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <svg fill="none" height="22" stroke="#5A5048" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="22">
+              <path d="M4 19.5C4 18.6716 4.67157 18 5.5 18H20"></path>
+              <path d="M4 4.5C4 5.32843 4.67157 6 5.5 6H20"></path>
+              <path d="M6 3V21"></path>
+              <path d="M11 3V21"></path>
+              <path d="M16 3V21"></path>
+            </svg>
+          </a>
+        </li>
+        <!-- Profile -->
+        <li>
+          <a aria-label="Profile" href="#" style="width: 44px; height: 44px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <svg fill="none" height="22" stroke="#5A5048" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="22">
+              <path d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <!-- Sidebar Bottom: Avatar circle -->
+  <div style="display: flex; justify-content: center; width: 100%;">
+    <div style="width: 38px; height: 38px; border-radius: 9999px; background-color: #9BB09A; color: #FFFDF8; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 0.02em; flex-shrink: 0; cursor: pointer;" title="Amara — Reader profile">AN</div>
+  </div>
+</aside>
+<!-- Content Area: empty #FAF5EC -->
+<main class="content-area" style="flex: 1 1 0%; min-width: 0px; width: 952px; max-width: 952px; height: 768px; padding: 28px 32px; box-sizing: border-box; overflow-y: auto; background-color: rgb(250, 245, 236);">
+  <div style="width: 100%; max-width: 888px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+    <!-- Page Header -->
+    <header style="display: flex; flex-direction: column; gap: 6px; width: 100%;">
+      <div style="font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5A5048;">WEDNESDAY, 18 NOVEMBER</div>
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; width: 100%;">
+        <div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;">
+          <h1 style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; color: #1C1A17; margin: 0;">Good evening, Amara</h1>
+          <div style="position: relative; display: inline-flex; flex-direction: column; align-items: center;">
+            <span style="font-family: 'Caveat', cursive; font-size: 22px; font-weight: 500; color: #B8325A; line-height: 1; transform: rotate(-2deg);">two books on the go</span>
+            <svg fill="none" height="7" style="margin-top: 2px;" viewBox="0 0 120 8" width="110" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 5C25 1.5 55 6.5 75 3C95 -0.5 110 5.5 118 4" stroke="#B8325A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path>
+            </svg>
+          </div>
+        </div>
+        <button style="height: 42px; padding: 0 18px; background-color: #1C1A17; color: #FAF5EC; border: none; border-radius: 12px; font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 8px rgba(28, 26, 23, 0.08); white-space: nowrap; transition: opacity 0.15s ease;" type="button">Find a book →</button>
+      </div>
+    </header>
+    <!-- Main Body Sections -->
+    <div style="display: flex; flex-direction: column; gap: 24px; width: 100%;">
+      <!-- Hero Block Skeleton -->
+      <div style="width: 100%; height: 200px; background-color: #F1E8D8; border: 1px solid #E4D9C6; border-radius: 20px; box-sizing: border-box;"></div>
+      <!-- Books Shelf Skeletons Row -->
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; width: 100%;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="width: 100%; aspect-ratio: 2 / 3; background-color: #F1E8D8; border: 1px solid #E4D9C6; border-radius: 6px;"></div>
+          <div style="width: 75%; height: 11px; background-color: #F1E8D8; border-radius: 4px;"></div>
+          <div style="width: 45%; height: 9px; background-color: #F1E8D8; border-radius: 4px;"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="width: 100%; aspect-ratio: 2 / 3; background-color: #F1E8D8; border: 1px solid #E4D9C6; border-radius: 6px;"></div>
+          <div style="width: 80%; height: 11px; background-color: #F1E8D8; border-radius: 4px;"></div>
+          <div style="width: 50%; height: 9px; background-color: #F1E8D8; border-radius: 4px;"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="width: 100%; aspect-ratio: 2 / 3; background-color: #F1E8D8; border: 1px solid #E4D9C6; border-radius: 6px;"></div>
+          <div style="width: 70%; height: 11px; background-color: #F1E8D8; border-radius: 4px;"></div>
+          <div style="width: 40%; height: 9px; background-color: #F1E8D8; border-radius: 4px;"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="width: 100%; aspect-ratio: 2 / 3; background-color: #F1E8D8; border: 1px solid #E4D9C6; border-radius: 6px;"></div>
+          <div style="width: 78%; height: 11px; background-color: #F1E8D8; border-radius: 4px;"></div>
+          <div style="width: 48%; height: 9px; background-color: #F1E8D8; border-radius: 4px;"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="width: 100%; aspect-ratio: 2 / 3; background-color: #F1E8D8; border: 1px solid #E4D9C6; border-radius: 6px;"></div>
+          <div style="width: 65%; height: 11px; background-color: #F1E8D8; border-radius: 4px;"></div>
+          <div style="width: 38%; height: 9px; background-color: #F1E8D8; border-radius: 4px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+
+</body></html>

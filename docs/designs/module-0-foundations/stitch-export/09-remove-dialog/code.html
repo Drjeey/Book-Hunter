@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Hunter — Desktop Remove Confirmation Modal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF5EC',
+            'paper-card': '#FFFDF8',
+            'paper-deep': '#F1E8D8',
+            ink: '#1C1A17',
+            'ink-soft': '#5A5048',
+            'ink-faint': '#988D82',
+            hairline: '#E4D9C6',
+            'hairline-strong': '#D5C7B0',
+            marigold: '#E3A33B',
+            rose: '#B8325A',
+            danger: '#B3261E',
+            success: '#2F6B47',
+            sage: '#9BB09A'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'serif'],
+            sans: ['Instrument Sans', 'sans-serif'],
+            hand: ['Caveat', 'cursive']
+          },
+          boxShadow: {
+            dialog: '0 20px 48px -8px rgba(28, 26, 23, 0.28), 0 4px 16px -2px rgba(28, 26, 23, 0.08)',
+            subtle: '0 1px 3px rgba(28, 26, 23, 0.04)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF5EC;
+      color: #1C1A17;
+      font-family: 'Instrument Sans', sans-serif;
+      overflow: hidden;
+    }
+    .focus-ring-cancel {
+      outline: 2px solid #1C1A17;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="relative w-[1440px] h-[900px] bg-paper overflow-hidden select-none">
+
+  <!-- BACKGROUND: DESKTOP APP SHELL (dimmed) -->
+  <div class="absolute inset-0 flex" aria-hidden="true">
+    <!-- LEFT SIDEBAR (260px) -->
+    <aside class="w-[260px] h-full bg-paper border-r border-hairline flex flex-col justify-between p-6">
+      <div class="space-y-8">
+        <!-- Brand Wordmark -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+              <path d="M6 6h10"></path>
+              <path d="M6 10h10"></path>
+              <path d="M6 14h6"></path>
+            </svg>
+            <span class="font-serif text-xl font-bold tracking-tight text-ink">Book Hunter</span>
+          </div>
+          <p class="font-hand text-rose text-sm mt-0.5 ml-8 italic">your private reading companion</p>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="space-y-1.5">
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-ink text-paper font-medium text-sm transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            <span>Home</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-ink-soft hover:bg-paper-deep text-sm font-medium transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            <span>Discover</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-ink-soft hover:bg-paper-deep text-sm font-medium transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg>
+            <span>Shelf Scan</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3.5 py-2.5 rounded-full text-ink-soft hover:bg-paper-deep text-sm font-medium transition">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>
+              <span>My Library</span>
+            </div>
+            <span class="text-xs text-ink-faint font-semibold">24</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-ink-soft hover:bg-paper-deep text-sm font-medium transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Storage Pill & Local Indicator -->
+      <div class="space-y-4">
+        <div class="p-4 rounded-2xl bg-paper-deep/70 border border-hairline text-xs space-y-1.5">
+          <div class="font-semibold text-ink">Where your books are saved</div>
+          <p class="text-ink-soft leading-relaxed">Your library and reading taste are stored in this browser on this device. They aren't uploaded or synced.</p>
+          <a href="#" class="inline-block text-ink font-medium underline underline-offset-2 hover:text-rose transition pt-1">Learn more</a>
+        </div>
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-paper-deep/40 border border-hairline/80">
+          <div class="flex items-center gap-2 text-xs text-ink-soft">
+            <svg class="w-3.5 h-3.5 text-ink-faint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Saved on this device</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 pt-1 border-t border-hairline">
+          <div class="w-8 h-8 rounded-full bg-sage flex items-center justify-center text-xs font-semibold text-ink">AN</div>
+          <div class="text-xs">
+            <div class="font-medium text-ink">Amara</div>
+            <div class="text-ink-faint">Reader profile</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN VIEW AREA (dimmed context) -->
+    <main class="flex-1 p-10 overflow-hidden">
+      <div class="max-w-4xl space-y-8">
+        <div>
+          <div class="text-xs uppercase font-semibold tracking-wider text-ink-faint mb-1">Wednesday, 18 November</div>
+          <div class="flex items-baseline gap-4">
+            <h1 class="font-serif text-3xl font-semibold text-ink">Good evening, Amara</h1>
+            <span class="font-hand text-rose text-lg underline decoration-rose/40">two books on the go</span>
+          </div>
+        </div>
+
+        <!-- Skeleton Hero & Cover Carousel -->
+        <div class="w-full h-48 rounded-3xl bg-paper-deep/50 border border-hairline/60 p-6 flex flex-col justify-end">
+          <div class="w-48 h-5 rounded-md bg-paper-deep mb-2"></div>
+          <div class="w-80 h-3.5 rounded-md bg-paper-deep/70"></div>
+        </div>
+
+        <div class="grid grid-cols-5 gap-6">
+          <div class="space-y-2">
+            <div class="aspect-[2/3] rounded-lg bg-paper-deep/60 border border-hairline/60"></div>
+            <div class="h-3 w-20 bg-paper-deep/70 rounded"></div>
+            <div class="h-2.5 w-14 bg-paper-deep/50 rounded"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="aspect-[2/3] rounded-lg bg-paper-deep/60 border border-hairline/60"></div>
+            <div class="h-3 w-24 bg-paper-deep/70 rounded"></div>
+            <div class="h-2.5 w-16 bg-paper-deep/50 rounded"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="aspect-[2/3] rounded-lg bg-paper-deep/60 border border-hairline/60"></div>
+            <div class="h-3 w-16 bg-paper-deep/70 rounded"></div>
+            <div class="h-2.5 w-12 bg-paper-deep/50 rounded"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="aspect-[2/3] rounded-lg bg-paper-deep/60 border border-hairline/60"></div>
+            <div class="h-3 w-20 bg-paper-deep/70 rounded"></div>
+            <div class="h-2.5 w-14 bg-paper-deep/50 rounded"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="aspect-[2/3] rounded-lg bg-paper-deep/60 border border-hairline/60"></div>
+            <div class="h-3 w-20 bg-paper-deep/70 rounded"></div>
+            <div class="h-2.5 w-14 bg-paper-deep/50 rounded"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- BACKDROP OVERLAY: Dimmed page behind with rgba(28,26,23,.45) -->
+  <div class="absolute inset-0 bg-[#1C1A17]/45 backdrop-blur-[2px] transition-opacity"></div>
+
+  <!-- CENTRED CONFIRMATION DIALOG MODAL -->
+  <div class="absolute inset-0 flex items-center justify-center p-6">
+    <div role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-desc" class="w-[480px] bg-paper-card rounded-[24px] border border-hairline shadow-dialog p-7 flex flex-col gap-6 relative">
+      <!-- Title & Context Indicator -->
+      <div class="space-y-3">
+        <!-- Subtle taxonomy badge linking to book -->
+        
+
+        <!-- Dialog Title in Fraunces 600, 24px -->
+        <h2 id="dialog-title" class="font-serif font-semibold text-[24px] leading-[1.25] text-ink tracking-tight">
+          Remove “Circe” from your library?
+        </h2>
+
+        <!-- Dialog Body -->
+        <p id="dialog-desc" class="text-[15px] leading-relaxed text-ink-soft">
+          Your rating and private note for this book will be removed too.
+        </p>
+      </div>
+
+      <!-- Detail Preview Card (optional design fidelity accent reinforcing impact) -->
+      <div class="p-3.5 rounded-xl bg-paper-deep/50 border border-hairline flex items-center gap-3.5">
+        <div class="w-10 h-[60px] rounded bg-gradient-to-br from-[#D97736] to-[#994715] flex-shrink-0 flex items-center justify-center text-paper border border-amber-900/20 shadow-subtle">
+          <svg class="w-4 h-4 text-paper/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </div>
+        <div class="text-xs space-y-1">
+          <div class="font-semibold text-ink">Circe </div>
+          <div class="flex items-center gap-2 text-ink-soft">
+            <span class="flex text-marigold text-xs tracking-tight">★★★★<span class="text-hairline-strong">★</span></span>
+            <span>·</span>
+            <span class="italic text-ink-faint font-serif truncate max-w-[240px]">“Loved the slow build on Aiaia...”</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Footer: Right-aligned Cancel (with 2px ink focus ring) & Destructive Remove -->
+      <div class="flex items-center justify-end gap-3 pt-1">
+        <!-- Secondary "Cancel" Button with 2px ink focus ring (focus by default) -->
+        <button type="button" tabindex="1" autofocus="" class="focus-ring-cancel px-5 py-2.5 rounded-full bg-paper border border-hairline text-ink text-sm font-semibold hover:bg-paper-deep active:bg-paper-deep/80 transition-colors cursor-pointer">
+          Cancel
+        </button>
+
+        <!-- Destructive "Remove" Button (filled #B3261E with white text) -->
+        <button type="button" tabindex="2" class="px-5 py-2.5 rounded-full bg-danger text-white text-sm font-semibold hover:bg-[#9E2019] active:bg-[#851A14] transition-colors cursor-pointer shadow-subtle">
+          Remove
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+</body></html>
