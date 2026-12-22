@@ -5,6 +5,8 @@ import { useTaste } from '../useTaste'
 import { listVisits, type StoreVisit } from '../visitClient'
 import { authorLine, Cover, EmptyState, ErrorState, PageHeader } from '../ui'
 import readerArt from '../assets/illustrations/reader-corner-cutout.png'
+import emptyArt from '../assets/illustrations/library-empty.png'
+import errorArt from '../assets/illustrations/library-error.png'
 
 function BookStrip({ id, title, books }: { id: string; title: string; books: LibraryBook[] }) {
   if (!books.length) return null
@@ -38,8 +40,8 @@ export default function HomePage({ profileName }: { profileName: string }) {
     </PageHeader>
 
     {loading ? <span className="skeleton skeleton-panel" role="status" aria-label="Loading your library" />
-      : error ? <ErrorState title="Your library could not load" message={error} onRetry={retry} />
-      : books.length === 0 ? <EmptyState image={readerArt} title="Every shelf begins with one book" actions={<a className="button button-primary" href="#discover">Discover books →</a>}>
+      : error ? <ErrorState image={errorArt} title="Your library could not load" message={error} onRetry={retry} />
+      : books.length === 0 ? <EmptyState image={emptyArt} title="Every shelf begins with one book" actions={<a className="button button-primary" href="#discover">Discover books →</a>}>
           Search the catalog and save a title you want to read.
         </EmptyState>
       : <>

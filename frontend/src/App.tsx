@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import './base.css'
 import './Marginalia.css'
 import './features.css'
@@ -115,13 +115,26 @@ export default function App() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [storageOpen])
 
+  const pageKey = route.isBook ? `book/${route.detail}` : route.page
+  const title = route.isBook ? library.books.find((book) => book.id === route.detail)?.title ?? 'Book' : pages.find((item) => item.page === route.page)?.label
+
+  useEffect(() => { document.title = `${title} · Book Hunter` }, [title])
+
+  // On a change of page, move keyboard and screen-reader users to the new content.
+  const content = useRef<HTMLDivElement>(null)
+  const shownPage = useRef(pageKey)
+  useEffect(() => {
+    if (shownPage.current === pageKey) return
+    shownPage.current = pageKey
+    content.current?.focus({ preventScroll: true })
+  }, [pageKey])
+
   if (!profileReady) return <main className="first-run-loading" role="status">Opening Book Hunter…</main>
   if (profileError) return <main className="first-run-loading"><p>Your reader profile could not be opened.</p><button type="button" onClick={() => window.location.reload()}>Try again</button></main>
   if (showFirstRun) return <FirstRun onComplete={(destination) => { setShowFirstRun(false); window.location.hash = destination; void loadReaderProfile().then(setProfile).catch(() => {}) }} />
 
-  const title = route.isBook ? 'Book' : pages.find((item) => item.page === route.page)?.label
-
   return <div className={`app-shell ${bookstoreMode ? 'bookstore-mode' : ''}`}>
+    <button type="button" className="skip-link" onClick={() => content.current?.focus()}>Skip to content</button>
     <aside className="site-sidebar" aria-label="Book Hunter sidebar">
       <div className="sidebar-top"><a className="brand" href="#home" aria-label="Book Hunter home"><BookHuntMark /><span className="brand-name">Book Hunter</span></a><Navigation activePage={route.page} bookCount={bookCount} /></div>
       <div className="sidebar-bottom">
@@ -136,7 +149,7 @@ export default function App() {
         <a className="shell-profile-chip" href="#profile" aria-label="Open reader profile"><Avatar profile={profile} url={avatarUrl} /><span className="shell-profile-copy"><strong>{profile.displayName.trim() || 'Reader'}</strong><small>Reader profile</small></span></a>
       </div>
     </aside>
-    <div className="site-workspace">
+    <div className="site-workspace" id="content" ref={content} tabIndex={-1}>
       <header className="mobile-topbar"><a href="#home" aria-label="Book Hunter home"><BookHuntMark /></a><span className="mobile-current-page">{title}</span><a href="#profile" aria-label="Open reader profile"><Avatar profile={profile} url={avatarUrl} /></a></header>
       {!online && <p className="offline-banner" role="status">You're offline. Catalog search needs a connection.</p>}
       {route.isBook ? <BookPage key={route.detail} id={route.detail} />

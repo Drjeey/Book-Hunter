@@ -4,7 +4,9 @@ import { publicSite } from '../deployment'
 import type { LibraryBook, ReadingStatus } from '../libraryClient'
 import { useLibrary } from '../useLibrary'
 import { authorLine, Cover, EmptyState, ErrorState, PageHeader, Segmented, Stars, StatusLabel, statuses, statusLabels } from '../ui'
-import emptyArt from '../assets/illustrations/reader-corner-cutout.png'
+import emptyArt from '../assets/illustrations/library-empty.png'
+import errorArt from '../assets/illustrations/library-error.png'
+import noMatchArt from '../assets/illustrations/library-no-match.png'
 
 type Filter = 'all' | ReadingStatus
 type Sort = 'recent' | 'title' | 'rating'
@@ -12,6 +14,7 @@ type View = 'shelf' | 'list'
 
 // Kept while the app is open, so returning from a book keeps the chosen chip.
 let rememberedFilter: Filter = 'all'
+let rememberedSearch = ''
 const remembered = <T extends string>(key: string, allowed: T[]): T => {
   const value = localStorage.getItem(key) as T
   return allowed.includes(value) ? value : allowed[0]
@@ -30,12 +33,19 @@ export default function LibraryPage() {
   const [sort, setSort] = useState<Sort>(() => remembered<Sort>('bookhunt:sort', ['recent', 'title', 'rating']))
   const [view, setView] = useState<View>(() => remembered<View>('bookhunt:view', ['shelf', 'list']))
 
+  const [search, setSearch] = useState(rememberedSearch)
+
   useEffect(() => { rememberedFilter = filter }, [filter])
+  useEffect(() => { rememberedSearch = search }, [search])
   useEffect(() => { localStorage.setItem('bookhunt:sort', sort) }, [sort])
   useEffect(() => { localStorage.setItem('bookhunt:view', view) }, [view])
 
   const count = (value: Filter) => value === 'all' ? books.length : books.filter((book) => book.status === value).length
-  const visible = books.filter((book) => filter === 'all' || book.status === filter)
+  const words = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
+  const visible = books.filter((book) => {
+    const text = `${book.title} ${book.authors.join(' ')}`.toLocaleLowerCase()
+    return (filter === 'all' || book.status === filter) && words.every((word) => text.includes(word))
+  })
   if (sort === 'title') visible.sort((a, b) => a.title.localeCompare(b.title))
   if (sort === 'rating') visible.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
   const onTheGo = count('reading')
@@ -47,12 +57,14 @@ export default function LibraryPage() {
     </PageHeader>
 
     {loading ? <div className="shelf" role="status" aria-label="Loading your library">{Array.from({ length: 10 }, (_, index) => <span className="skeleton skeleton-cover" key={index} />)}</div>
-      : error ? <ErrorState title="Your library couldn't load" message={`${error} Nothing has been lost.`} onRetry={retry} />
+      : error ? <ErrorState image={errorArt} title="Your library couldn't load" message={`${error} Nothing has been lost.`} onRetry={retry} />
       : books.length === 0 ? <EmptyState image={emptyArt} title="Your shelf is ready for its first book"
           actions={<><a className="button button-primary" href="#discover">Find a book →</a><a className="button button-secondary" href="#scan">Scan a shelf</a></>}>
           Search for a title or scan a shelf photo, then save the books you want to keep track of.
         </EmptyState>
       : <>
+        <input className="library-search" type="search" aria-label="Search your library by title or author" placeholder="Search your library" value={search} onChange={(event) => setSearch(event.target.value)} />
+        <p className="visually-hidden" role="status">{words.length ? `${visible.length} ${visible.length === 1 ? 'book' : 'books'} found` : ''}</p>
         <div className="toolbar">
           <div className="chips" role="group" aria-label="Filter by reading status">
             {(['all', ...statuses] as Filter[]).map((value) => <button type="button" key={value} className="chip" aria-pressed={filter === value} onClick={() => setFilter(value)}>
@@ -71,7 +83,9 @@ export default function LibraryPage() {
           </div>
         </div>
 
-        {visible.length === 0 && filter !== 'all' ? <EmptyState title={`Nothing marked ${statusLabels[filter]}`}
+        {visible.length === 0 && words.length ? <EmptyState compact image={noMatchArt} title={`Nothing matches “${search.trim()}”`}
+            actions={<button type="button" className="button button-secondary" onClick={() => { setSearch(''); setFilter('all') }}>Show all books</button>} />
+          : visible.length === 0 && filter !== 'all' ? <EmptyState compact image={noMatchArt} title={`Nothing marked ${statusLabels[filter]}`}
             actions={<button type="button" className="button button-secondary" onClick={() => setFilter('all')}>Show all books</button>} />
           : view === 'shelf' ? <ul className="shelf">
             {visible.map((book) => <li key={book.id} className="shelf-book">

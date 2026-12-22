@@ -9,6 +9,8 @@ import { fitFor } from '../logic/recommend'
 import { useLibrary } from '../useLibrary'
 import { useTaste } from '../useTaste'
 import { PageHeader } from '../ui'
+import guideArt from '../assets/illustrations/scan-guide.png'
+import noTextArt from '../assets/illustrations/scan-no-text.png'
 import type { TasteProfileValue } from '../tasteClient'
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024
@@ -177,6 +179,7 @@ export default function ScanPage() {
     </ol>
 
     {step === 1 && <section className="stage" onDragOver={(event) => event.preventDefault()} onDrop={(event: DragEvent) => { event.preventDefault(); select(event.dataTransfer.files[0]) }}>
+      <span className="stage-art"><img src={guideArt} alt="" /></span>
       <h2>Choose a shelf photograph</h2>
       <p>Get close, hold the camera straight and avoid glare. Level spines read best.</p>
       <div className="row">{picker('Take photo', true, 'button-light')}{picker('Choose file', false, 'button-outline-light')}</div>
@@ -187,7 +190,7 @@ export default function ScanPage() {
     {step === 2 && file && <section className="stage">
       {previewUrl && <div className={`stage-photo ${reading ? 'scanning' : ''}`}><img src={previewUrl} alt="Your shelf photograph" /></div>}
       {reading ? <p role="status">Reading the spines… the first run can take a little longer.</p>
-        : text !== null ? <p role="status"><strong>No legible titles found.</strong> Try a closer, sharper photo with less glare.</p> : null}
+        : text !== null ? <><span className="stage-art"><img src={noTextArt} alt="" /></span><p role="status"><strong>No legible titles found.</strong> Try a closer, sharper photo with less glare.</p></> : null}
       {error && <p className="stage-error" role="alert">{error}</p>}
       {!reading && <div className="row">
         <button type="button" className="button button-light" onClick={() => void read()}>{text !== null || error ? 'Read again' : 'Read this photo'}</button>

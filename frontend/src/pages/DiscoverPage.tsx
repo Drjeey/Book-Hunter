@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { searchCatalog, type CatalogResult } from '../catalog'
 import { FitChips, ResultRow, SaveButton } from '../catalogSave'
 import ForYou from '../ForYou'
+import noMatchArt from '../assets/illustrations/discover-no-match.png'
 import { fitFor } from '../logic/recommend'
 import { useLibrary } from '../useLibrary'
 import { useTaste } from '../useTaste'
@@ -90,7 +91,7 @@ export default function DiscoverPage() {
         {!loading && !error && <span aria-live="polite">{results.total.toLocaleString()} found</span>}
       </div>
       {loading && results.books.length === 0 && <div role="status" aria-label="Searching the catalog">{[0, 1, 2].map((item) => <span className="skeleton skeleton-row" key={item} />)}</div>}
-      {!loading && !error && results.books.length === 0 && <EmptyState title="No matches found">Try a different title or author.</EmptyState>}
+      {!loading && !error && results.books.length === 0 && <EmptyState image={noMatchArt} title="No matches found">Try a different title or author.</EmptyState>}
       <ul className="rows">
         {results.books.map((book) => <ResultRow book={book} key={book.id}>
           {taste && <FitChips {...fitFor(book, taste)} />}

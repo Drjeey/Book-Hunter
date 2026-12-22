@@ -4,7 +4,7 @@ import { updateBookReflection, type LibraryBook } from '../libraryClient'
 import { showToast } from '../toast'
 import { useLibrary } from '../useLibrary'
 import { authorLine, ConfirmDialog, Cover, EmptyState, ErrorState, Modal, Segmented, Stars, statuses, statusLabels } from '../ui'
-import missingArt from '../assets/illustrations/first-run-avoid.png'
+import missingArt from '../assets/illustrations/book-missing.png'
 import { LockIcon } from '../icons'
 
 function ReflectionDrawer({ book, onClose }: { book: LibraryBook; onClose: () => void }) {

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import startArt from '../assets/illustrations/store-start.png'
 import { searchCatalog, type CatalogResult } from '../catalog'
 import { FitChips, ResultRow } from '../catalogSave'
 import { addLibraryBook, LibraryClientError, type LibraryBook } from '../libraryClient'
@@ -28,6 +29,7 @@ function StartForm({ onStart }: { onStart: (visit: StoreVisit) => void }) {
     localStorage.setItem('bookhunt:currency', currency)
     onStart({ id: crypto.randomUUID(), storeName: storeName.trim(), budgetCents, currency, startedAt: new Date().toISOString(), endedAt: null, items: [] })
   }}>
+    <img className="form-art" src={startArt} alt="" />
     <h2>Start a visit</h2>
     <label className="field">Bookshop (optional)<input value={storeName} maxLength={120} onChange={(event) => setStoreName(event.target.value)} placeholder="Where are you?" /></label>
     <div className="field-row">

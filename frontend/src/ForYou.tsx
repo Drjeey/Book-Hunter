@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import startArt from './assets/illustrations/for-you-start.png'
 import { searchCatalog, type CatalogResult } from './catalog'
 import { FitChips, ResultRow, SaveButton } from './catalogSave'
 import type { LibraryBook } from './libraryClient'
@@ -33,7 +34,7 @@ export default function ForYou({ taste, library }: { taste: TasteProfileValue; l
     return () => controller.abort()
   }, [key, attempt])
 
-  if (!queries.length) return <EmptyState title="Tell Book Hunter what you like"
+  if (!queries.length) return <EmptyState image={startArt} title="Tell Book Hunter what you like"
     actions={<a className="button button-primary" href="#profile/taste">Set your reading taste</a>}>
     Suggestions come from your favourite genres and themes, and from books you rate four stars or more.
   </EmptyState>

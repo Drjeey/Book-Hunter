@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import BookPreview from './BookPreview'
 import type { CatalogResult } from './catalog'
 import { addLibraryBook, LibraryClientError, type LibraryBook } from './libraryClient'
 import { showToast } from './toast'
@@ -43,10 +44,12 @@ export function FitChips({ matches, cautions }: { matches: string[]; cautions: s
 }
 
 export function ResultRow({ book, children }: { book: CatalogResult; children: ReactNode }) {
+  const [previewing, setPreviewing] = useState(false)
   return <li className="book-row">
-    <Cover title={book.title} authors={book.authors} url={book.coverUrl} />
+    {/* The title button does the same for keyboard and screen-reader users. */}
+    <span className="preview-cover" onClick={() => setPreviewing(true)}><Cover title={book.title} authors={book.authors} url={book.coverUrl} /></span>
     <div className="book-row-copy">
-      <strong>{book.title}</strong>
+      <button type="button" className="title-button" aria-haspopup="dialog" onClick={() => setPreviewing(true)}>{book.title}</button>
       <span>{authorLine(book.authors)}</span>
       <span className="meta">
         {book.firstPublishedYear && <span>First published {book.firstPublishedYear}</span>}
@@ -55,5 +58,6 @@ export function ResultRow({ book, children }: { book: CatalogResult; children: R
       </span>
       {children}
     </div>
+    {previewing && <BookPreview book={book} onClose={() => setPreviewing(false)} />}
   </li>
 }

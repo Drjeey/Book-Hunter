@@ -72,6 +72,7 @@ input:not([type='checkbox'], [type='file']), select, textarea { min-width: 0; mi
 .offline-banner { margin: 0; padding: 8px 16px; background: var(--color-ink); color: var(--color-paper); text-align: center; font-size: 14px; }
 .empty { display: grid; justify-items: center; gap: 14px; border: 1px solid var(--color-line); border-radius: 24px; padding: 32px 24px; background: var(--color-card); text-align: center; }
 .empty img { width: min(100%, 240px); max-height: 220px; object-fit: contain; }
+.empty-compact img { max-height: 140px; }
 .empty p { max-width: 46ch; margin: 0; color: var(--color-ink-soft); line-height: 1.6; }
 .empty .row { justify-content: center; }
 .skeleton { display: block; border-radius: 8px; background: var(--color-paper-deep); animation: pulse 1.4s ease-in-out infinite alternate; }
@@ -151,7 +152,7 @@ input:not([type='checkbox'], [type='file']), select, textarea { min-width: 0; mi
 .remove-link { display: flex; margin-top: 32px !important; }
 
 /* Dialog, drawer and toast */
-.modal { width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); border: 1px solid var(--color-line); border-radius: 24px; padding: 0; background: var(--color-card); color: var(--color-ink); box-shadow: 0 12px 32px rgb(28 26 23 / 18%); }
+.modal { margin: auto; width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); border: 1px solid var(--color-line); border-radius: 24px; padding: 0; background: var(--color-card); color: var(--color-ink); box-shadow: 0 12px 32px rgb(28 26 23 / 18%); }
 .modal::backdrop { background: rgb(28 26 23 / 45%); }
 .modal-body { display: grid; gap: 14px; padding: 24px; }
 .modal-body p { margin: 0; color: var(--color-ink-soft); }
@@ -177,6 +178,11 @@ input:not([type='checkbox'], [type='file']), select, textarea { min-width: 0; mi
 .stage p { max-width: 52ch; margin: 0; }
 .stage .row { justify-content: center; }
 .stage-error { border-radius: 8px; padding: 8px 12px; background: var(--color-rose-pale); color: var(--color-rose-deep); }
+/* The drawings have dark outlines, so they sit on a paper disc against the green. */
+.stage-art { display: grid; width: 176px; height: 176px; place-items: center; border-radius: 50%; background: var(--color-paper); }
+.stage-art img { width: 82%; height: 82%; object-fit: contain; }
+.stage-photo ~ .stage-art { width: 112px; height: 112px; }
+.form-art { justify-self: center; height: 150px; width: auto; }
 .stage-photo { position: relative; overflow: hidden; border-radius: 12px; }
 .stage-photo img { display: block; max-width: 100%; max-height: 55vh; }
 .scanning::after { position: absolute; inset: 0 0 auto; height: 3px; content: ''; background: var(--color-rose-pale); box-shadow: 0 0 12px 4px var(--color-rose); animation: sweep 2s ease-in-out infinite alternate; }
@@ -211,4 +217,37 @@ input:not([type='checkbox'], [type='file']), select, textarea { min-width: 0; mi
   .book-row > .status-menu { margin-left: 88px; }
   .modal-drawer { height: auto; max-height: 90dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; max-width: 100%; }
   .toast-region { bottom: calc(92px + env(safe-area-inset-bottom)); }
+}
+
+/* Profile photo field */
+.avatar-fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
+.avatar-fieldset legend { padding: 0; color: var(--color-ink); font-size: 16px; font-weight: 650; }
+.avatar-row { display: flex; align-items: center; gap: 20px; margin-top: 18px; }
+.profile-avatar { display: grid; width: 80px; height: 80px; flex: none; place-items: center; overflow: hidden; border-radius: 50%; background: var(--color-sage); color: var(--color-ink); font-family: var(--font-editorial); font-size: 32px; }
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-controls { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 8px; }
+.avatar-controls .field-help { flex-basis: 100%; margin-top: 0; }
+@media (max-width: 700px) {
+  .avatar-row { align-items: flex-start; gap: 14px; }
+  .profile-avatar { width: 64px; height: 64px; font-size: 26px; }
+}
+
+/* Book preview, opened from a search result */
+.preview-cover { display: block; align-self: start; cursor: pointer; }
+.title-button { justify-self: start; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 3px; cursor: pointer; }
+.title-button:hover { text-decoration-color: var(--color-rose); }
+.preview-head { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+.preview-description { max-height: 220px; overflow-y: auto; white-space: pre-line; line-height: 1.55; }
+.preview-subjects { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.library-search { width: 100%; min-height: 48px; margin-bottom: 14px; border: 1px solid var(--color-line); border-radius: 999px; padding-inline: 20px; background: var(--color-card); color: var(--color-ink); font: inherit; }
+
+.skip-link { position: fixed; z-index: 20; top: -60px; left: 12px; min-height: 44px; border: 0; border-radius: 12px; padding: 8px 16px; background: var(--color-ink); color: var(--color-paper); font: inherit; cursor: pointer; }
+.skip-link:focus { top: 12px; }
+#content:focus { outline: none; }
+
+/* Comfortable tap areas on phones */
+@media (max-width: 700px) {
+  .meta a, .section-head a, .hero a, .title-button { display: inline-flex; min-height: 44px; align-items: center; }
+  .chip { min-height: 44px; }
 }

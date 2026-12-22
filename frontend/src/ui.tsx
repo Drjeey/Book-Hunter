@@ -57,8 +57,8 @@ export function PageHeader({ overline, title, note, description, children }: {
   </header>
 }
 
-export function EmptyState({ image, title, children, actions }: { image?: string; title: string; children?: ReactNode; actions?: ReactNode }) {
-  return <section className="empty">
+export function EmptyState({ image, compact, title, children, actions }: { image?: string; compact?: boolean; title: string; children?: ReactNode; actions?: ReactNode }) {
+  return <section className={compact ? 'empty empty-compact' : 'empty'}>
     {image && <img src={image} alt="" />}
     <h2>{title}</h2>
     {children && <p>{children}</p>}
@@ -66,8 +66,9 @@ export function EmptyState({ image, title, children, actions }: { image?: string
   </section>
 }
 
-export function ErrorState({ title, message, onRetry }: { title: string; message: string; onRetry: () => void }) {
+export function ErrorState({ image, title, message, onRetry }: { image?: string; title: string; message: string; onRetry: () => void }) {
   return <section className="empty" role="alert">
+    {image && <img src={image} alt="" />}
     <h2>{title}</h2><p>{message}</p>
     <button type="button" className="button button-primary" onClick={onRetry}>Try again</button>
   </section>
@@ -78,10 +79,14 @@ export function Modal({ title, onClose, variant = 'dialog', children }: {
   title: string; onClose: () => void; variant?: 'dialog' | 'drawer'; children: ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  // Read on first render, before the dialog takes focus.
+  const [opener] = useState(() => document.activeElement as HTMLElement | null)
   useEffect(() => {
     const dialog = ref.current
     if (dialog && !dialog.open) dialog.showModal()
-  }, [])
+    // The dialog is removed rather than closed, so hand focus back to what opened it.
+    return () => { if (opener?.isConnected) opener.focus({ preventScroll: true }) }
+  }, [opener])
   return <dialog ref={ref} className={`modal modal-${variant}`} aria-label={title}
     onCancel={(event) => { event.preventDefault(); onClose() }}
     onClick={(event) => { if (event.target === ref.current) onClose() }}>

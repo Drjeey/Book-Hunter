@@ -132,7 +132,7 @@ export default function TasteProfile() {
               <div><h3>Writing style</h3><Segmented label="Writing style" value={draft.writingStyle} options={options.writingStyles.map((value) => ({ value, label: writingLabels[value] }))} onChange={(writingStyle) => change({ writingStyle })} /></div>
               <div><h3>Interest in plot twists</h3><Segmented label="Interest in plot twists" value={draft.twistInterest ?? 0} options={scale} onChange={(value) => change({ twistInterest: value || null })} /></div>
               <div><h3>Interest in psychological depth</h3><Segmented label="Interest in psychological depth" value={draft.psychologicalDepth ?? 0} options={scale} onChange={(value) => change({ psychologicalDepth: value || null })} /></div>
-              <p className="hint">1 means little interest and 5 means strong interest.</p>
+              <p className="hint">Plot twists: 1 is “not for me”, 5 is “love them”. Depth: 1 is light, 5 is deep.</p>
             </div>
             <ChoiceGroup
               title="Traits you prefer to avoid"
