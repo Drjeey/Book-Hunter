@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import startArt from '../assets/illustrations/store-start.png'
+import startArt from '../assets/illustrations/store-start.webp'
 import { searchCatalog, type CatalogResult } from '../catalog'
 import { FitChips, ResultRow } from '../catalogSave'
 import { addLibraryBook, LibraryClientError, type LibraryBook } from '../libraryClient'

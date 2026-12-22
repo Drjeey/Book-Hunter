@@ -3,7 +3,7 @@
 .site-sidebar { position: sticky; z-index: 6; top: 0; display: flex; width: 248px; height: 100vh; flex: none; flex-direction: column; justify-content: space-between; gap: 24px; border-right: 1px solid var(--color-line); padding: 24px; background: var(--color-paper-deep); }
 .site-workspace { position: relative; isolation: isolate; min-width: 0; min-height: 100vh; flex: 1; background: var(--color-paper); }
 /* The grain image is opaque mid-grey, so it is laid over the cream paper very faintly rather than used as the background itself. */
-.site-workspace::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url('./assets/illustrations/paper-grain.png') repeat; background-size: 420px; opacity: .06; mix-blend-mode: multiply; pointer-events: none; }
+.site-workspace::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url('./assets/illustrations/paper-grain.webp') repeat; background-size: 420px; opacity: .06; mix-blend-mode: multiply; pointer-events: none; }
 .site-sidebar .brand { gap: 10px; min-height: 44px; margin-bottom: 28px; }
 .site-sidebar .brand-mark { width: 28px; height: 28px; stroke: var(--color-rose); }
 .site-sidebar .brand-name { font-size: 22px; font-weight: 600; white-space: nowrap; }

@@ -43,6 +43,23 @@ export default defineConfig(({ mode }) => {
     } satisfies import('vite').Plugin] : []),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        // Keep the app's own pictures on the device, so they appear with the screen.
+        globPatterns: ['**/*.{js,css,html,svg,webp}'],
+        runtimeCaching: [
+          {
+            // Open Library covers take seconds to arrive, so each one is fetched once.
+            urlPattern: /^https:\/\/covers\.openlibrary\.org\//,
+            handler: 'CacheFirst',
+            options: { cacheName: 'book-covers', expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 30 }, cacheableResponse: { statuses: [200] } },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\//,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'fonts', expiration: { maxEntries: 30 }, cacheableResponse: { statuses: [0, 200] } },
+          },
+        ],
+      },
       manifest: {
         name: 'Book Hunter',
         short_name: 'Book Hunter',

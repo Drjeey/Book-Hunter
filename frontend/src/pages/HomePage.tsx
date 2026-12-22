@@ -4,9 +4,9 @@ import { useLibrary } from '../useLibrary'
 import { useTaste } from '../useTaste'
 import { listVisits, type StoreVisit } from '../visitClient'
 import { authorLine, Cover, EmptyState, ErrorState, PageHeader } from '../ui'
-import readerArt from '../assets/illustrations/reader-corner-cutout.png'
-import emptyArt from '../assets/illustrations/library-empty.png'
-import errorArt from '../assets/illustrations/library-error.png'
+import readerArt from '../assets/illustrations/reader-corner-cutout.webp'
+import emptyArt from '../assets/illustrations/library-empty.webp'
+import errorArt from '../assets/illustrations/library-error.webp'
 
 function BookStrip({ id, title, books }: { id: string; title: string; books: LibraryBook[] }) {
   if (!books.length) return null

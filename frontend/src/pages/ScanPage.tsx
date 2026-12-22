@@ -9,8 +9,8 @@ import { fitFor } from '../logic/recommend'
 import { useLibrary } from '../useLibrary'
 import { useTaste } from '../useTaste'
 import { PageHeader } from '../ui'
-import guideArt from '../assets/illustrations/scan-guide.png'
-import noTextArt from '../assets/illustrations/scan-no-text.png'
+import guideArt from '../assets/illustrations/scan-guide.webp'
+import noTextArt from '../assets/illustrations/scan-no-text.webp'
 import type { TasteProfileValue } from '../tasteClient'
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024

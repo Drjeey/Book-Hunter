@@ -4,7 +4,7 @@
 .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .page-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .margin-note { width: fit-content; margin: 0; color: var(--color-rose); font-family: var(--font-handwritten); font-size: 26px; line-height: 1.2; }
-.margin-note::after { display: block; height: 8px; content: ''; background: url('./assets/illustrations/mark-underline.png') center / 100% 100% no-repeat; }
+.margin-note::after { display: block; height: 8px; content: ''; background: url('./assets/illustrations/mark-underline.webp') center / 100% 100% no-repeat; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
 section > .section-head { margin-bottom: 12px; }
 section > h2 { margin-bottom: 12px; }
@@ -251,3 +251,8 @@ input:not([type='checkbox'], [type='file']), select, textarea { min-width: 0; mi
   .meta a, .section-head a, .hero a, .title-button { display: inline-flex; min-height: 44px; align-items: center; }
   .chip { min-height: 44px; }
 }
+
+/* Stand-in shown until a cover image arrives */
+.cover-loading { position: relative; }
+.cover-standin { display: contents; }
+.cover-loading img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }

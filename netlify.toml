@@ -6,3 +6,9 @@
 [build.environment]
   NODE_VERSION = "22"
   VITE_PUBLIC_SITE = "true"
+
+# Built files carry a content hash in their name, so browsers can keep them.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

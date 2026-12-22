@@ -11,14 +11,18 @@ export const authorLine = (authors: string[]) => authors.join(', ') || 'Author n
 /** A real cover when the catalog has one, otherwise a typeset cover built from the title and author. */
 export function Cover({ title, authors, url, large = false }: { title: string; authors: string[]; url: string | null; large?: boolean }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null)
   const source = url && large ? url.replace('-M.jpg', '-L.jpg') : url
-  if (source && source !== failedUrl) {
-    return <span className="cover"><img src={source} alt={`Cover of ${title}`} loading="lazy" onError={() => setFailedUrl(source)} /></span>
-  }
   const tone = [...title].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 4
-  return <span className={`cover cover-typeset tone-${tone}`} role="img" aria-label={`No cover available for ${title}`}>
-    <strong>{title}</strong><i aria-hidden="true" /><small>{authors.join(', ')}</small>
-  </span>
+  const typeset = <><strong>{title}</strong><i aria-hidden="true" /><small>{authors.join(', ')}</small></>
+  if (source && source !== failedUrl) {
+    return <span className={source === loadedUrl ? 'cover' : `cover cover-typeset cover-loading tone-${tone}`}>
+      {source !== loadedUrl && <span className="cover-standin" aria-hidden="true">{typeset}</span>}
+      {/* crossOrigin lets the service worker keep a copy without padding the storage it uses. */}
+      <img src={source} alt={`Cover of ${title}`} loading="lazy" crossOrigin="anonymous" onLoad={() => setLoadedUrl(source)} onError={() => setFailedUrl(source)} />
+    </span>
+  }
+  return <span className={`cover cover-typeset tone-${tone}`} role="img" aria-label={`No cover available for ${title}`}>{typeset}</span>
 }
 
 export function StatusLabel({ status }: { status: ReadingStatus }) {

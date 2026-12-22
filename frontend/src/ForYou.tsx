@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import startArt from './assets/illustrations/for-you-start.png'
+import startArt from './assets/illustrations/for-you-start.webp'
 import { searchCatalog, type CatalogResult } from './catalog'
 import { FitChips, ResultRow, SaveButton } from './catalogSave'
 import type { LibraryBook } from './libraryClient'
@@ -7,29 +7,36 @@ import { rankSuggestions, suggestionQueries } from './logic/recommend'
 import type { TasteProfileValue } from './tasteClient'
 import { EmptyState } from './ui'
 
+// Kept while the app is open, so returning to Discover does not search again.
+const found = new Map<string, CatalogResult[]>()
+
 export default function ForYou({ taste, library }: { taste: TasteProfileValue; library: LibraryBook[] }) {
   const queries = suggestionQueries(taste, library)
   const key = queries.join('\n')
-  const [candidates, setCandidates] = useState<CatalogResult[] | null>(null)
+  const [candidates, setCandidates] = useState<CatalogResult[] | null>(() => found.get(key) ?? null)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (!key) return
+    setError('')
+    const kept = found.get(key)
+    if (kept) { setCandidates(kept); return }
     const controller = new AbortController()
     setCandidates(null)
-    setError('')
     void (async () => {
-      const found: CatalogResult[] = []
+      const books: CatalogResult[] = []
       let failure = ''
-      // One request at a time, to be gentle with the free catalog.
+      // One request at a time, to be gentle with the free catalog. Each answer is shown as it arrives.
       for (const query of key.split('\n')) {
-        try { found.push(...(await searchCatalog(query, 1, controller.signal)).books) }
+        try { books.push(...(await searchCatalog(query, 1, controller.signal)).books) }
         catch (caught) { failure = caught instanceof Error ? caught.message : 'Suggestions could not be loaded.' }
         if (controller.signal.aborted) return
+        if (books.length) setCandidates([...books])
       }
-      setCandidates(found)
-      if (!found.length) setError(failure)
+      if (!failure) found.set(key, books)
+      setCandidates(books)
+      if (!books.length) setError(failure)
     })()
     return () => controller.abort()
   }, [key, attempt])

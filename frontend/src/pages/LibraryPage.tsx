@@ -4,9 +4,9 @@ import { publicSite } from '../deployment'
 import type { LibraryBook, ReadingStatus } from '../libraryClient'
 import { useLibrary } from '../useLibrary'
 import { authorLine, Cover, EmptyState, ErrorState, PageHeader, Segmented, Stars, StatusLabel, statuses, statusLabels } from '../ui'
-import emptyArt from '../assets/illustrations/library-empty.png'
-import errorArt from '../assets/illustrations/library-error.png'
-import noMatchArt from '../assets/illustrations/library-no-match.png'
+import emptyArt from '../assets/illustrations/library-empty.webp'
+import errorArt from '../assets/illustrations/library-error.webp'
+import noMatchArt from '../assets/illustrations/library-no-match.webp'
 
 type Filter = 'all' | ReadingStatus
 type Sort = 'recent' | 'title' | 'rating'
