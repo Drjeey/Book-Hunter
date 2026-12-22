@@ -22,6 +22,11 @@ docs/designs/
 │   ├── image-prompts.md           ← Images 1–5
 │   ├── stitch-export/             ← 13 numbered screens + one unassigned reference image
 │   └── image-originals/           ← five labeled cream-background JPEGs
+├── module-4-library-detail/       ← My Library (Module 4) and the new Book Detail page (Module 5)
+│   ├── stitch-prompts.md          ← Stitch pastes 1–14
+│   ├── image-prompts.md           ← Images 1–4
+│   ├── stitch-export/             ← (empty until you export)
+│   └── image-originals/           ← (empty until you generate)
 └── archive/
     └── v1-pink/                   ← the earlier pink-theme Stitch prompts, review and export
 ```
@@ -42,7 +47,8 @@ Each screen folder has `code.html` (Stitch's page; open it in any browser) and, 
 |---|---|---|---|
 | 0 Foundations | 12 screens; 3 small fixes left (Fixes 14–17 in [review.md](module-0-foundations/review.md)) | 8 of 9 approved; spark retry pending | Nearly done |
 | 1 First run (Welcome + taste setup) | 13 labeled screen exports; quality review pending | 5 labeled originals and cutouts | Implemented in React; browser review pending |
-| 2 Home · 3 Discover · 4 Library · 5 Book Detail · 6 Shelf Scan · 7 Profile | — | — | Planned |
+| 4 Library · 5 Book Detail | Prompts ready: 14 pastes | Prompts ready: 4 images | Built in React from the prompts (no Stitch exports) |
+| 2 Home · 3 Discover · 6 Shelf Scan · 7 Profile | — | — | Built in React from the direction doc |
 
 ## Conventions
 

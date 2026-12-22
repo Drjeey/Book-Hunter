@@ -4,9 +4,15 @@ Book Hunter is a private, single-user bookstore assistant. We are building it in
 
 For the latest implementation status and cross-session handoff, read [APP_PROGRESS.md](APP_PROGRESS.md) before changing the app.
 
-## Current increment
+## What the app does
 
-The Node.js backend has health, book-search, personal-library, taste-profile, local shelf-image storage, and raw OCR endpoints. The React frontend has first-run setup and responsive Home, Discover, Shelf Scan, My Library, and Reader Profile screens. Search results come from Open Library through the Node API locally or a Netlify search function online. A user can save a result, update its reading status, add a private rating and note, or remove it from My Library. The Netlify version keeps these records and Reading taste preferences in that browser's IndexedDB; the locally run version uses PostgreSQL. Reader Profile has a Reading taste editor for genres, themes, pace, writing style, and traits to avoid. Shelf Scan reads text from a selected JPEG, PNG, or WebP image in the browser on Netlify; the local version stores the image and reads it with the Node backend. After OCR, the owner can correct a line, search for catalog matches, review the title and author, and explicitly add a selected book to My Library. OCR text alone never saves a book. The image and OCR text are not saved on Netlify. The display name and avatar remain in browser IndexedDB on this device.
+- **Discover:** search Open Library by title, author or ISBN, with suggestions based on your reading taste and ratings.
+- **Shelf Scan:** read book spines from a photo, check the catalog matches and save the ones you choose.
+- **My Library and Book Detail:** statuses, ratings, private notes, sorting and removal with Undo.
+- **Store Visit:** check whether you already own a book, keep a priced basket against a budget, and use Bookstore Mode.
+- **Profile:** name and avatar, reading taste, and backup download or restore.
+
+The Netlify build keeps data in the browser (IndexedDB). The local version uses the Node API and PostgreSQL; run `npm.cmd run migrate` after pulling changes.
 
 ## Planned structure
 

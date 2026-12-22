@@ -56,6 +56,9 @@ function normalizeBook(document) {
       : null,
     isbn,
     editionCount: Number.isInteger(document.edition_count) ? document.edition_count : null,
+    subjects: Array.isArray(document.subject)
+      ? document.subject.filter((subject) => typeof subject === "string" && subject.length <= 80).slice(0, 60)
+      : [],
     sourceUrl: `https://openlibrary.org/works/${encodeURIComponent(workId)}`,
   };
 }
@@ -163,7 +166,7 @@ async function loadSearchResults({ cacheKey, query, page }) {
   providerUrl.searchParams.set("limit", String(RESULTS_PER_PAGE));
   providerUrl.searchParams.set(
     "fields",
-    "key,title,author_name,first_publish_year,cover_i,isbn,edition_count",
+    "key,title,author_name,first_publish_year,cover_i,isbn,edition_count,subject",
   );
 
   const providerData = await fetchProviderJson(providerUrl);

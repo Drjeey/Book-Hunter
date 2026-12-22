@@ -53,10 +53,18 @@ The local API accepts a raw JPEG, PNG, or WebP body at `POST /api/v1/shelf-image
 
 `POST /api/v1/shelf-images/:id/ocr` loads an already stored image and runs Tesseract.js in the local Node process. A single reusable English OCR worker handles one image at a time; its language data is cached under ignored local storage. The response contains the image ID and extracted text, including an empty string when no text is found. On Netlify, Shelf Scan uses a browser Tesseract.js worker for the selected image and does not call this private API or save the image and text. The review panel shows raw output in either mode. OCR does not decide which words are titles or authors and does not save any books.
 
+## Store visits
+
+`004_store_visits.sql` stores one JSON document per visit (store name, budget in cents, currency, basket). `GET /api/v1/visits` lists them; `PUT` and `DELETE /api/v1/visits/:id` save or remove one, using an ID made by the browser. The public build keeps the same shape in IndexedDB. Budget picking is deterministic (`frontend/src/logic/budget.ts`): must-haves outrank other books.
+
+## Suggestions
+
+`frontend/src/logic/recommend.ts` searches the catalog by favourite genre, theme and highly rated author, then scores results by their catalog subjects. No AI model is used. Pace and writing style are not used because the catalog has no data for them.
+
 ## Architecture choice
 
 Book Hunter starts as a modular monolith: one frontend, one backend, and one PostgreSQL database. The pieces have separate responsibilities, but we avoid the operational overhead of multiple services for a private single-user app.
 
 ## Current scope
 
-PostgreSQL contains the catalog/library schema and the API uses it for personal library operations. Search uses Open Library for live book lookups. Deployment configuration is still deferred.
+PostgreSQL contains the catalog/library schema and the API uses it for personal library operations. Search uses Open Library for live book lookups. The public build is configured in `netlify.toml`.

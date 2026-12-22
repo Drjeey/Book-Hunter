@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { loadReaderProfile, saveReaderProfile, type ReaderProfile } from './profileStorage'
-import TasteProfile from './TasteProfile'
+import { PageHeader } from '../ui'
+import { loadReaderProfile, saveReaderProfile, type ReaderProfile } from '../profileStorage'
+import TasteProfile from '../TasteProfile'
+import DataSection from '../DataSection'
 
 const maxAvatarBytes = 2 * 1024 * 1024
 const allowedAvatarTypes = ['image/png', 'image/jpeg']
@@ -17,7 +19,7 @@ function Avatar({ name, imageUrl }: { name: string; imageUrl: string | null }) {
   )
 }
 
-export default function ProfilePage() {
+export default function ProfilePage({ tab }: { tab: 'profile' | 'taste' }) {
   const [savedProfile, setSavedProfile] = useState<ReaderProfile>({ displayName: '', avatar: null })
   const [draftProfile, setDraftProfile] = useState<ReaderProfile>({ displayName: '', avatar: null })
   const [loading, setLoading] = useState(true)
@@ -115,21 +117,22 @@ export default function ProfilePage() {
   }
 
   return (
-    <main className="main-content profile-page">
-      <div className="profile-intro">
-        <p className="eyebrow"><span className="profile-eyebrow-mark" aria-hidden="true" />Private archive · Reader settings</p>
-        <h1>Reader Profile</h1>
-        <p className="page-description">Add a name and image to make this reading space yours.</p>
-      </div>
+    <main id="profile" className="main-content narrow">
+      <PageHeader overline="Reader settings" title="Profile" />
+      <nav className="tabs" aria-label="Profile sections">
+        <a href="#profile" aria-current={tab === 'profile' ? 'page' : undefined}>You and your data</a>
+        <a href="#profile/taste" aria-current={tab === 'taste' ? 'page' : undefined}>Reading taste</a>
+      </nav>
 
-      <section className="profile-card" aria-label="Reader profile details">
+      {tab === 'taste' ? <TasteProfile /> : <>
+      <section className="card" aria-label="Reader profile details">
         {loading ? (
-          <p className="profile-status" role="status">Loading your profile…</p>
+          <p role="status">Loading your profile…</p>
         ) : (
-          <form onSubmit={handleSubmit} noValidate>
+          <form className="stack" onSubmit={handleSubmit} noValidate>
             <fieldset className="avatar-fieldset" disabled={saving}>
-              <legend>Profile image <span className="optional-label">Optional</span></legend>
-              <p className="field-help">Choose a small PNG or JPG image, or use your initials.</p>
+              <legend>Profile image <span className="hint">Optional</span></legend>
+              <p className="hint">Choose a small PNG or JPG image, or use your initials.</p>
               <div className="avatar-row">
                 <Avatar name={draftProfile.displayName} imageUrl={avatarUrl} />
                 <div className="avatar-controls">
@@ -157,17 +160,16 @@ export default function ProfilePage() {
                   >
                     Remove image
                   </button>
-                  <p className="field-help avatar-guidance" id="avatar-guidance">PNG or JPG, up to 2 MB. Stored in this browser on this device.</p>
-                  {avatarError && <p className="field-error" id="avatar-error" role="alert">{avatarError}</p>}
+                  <p className="hint" id="avatar-guidance">PNG or JPG, up to 2 MB. Stored in this browser on this device.</p>
+                  {avatarError && <p className="error-text" id="avatar-error" role="alert">{avatarError}</p>}
                 </div>
               </div>
             </fieldset>
 
-            <div className="profile-divider" />
-
-            <div className="profile-name-field">
+            
+            <div className="field">
               <label htmlFor="display-name">Display name <span aria-hidden="true">*</span></label>
-              <p className="field-help" id="display-name-help">This name appears in your Book Hunter space.</p>
+              <p className="hint" id="display-name-help">This name appears in your Book Hunter space.</p>
               <input
                 id="display-name"
                 name="displayName"
@@ -183,10 +185,10 @@ export default function ProfilePage() {
                 onChange={(event) => updateName(event.currentTarget.value)}
                 onBlur={() => setNameTouched(true)}
               />
-              {nameIsInvalid && <p className="field-error" id="display-name-error" role="alert">Enter a display name to continue.</p>}
+              {nameIsInvalid && <p className="error-text" id="display-name-error" role="alert">Enter a display name to continue.</p>}
             </div>
 
-            <div className="profile-actions">
+            <div className="row">
               <button className="button button-text" type="button" disabled={!isDirty || saving} onClick={cancelChanges}>Cancel</button>
               <button className="button button-primary" type="submit" disabled={!isDirty || saving}>
                 {saving ? 'Saving…' : 'Save changes'}
@@ -196,18 +198,10 @@ export default function ProfilePage() {
         )}
       </section>
 
-      {error && <p className="profile-alert" role="alert">{error}</p>}
-      {message && <p className="profile-success" role="status">{message}</p>}
-
-      <aside className="profile-privacy" aria-label="Profile storage information">
-        <span className="privacy-lock" aria-hidden="true">♡</span>
-        <div>
-          <h2>Name and image on this device</h2>
-          <p>Your display name and image are saved in this browser. They are not sent to an account or public profile.</p>
-        </div>
-      </aside>
-
-      <TasteProfile />
+      {error && <p className="error-text" role="alert">{error}</p>}
+      {message && <p className="success-text" role="status">{message}</p>}
+      <DataSection />
+      </>}
     </main>
   )
 }

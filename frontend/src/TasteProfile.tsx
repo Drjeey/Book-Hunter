@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { publicSite } from './deployment'
+import { Segmented } from './ui'
 import { loadTasteProfile, saveTasteProfile, type TasteOptions, type TasteProfileValue } from './tasteClient'
 
+const scale = [{ value: 0, label: 'Any' }, ...[1, 2, 3, 4, 5].map((value) => ({ value, label: String(value) }))]
 type SelectionField = 'favoriteGenres' | 'favoriteThemes' | 'avoidTraits'
 
 const paceLabels = { any: 'No preference', slow: 'Slow and reflective', balanced: 'Balanced', fast: 'Fast-moving' }
@@ -17,7 +19,7 @@ function ChoiceGroup({ title, hint, choices, selected, onToggle }: {
   return (
     <fieldset className="taste-choice-group">
       <legend>{title}</legend>
-      <p className="field-help">{hint} Select up to five.</p>
+      <p className="hint">{hint} Select up to five.</p>
       <div className="taste-choices">
         {choices.map((choice) => {
           const checked = selected.includes(choice)
@@ -73,6 +75,11 @@ export default function TasteProfile() {
     setMessage('')
   }
 
+  function change(patch: Partial<TasteProfileValue>) {
+    setDraft((current) => current && { ...current, ...patch })
+    setMessage('')
+  }
+
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!draft || !isDirty) return
@@ -92,23 +99,20 @@ export default function TasteProfile() {
   }
 
   return (
-    <section className="taste-profile-section" aria-labelledby="taste-heading">
-      <div className="taste-heading">
-        <p className="eyebrow"><span className="profile-eyebrow-mark" aria-hidden="true" />Your reading preferences</p>
-        <h2 id="taste-heading">Reading taste</h2>
-        <p className="page-description">Choose what draws you to a book. You can change these choices any time.</p>
-      </div>
+    <section className="card stack" aria-labelledby="taste-heading">
+      <h2 id="taste-heading">Reading taste</h2>
+      <p>Choose what draws you to a book. These choices drive the suggestions on Discover.</p>
 
-      {loading && <div className="taste-state" role="status">Loading your reading preferences…</div>}
+      {loading && <div className="hint" role="status">Loading your reading preferences…</div>}
       {!loading && (!draft || !options) && (
-        <div className="taste-state taste-state-error" role="alert">
+        <div className="notice" role="alert">
           <p>{error || 'Your reading preferences could not be loaded.'}</p>
           <button className="button button-secondary" type="button" onClick={() => void load()}>Try again</button>
         </div>
       )}
       {!loading && draft && options && (
-        <form className="taste-form" onSubmit={(event) => void save(event)}>
-          <fieldset disabled={saving} className="taste-form-fields">
+        <form className="stack" onSubmit={(event) => void save(event)}>
+          <fieldset disabled={saving} className="plain stack">
             <ChoiceGroup
               title="Genres you enjoy"
               hint="Choose the shelves you often browse."
@@ -123,47 +127,29 @@ export default function TasteProfile() {
               selected={draft.favoriteThemes}
               onToggle={(choice) => toggle('favoriteThemes', choice)}
             />
-            <div className="taste-select-grid">
-              <label>Preferred pace
-                <select value={draft.preferredPace} onChange={(event) => { setDraft({ ...draft, preferredPace: event.target.value as TasteProfileValue['preferredPace'] }); setMessage('') }}>
-                  {options.paces.map((pace) => <option value={pace} key={pace}>{paceLabels[pace]}</option>)}
-                </select>
-              </label>
-              <label>Writing style
-                <select value={draft.writingStyle} onChange={(event) => { setDraft({ ...draft, writingStyle: event.target.value as TasteProfileValue['writingStyle'] }); setMessage('') }}>
-                  {options.writingStyles.map((style) => <option value={style} key={style}>{writingLabels[style]}</option>)}
-                </select>
-              </label>
-              <label>Interest in plot twists
-                <select value={draft.twistInterest ?? ''} onChange={(event) => { setDraft({ ...draft, twistInterest: event.target.value ? Number(event.target.value) : null }); setMessage('') }}>
-                  <option value="">No preference</option>
-                  {[1, 2, 3, 4, 5].map((value) => <option value={value} key={value}>{value} of 5</option>)}
-                </select>
-              </label>
-              <label>Interest in psychological depth
-                <select value={draft.psychologicalDepth ?? ''} onChange={(event) => { setDraft({ ...draft, psychologicalDepth: event.target.value ? Number(event.target.value) : null }); setMessage('') }}>
-                  <option value="">No preference</option>
-                  {[1, 2, 3, 4, 5].map((value) => <option value={value} key={value}>{value} of 5</option>)}
-                </select>
-              </label>
+            <div className="stack">
+              <div><h3>Preferred pace</h3><Segmented label="Preferred pace" value={draft.preferredPace} options={options.paces.map((value) => ({ value, label: paceLabels[value] }))} onChange={(preferredPace) => change({ preferredPace })} /></div>
+              <div><h3>Writing style</h3><Segmented label="Writing style" value={draft.writingStyle} options={options.writingStyles.map((value) => ({ value, label: writingLabels[value] }))} onChange={(writingStyle) => change({ writingStyle })} /></div>
+              <div><h3>Interest in plot twists</h3><Segmented label="Interest in plot twists" value={draft.twistInterest ?? 0} options={scale} onChange={(value) => change({ twistInterest: value || null })} /></div>
+              <div><h3>Interest in psychological depth</h3><Segmented label="Interest in psychological depth" value={draft.psychologicalDepth ?? 0} options={scale} onChange={(value) => change({ psychologicalDepth: value || null })} /></div>
+              <p className="hint">1 means little interest and 5 means strong interest.</p>
             </div>
-            <p className="field-help">For the 1–5 choices, 1 means little interest and 5 means strong interest.</p>
             <ChoiceGroup
               title="Traits you prefer to avoid"
-              hint="These can help shape later recommendations."
+              hint="Suggestions push down books whose catalog subjects show violence, erotica or romance. The other traits cannot be detected."
               choices={options.avoidTraits}
               selected={draft.avoidTraits}
               onToggle={(choice) => toggle('avoidTraits', choice)}
             />
           </fieldset>
 
-          {error && <p className="profile-alert" role="alert">{error}</p>}
-          {message && <p className="profile-success" role="status">{message}</p>}
-          <div className="taste-actions">
+          {error && <p className="error-text" role="alert">{error}</p>}
+          {message && <p className="success-text" role="status">{message}</p>}
+          <div className="row">
             <button className="button button-text" type="button" disabled={!isDirty || saving} onClick={() => { setDraft(saved); setError(''); setMessage('') }}>Cancel</button>
             <button className="button button-primary" type="submit" disabled={!isDirty || saving}>{saving ? 'Saving…' : 'Save preferences'}</button>
           </div>
-          <p className="taste-storage-note">{publicSite
+          <p className="hint">{publicSite
             ? 'These preferences are saved in this browser on this device. They are not synced or backed up online.'
             : "These preferences are saved in Book Hunter's database. This screen does not publish them."}</p>
         </form>

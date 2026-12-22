@@ -72,15 +72,54 @@ async function transact<T>(mode: IDBTransactionMode, perform: (
 }
 
 async function requestJson<T>(url: string, options: RequestInit | undefined, fallback: string): Promise<T> {
-  const response = await fetch(url, options)
+  const unreachable = "Book Hunter can't reach the server on this computer. Check that it's running, then try again."
+  const response = await fetch(url, options).catch(() => { throw new LibraryClientError(unreachable) })
   const payload = await response.json().catch(() => null) as (T & { error?: string }) | null
   if (!response.ok || !payload) {
-    throw new LibraryClientError(payload?.error ?? fallback, response.status)
+    throw new LibraryClientError(payload?.error ?? (response.status >= 500 ? unreachable : fallback), response.status)
   }
   return payload
 }
 
+// A removal waits a few seconds so it can be undone. Until then the book is only hidden;
+// if the app is closed first, the book simply stays.
+const pendingRemovals = new Map<string, { sourceBookId: string; timer: ReturnType<typeof setTimeout>; onError: (error: unknown) => void }>()
+const announce = () => window.dispatchEvent(new Event('bookhunt:library-updated'))
+
+async function commitRemoval(id: string) {
+  const pending = pendingRemovals.get(id)
+  if (!pending) return
+  clearTimeout(pending.timer)
+  try {
+    await removeLibraryBook(id)
+  } catch (error) {
+    pending.onError(error)
+  } finally {
+    pendingRemovals.delete(id)
+    announce()
+  }
+}
+
+export function scheduleRemoval(book: LibraryBook, delay: number, onError: (error: unknown) => void) {
+  pendingRemovals.set(book.id, { sourceBookId: book.sourceBookId, timer: setTimeout(() => void commitRemoval(book.id), delay), onError })
+  announce()
+}
+
+export function cancelRemoval(id: string) {
+  const pending = pendingRemovals.get(id)
+  if (!pending) return
+  clearTimeout(pending.timer)
+  pendingRemovals.delete(id)
+  announce()
+}
+
 export async function listLibraryBooks(): Promise<LibraryBook[]> {
+  const books = await readLibraryBooks()
+  return books.filter((book) => !pendingRemovals.has(book.id))
+    .map((book) => ({ ...book, rating: book.rating ?? null, note: book.note ?? '' }))
+}
+
+async function readLibraryBooks(): Promise<LibraryBook[]> {
   if (!publicSite) {
     const payload = await requestJson<{ books: LibraryBook[] }>('/api/v1/library', undefined, 'Your library could not be loaded. Please try again.')
     return payload.books
@@ -93,6 +132,8 @@ export async function listLibraryBooks(): Promise<LibraryBook[]> {
 }
 
 export async function addLibraryBook(book: CatalogBook): Promise<void> {
+  // Saving a book that is about to be removed finishes the removal first.
+  for (const [id, pending] of pendingRemovals) if (pending.sourceBookId === book.id) await commitRemoval(id)
   if (!publicSite) {
     await requestJson('/api/v1/library', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(book),

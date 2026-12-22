@@ -9,6 +9,7 @@ import {
   updateLibraryStatus,
 } from "./books/library.js";
 import { pool } from "./db/pool.js";
+import { deleteVisit, listVisits, saveVisit, VisitError } from "./visits/visits.js";
 import { getShelfImage, readImageBody, saveShelfImage, ShelfImageError } from "./shelves/images.js";
 import { closeOcrWorker, recognizeShelfImage } from "./shelves/ocr.js";
 import { getTasteProfile, saveTasteProfile, TASTE_OPTIONS, TasteProfileError } from "./taste/profile.js";
@@ -23,11 +24,11 @@ function sendJson(response, status, payload) {
   response.end(JSON.stringify(payload));
 }
 
-async function readJsonBody(request) {
+async function readJsonBody(request, limit = 32_000) {
   let body = "";
   for await (const chunk of request) {
     body += chunk;
-    if (body.length > 32_000) throw new LibraryRequestError("The request is too large.", 413);
+    if (body.length > limit) throw new LibraryRequestError("The request is too large.", 413);
   }
   try {
     return JSON.parse(body);
@@ -210,6 +211,34 @@ const server = createServer(async (request, response) => {
       sendJson(response, 503, { error: "The book could not be removed. Please try again." });
     }
     return;
+  }
+
+  const visitMatch = requestUrl.pathname.match(/^\/api\/v1\/visits(?:\/([^/]+))?$/);
+  if (visitMatch) {
+    const id = visitMatch[1];
+    try {
+      if (request.method === "GET" && !id) {
+        sendJson(response, 200, { visits: await listVisits() });
+        return;
+      }
+      if (request.method === "PUT" && id) {
+        sendJson(response, 200, { visit: await saveVisit(id, await readJsonBody(request, 200_000)) });
+        return;
+      }
+      if (request.method === "DELETE" && id) {
+        await deleteVisit(id);
+        sendJson(response, 200, { removed: true });
+        return;
+      }
+    } catch (error) {
+      if (error instanceof VisitError || error instanceof LibraryRequestError) {
+        sendJson(response, error.status, { error: error.message });
+        return;
+      }
+      console.error("Store visit could not be loaded or saved:", error);
+      sendJson(response, 503, { error: "Store visits are unavailable. Run the database migrations and try again." });
+      return;
+    }
   }
 
   sendJson(response, 404, { error: "Route not found" });

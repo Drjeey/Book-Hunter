@@ -40,6 +40,30 @@
 
 **Next recommended step:** Start the local backend and frontend, visually inspect the new shell and Home at several viewport widths, fix any layout or route issue, then proceed to Module 1 when its designs are finalized. Do not deploy yet.
 
+## 2026-12-22 — Claude: remaining screens and product features built
+
+**Changed**
+- Screens (Marginalia, built from the direction doc and Module 4 prompts, not from Stitch exports): Home, Discover, guided Shelf Scan (Photo → Read → Match), My Library (shelf/list, chips, sort), new Book Detail (`#book/<id>`, rating and note drawer, remove with Undo), Profile with a Reading taste tab (`#profile/taste`).
+- New features: "For you" suggestions (`src/logic/recommend.ts`), Store Visit with budget, basket and Bookstore Mode (`#store`), backup download and restore (`src/backup.ts`).
+- Backend: migration `004_store_visits.sql`, `GET /api/v1/visits`, `PUT`/`DELETE /api/v1/visits/:id`, catalog results now include `subjects`.
+- Styles: `BookHunt.css` replaced by `base.css` and `features.css`. Page components moved to `src/pages/`.
+- Removal is delayed 6 seconds for Undo; closing the app inside that window keeps the book.
+
+**Verified**
+- `frontend`: `npm test` 9/9, `npm run build` passed. `backend`: `npm run check`, `npm test` 6/6, `npm run migrate` applied 004 to the local database.
+- Browser, public mode: search, suggestions, save, status change and Undo, rating and note, remove and Undo, store visit and finish, scan of a generated three-title image through to matches, backup download and restore, phone width with no sideways scroll on Home, Profile and Library.
+- Local mode: visit routes by curl, server OCR route, Home and Store render against PostgreSQL. The owner's library was only read.
+
+**Unverified or not done**
+- A real shelf photo. Only a clean generated image was read.
+- Keyboard-only pass, tablet width, installed/offline PWA, onboarding photo upload.
+- Dark mode, and drawing detected text regions on the photo (both marked "later" in the direction doc).
+- A hosted private backend with sign-in. The Node API still binds to 127.0.0.1 only.
+- Logic tests import `.ts` files directly, which needs Node 22.18 or newer.
+
+**Next step:** try Shelf Scan on a real shelf photo.
+**Git/deployment:** uncommitted on `main`; not pushed or deployed.
+
 ## Entry template for the next session
 
 ### YYYY-MM-DD — Assistant/person: short description
@@ -169,3 +193,89 @@ The 630 KB grain image is still loaded; it could be made smaller later.
 **Next step:** check local mode with PostgreSQL running (save, change status, rate, note, remove, and taste saved through the API), then begin the next screen module.
 
 **Git/deployment:** Committed on branch `fix/marginalia-browser-check` and fast-forwarded into local `main`. Local `main` is one commit ahead of `origin/main` (`f70c571`). Not pushed and not deployed.
+
+## 2026-11-22 — Claude: local mode (PostgreSQL + Node API) verified
+
+**Changed:**
+- `frontend/src/Marginalia.css`: the desktop storage pop-over is anchored to the left edge of its pill (`left: 0`) instead of the right. It was 280 px wide in a ~200 px column and spilled 57 px off the left of the screen. It now sits at x 24–304.
+- `.claude/launch.json`: added `backend` (port 8000) and `frontend-local` (Vite on port 5191, proxying `/api` to 8000) entries.
+
+**Setup observed:** the Windows service `postgresql-x64-18` is running. `backend/.env` defines `DATABASE_URL` (value not read). `cd backend; npm.cmd run migrate` reported 001–003 already applied.
+
+**API checks (curl against `http://127.0.0.1:8000/api/v1`):**
+- Health returned 200.
+- Library:
+  - save → 201; saving the same book again → 409
+  - status → reading → 200; invalid status → 400
+  - rating 4 + note → 200; rating 6 → 400; 2,001-character note → 400
+  - `?status=reading` filter → 200
+  - malformed JSON → 400
+  - remove → 200; removing again → 404
+- Taste profile:
+  - save and read back → 200
+  - six genres → 400; unknown genre → 400; invalid pace → 400
+- Shelf images:
+  - PNG upload → 201; GIF → 415
+  - local OCR on `backend/.local/shelf-scan-reference.png` → 200 in about 3 s. That fixture is a screenshot of a design board, not real book spines, so OCR quality is still unmeasured.
+  - I deleted the test image I uploaded.
+
+**Browser walkthrough, local mode (`frontend-local`, desktop 1440 × 900, fresh storage for `localhost:5191`):**
+- **Onboarding:** completed on desktop. The choices (Literary fiction, Grief, Slow and reflective, Complex prose) were confirmed in PostgreSQL through `GET /taste-profile`. The desktop Done screen renders on the forest panel.
+- **Home:** reads real PostgreSQL data, including the owner's existing book. The pill reads "Saved on this computer", and the pop-over text describes PostgreSQL plus browser-only name and avatar.
+- **Library journey:** searched in Discover → Add to My Library → set status to Read → added a 5-star rating and note → reloaded and saw them persist → removed the book.
+  - For the remove step, `window.confirm` was answered "OK" by the test script. Its text was "Remove “The Left Hand of Darkness” from your library?".
+  - The sidebar count went back to 1.
+- **API stopped:** with the API down, Home shows "Your library could not load" with Try again. There's no raw error and no crash.
+
+**Owner data:**
+- Before testing I saved a snapshot of the library (1 book: The Hobbit, Want to read) and the taste profile (empty). After testing, both match again.
+- Two leftovers:
+  - The taste profile now has a saved row with empty values and an `updatedAt` timestamp, where before there was no row at all.
+  - The test catalog row for "The Left Hand of Darkness" remains in `books`, because removal intentionally keeps catalog metadata.
+- The test name "Local Tester" exists only in the preview pane's storage for `localhost:5191`.
+
+**Checks run (all passed):**
+- `cd frontend; npm.cmd run build`
+- `cd frontend; $env:VITE_PUBLIC_SITE='true'; npm.cmd run build`
+- `cd frontend; npm.cmd test` (2/2)
+- `cd backend; npm.cmd run check`
+- `cd backend; npm.cmd test` (4/4)
+
+**Gaps noticed, not fixed:**
+- The storage pill and pop-over are hidden on tablet and mobile (`.storage-control { display: none }` under 1024 px). Those users have no "where is my data" explanation, so it should move into Profile on small screens.
+- In local mode, the library error says only "could not be loaded". The Module 0 design's wording ("Can't reach the Book Hunter server on this computer. Is it running?") would be more helpful.
+- Removal still uses the browser's `window.confirm` rather than the designed dialog with Undo.
+
+**Still unverified:**
+- OCR on a real shelf photo, and the OCR → match → save journey in the browser (the file picker can't be automated here).
+- Photo upload in onboarding.
+- Keyboard focus order.
+- Tablet width.
+
+**Next step:** start design Module 2 (Home) or Module 4/5 (Library + Book Detail). Library + Book Detail would also replace `window.confirm` and the crowded card editor.
+
+**Git/deployment:** Changes are local and uncommitted on `main` (`main` is already 1 commit ahead of `origin/main`). Not pushed or deployed.
+
+## 2026-11-22 — Claude: design prompts for Library and Book Detail (Modules 4–5)
+
+**Changed:**
+- Added `docs/designs/module-4-library-detail/`:
+  - `stitch-prompts.md`: 14 numbered Stitch pastes covering
+    - the My Library shelf grid, its hover and status menu, and list view
+    - empty, filtered-empty, loading and error states
+    - the new Book Detail page: full, unrated with a missing cover, and status changed
+    - mobile library and sort sheet
+    - mobile detail, with the remove dialog and Undo toast
+    - not found
+    - tablet
+  - `image-prompts.md`: four small illustrations (empty library, no match, error, missing book).
+  - Empty `stitch-export/` and `image-originals/` folders.
+- Updated `docs/designs/README.md`.
+
+The prompts limit every screen to data the app actually has: title, author, year, cover, ISBN, Open Library link, status, rating, note and date added. The file ends with build notes: a `#book/<id>` route from the existing library list, status Undo through the existing `PATCH`, two options for remove Undo, and replacing the inline card editor and `window.confirm`.
+
+**Verified:** documentation only. No app code changed in this entry, so no checks were needed.
+
+**Next step:** the owner runs the 14 pastes in Stitch and generates the four images. Then review them against each prompt's Check lines and build Library + Book Detail in React.
+
+**Git/deployment:** Uncommitted on `main`, together with the earlier local-mode changes. Not pushed or deployed.
